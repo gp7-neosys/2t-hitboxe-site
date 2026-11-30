@@ -3,38 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HitBoxe | Meu Perfil & Gestão Admin</title>
+    <title>HitBoxe | Meu Perfil &amp; Gestão Admin</title>
 
-    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <!-- Tipografia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones (locais + fallback CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="css/font-awesome.min.css">
     <link rel="stylesheet" href="../assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+
+    <link rel="stylesheet" href="/assets/css/acessibilidade.css">
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
+        /* =========================================================
+           1. DESIGN TOKENS & VARIÁVEIS GLOBAIS
+           ========================================================= */
         :root {
+            /* Cores da marca */
             --hb-red: #e30613;
             --hb-red-bright: #ff1e2b;
+            --hb-red-soft: rgba(227, 6, 19, 0.14);
+            --hb-red-border: rgba(227, 6, 19, 0.42);
             --hb-red-dark: #99040d;
+
+            /* Superfícies & Neutros */
             --hb-bg: #070709;
-            --hb-surface: #111216;
-            --hb-card: #16181e;
-            --hb-border: #262932;
+            --hb-surface: #0e1015;
+            --hb-surface-alt: #11131a;
+            --hb-card: #16181f;
+            --hb-card-elevated: #1c1f28;
+            --hb-border: #262a35;
+            --hb-border-strong: #353a49;
+
+            /* Tipografia & Contraste (WCAG AA+) */
             --hb-text: #f3f4f6;
-            --hb-muted: #8b92a2;
+            --hb-text-secondary: #cbd2df;
+            --hb-muted: #98a0b2;
+
+            /* Estados semânticos */
             --hb-green: #22c55e;
+            --hb-green-soft: rgba(34, 197, 94, 0.14);
+            --hb-green-border: rgba(34, 197, 94, 0.38);
             --hb-amber: #f59e0b;
+            --hb-amber-soft: rgba(245, 158, 11, 0.14);
+            --hb-amber-border: rgba(245, 158, 11, 0.38);
+            --hb-danger: #ef4444;
+            --hb-danger-soft: rgba(239, 68, 68, 0.14);
+            --hb-danger-border: rgba(239, 68, 68, 0.4);
+            --hb-whatsapp: #25d366;
+            --hb-whatsapp-soft: rgba(37, 211, 102, 0.15);
+            --hb-whatsapp-border: rgba(37, 211, 102, 0.38);
+
+            /* Tipografia */
+            --font-sans: "Mulish", "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            --font-display: "Oswald", Impact, sans-serif;
+
+            /* Escala de raios & sombras */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 999px;
+
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+            --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
+            --focus-ring: 0 0 0 3px rgba(227, 6, 19, 0.38);
+
+            /* Transições */
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-fast: 0.18s var(--ease);
+            --transition-base: 0.25s var(--ease);
         }
 
-        * {
+        /* =========================================================
+           2. RESET, BASE & ACESSIBILIDADE
+           ========================================================= */
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            color-scheme: dark;
         }
 
         body {
             margin: 0;
             background: var(--hb-bg);
             color: var(--hb-text);
-            font-family: Muli, Arial, sans-serif;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         button,
@@ -42,49 +112,118 @@
         select,
         textarea {
             font-family: inherit;
+            color: inherit;
         }
 
+        :focus-visible {
+            outline: 2px solid var(--hb-red-bright);
+            outline-offset: 2px;
+        }
+
+        /* Scrollbars customizadas */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--hb-surface);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--hb-border-strong);
+            border-radius: var(--radius-pill);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5266;
+        }
+
+        /* Utilitários semânticos */
+        .text-success {
+            color: var(--hb-green) !important;
+        }
+
+        .text-accent {
+            color: #ff5c65 !important;
+        }
+
+        .text-muted {
+            color: var(--hb-muted);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           3. LAYOUT PRINCIPAL
+           ========================================================= */
         .profile-page {
             min-height: 100vh;
-            padding: 35px 20px 70px;
+            padding: 36px 24px 72px;
             background:
-                radial-gradient(circle at 85% 0%, rgba(227, 6, 19, 0.14), transparent 38%),
-                radial-gradient(circle at 10% 30%, rgba(227, 6, 19, 0.06), transparent 45%),
-                linear-gradient(180deg, #0d0e12, #060608);
+                radial-gradient(circle at 86% 0%, rgba(227, 6, 19, 0.16), transparent 36%),
+                radial-gradient(circle at 8% 28%, rgba(227, 6, 19, 0.07), transparent 44%),
+                linear-gradient(180deg, #0d0e13 0%, #070709 100%);
         }
 
         .profile-container {
             max-width: 1320px;
-            margin: auto;
+            margin: 0 auto;
         }
 
-        /* TOP BAR */
+        #studentDashboard,
+        #adminDashboard {
+            display: none;
+            animation: fadeUp 0.35s var(--ease);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================================
+           4. CABEÇALHO SUPERIOR (TOP BAR)
+           ========================================================= */
         .profile-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
             padding: 20px 26px;
             margin-bottom: 24px;
-            background: rgba(22, 24, 30, 0.85);
-            backdrop-filter: blur(10px);
+            background: rgba(22, 24, 31, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--hb-border);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
         }
 
         .profile-identity {
             display: flex;
             align-items: center;
             gap: 18px;
+            min-width: 0;
         }
 
         .profile-photo-wrap {
             width: 82px;
             height: 82px;
+            flex-shrink: 0;
             border-radius: 50%;
             position: relative;
-            background: #181818;
+            background: var(--hb-surface-alt);
             border: 2px solid var(--hb-red);
-            box-shadow: 0 0 20px rgba(227, 6, 19, 0.35);
+            box-shadow: 0 0 22px rgba(227, 6, 19, 0.32);
         }
 
         .profile-photo,
@@ -103,7 +242,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #777;
+            color: var(--hb-muted);
             font-size: 30px;
         }
 
@@ -121,16 +260,21 @@
             justify-content: center;
             cursor: pointer;
             font-size: 12px;
-            border: 2px solid #111;
-            transition: .2s;
+            border: 2px solid var(--hb-card);
+            transition: transform var(--transition-fast), background var(--transition-fast);
         }
 
         .photo-edit:hover {
             transform: scale(1.1);
+            background: var(--hb-red-bright);
         }
 
         .profile-photo-wrap input {
             display: none;
+        }
+
+        .profile-identity-meta {
+            min-width: 0;
         }
 
         .profile-kicker {
@@ -143,11 +287,15 @@
         }
 
         .profile-top h1 {
-            margin: 3px 0;
-            font-family: Oswald, sans-serif;
-            font-size: 30px;
+            margin: 2px 0 4px;
+            font-family: var(--font-display);
+            font-size: clamp(22px, 2.5vw, 30px);
+            line-height: 1.15;
             text-transform: uppercase;
-            letter-spacing: .5px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .profile-top p {
@@ -155,7 +303,29 @@
             color: var(--hb-muted);
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+
+        /* Botões primários e secundários */
+        .logout,
+        .red-button,
+        .outline-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 12px;
             letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition:
+                background var(--transition-fast),
+                color var(--transition-fast),
+                border-color var(--transition-fast),
+                transform var(--transition-fast),
+                box-shadow var(--transition-fast);
         }
 
         .logout {
@@ -163,35 +333,56 @@
             background: var(--hb-red);
             color: #fff;
             padding: 12px 22px;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 12px;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: .2s;
+            flex-shrink: 0;
+        }
+
+        .red-button {
+            border: 1px solid var(--hb-red);
+            background: var(--hb-red);
+            color: #fff;
+            padding: 12px 20px;
+            margin-top: 14px;
+        }
+
+        .outline-button {
+            border: 1px solid var(--hb-border-strong);
+            background: transparent;
+            color: var(--hb-text);
+            padding: 12px 20px;
+            margin-top: 14px;
         }
 
         .logout:hover,
-        .red-button:hover,
-        .outline-button:hover {
+        .red-button:hover {
             background: #fff;
             color: var(--hb-red);
             border-color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12);
         }
 
-        /* HERO ADMIN & ALUNO */
+        .outline-button:hover {
+            border-color: var(--hb-red);
+            background: var(--hb-red-soft);
+            color: #fff;
+        }
+
+        /* =========================================================
+           5. HERO (ADMIN E ALUNO)
+           ========================================================= */
         .admin-hero,
         .membership-hero {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(135deg, #1a1c24 0%, #121318 100%);
+            gap: 24px;
+            background: linear-gradient(135deg, #1b1e27 0%, #12141a 100%);
             border: 1px solid var(--hb-border);
             border-left: 4px solid var(--hb-red);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             padding: 28px 32px;
-            margin-bottom: 22px;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
         }
 
         .admin-hero span,
@@ -205,59 +396,113 @@
 
         .admin-hero h2,
         .membership-hero h2 {
-            margin: 5px 0;
-            font-family: Oswald, sans-serif;
-            font-size: 34px;
+            margin: 6px 0 8px;
+            font-family: var(--font-display);
+            font-size: clamp(26px, 3vw, 34px);
+            line-height: 1.15;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         .admin-hero p,
         .membership-hero p {
             margin: 0;
             color: var(--hb-muted);
-            font-size: 13px;
+            font-size: 13.5px;
+            max-width: 640px;
         }
 
         .admin-badge {
-            background: rgba(227, 6, 19, 0.14);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            background: var(--hb-red-soft);
             border: 1px solid var(--hb-red);
-            color: #ff4d57;
+            color: #ff5c65;
             padding: 12px 20px;
-            border-radius: 50px;
+            border-radius: var(--radius-pill);
             font-weight: 800;
             font-size: 12px;
             letter-spacing: 1.5px;
-            box-shadow: 0 0 20px rgba(227, 6, 19, 0.2);
+            box-shadow: 0 0 22px rgba(227, 6, 19, 0.2);
+            white-space: nowrap;
         }
 
-        /* KPI STATS GRID */
+        .membership-count {
+            text-align: center;
+            border-left: 1px solid var(--hb-border-strong);
+            padding-left: 36px;
+            flex-shrink: 0;
+        }
+
+        .membership-count small,
+        .membership-count span {
+            display: block;
+            color: var(--hb-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .membership-count strong {
+            display: block;
+            color: var(--hb-red);
+            font-family: var(--font-display);
+            font-size: 48px;
+            line-height: 1.1;
+            margin: 4px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           6. KPI STATS GRID
+           ========================================================= */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .stat {
-            background: linear-gradient(160deg, #171920, #111217);
+            background: linear-gradient(160deg, #181a22 0%, #111318 100%);
             border: 1px solid var(--hb-border);
-            border-radius: 14px;
+            border-radius: var(--radius-md);
             padding: 22px;
             position: relative;
             overflow: hidden;
-            transition: transform .2s, border-color .2s;
+            transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .stat::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--hb-red), transparent 75%);
+            opacity: 0;
+            transition: opacity var(--transition-base);
         }
 
         .stat:hover {
             transform: translateY(-3px);
-            border-color: rgba(227, 6, 19, 0.5);
+            border-color: var(--hb-red-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat:hover::after {
+            opacity: 1;
         }
 
         .stat-icon-bg {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 10px;
-            background: rgba(227, 6, 19, 0.12);
+            background: var(--hb-red-soft);
             color: var(--hb-red);
             display: flex;
             align-items: center;
@@ -272,30 +517,34 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: .8px;
+            letter-spacing: 0.9px;
         }
 
         .stat strong {
             display: block;
-            font-family: Oswald, sans-serif;
-            font-size: 30px;
+            font-family: var(--font-display);
+            font-size: 32px;
+            line-height: 1.2;
             margin-top: 4px;
             color: #fff;
+            font-variant-numeric: tabular-nums;
         }
 
-        /* AÇÕES RÁPIDAS */
+        /* =========================================================
+           7. AÇÕES RÁPIDAS (ADMIN)
+           ========================================================= */
         .admin-actions {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .action-button {
-            min-height: 86px;
+            min-height: 88px;
             border: 1px solid var(--hb-border);
-            border-radius: 14px;
-            background: linear-gradient(145deg, #161820, #111217);
+            border-radius: var(--radius-md);
+            background: linear-gradient(145deg, #171922 0%, #111319 100%);
             color: #fff;
             display: flex;
             align-items: center;
@@ -303,60 +552,75 @@
             padding: 20px;
             cursor: pointer;
             text-align: left;
-            transition: .25s;
+            transition:
+                border-color var(--transition-base),
+                transform var(--transition-base),
+                box-shadow var(--transition-base),
+                background var(--transition-base);
         }
 
         .action-button:hover {
             border-color: var(--hb-red);
+            background: linear-gradient(145deg, #1b1e29 0%, #13151d 100%);
             transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            box-shadow: var(--shadow-md);
         }
 
         .action-button i {
             width: 48px;
             height: 48px;
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(227, 6, 19, 0.14);
+            background: var(--hb-red-soft);
             color: var(--hb-red);
             font-size: 19px;
             flex-shrink: 0;
+            transition: background var(--transition-fast), color var(--transition-fast);
+        }
+
+        .action-button:hover i {
+            background: var(--hb-red);
+            color: #fff;
         }
 
         .action-button strong {
             display: block;
             font-size: 14px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: .5px;
+            letter-spacing: 0.5px;
         }
 
         .action-button small {
             display: block;
             color: var(--hb-muted);
             margin-top: 4px;
-            font-size: 12px;
+            font-size: 12.5px;
+            line-height: 1.4;
         }
 
-        /* CARDS & GRIDS */
+        /* =========================================================
+           8. CARDS & GRIDS DO DASHBOARD
+           ========================================================= */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .dashboard-card {
             background: var(--hb-card);
             border: 1px solid var(--hb-border);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             padding: 26px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--shadow-sm);
         }
 
         .dashboard-card.full {
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .card-head {
@@ -383,13 +647,20 @@
 
         .card-head h2 {
             margin: 0;
-            font-family: Oswald, sans-serif;
+            font-family: var(--font-display);
             font-size: 21px;
             text-transform: uppercase;
-            letter-spacing: .5px;
+            letter-spacing: 0.5px;
         }
 
-        /* TABELA DINÂMICA DE CURRÍCULOS / CANDIDATURAS (ADMIN) */
+        .card-head-hint {
+            font-size: 12px;
+            color: var(--hb-muted);
+        }
+
+        /* =========================================================
+           9. TABELA DINÂMICA DE CURRÍCULOS / CANDIDATURAS
+           ========================================================= */
         .careers-admin-card {
             border-top: 3px solid var(--hb-red);
         }
@@ -410,43 +681,49 @@
         }
 
         .filter-pill {
-            background: #0e1015;
+            background: var(--hb-surface);
             border: 1px solid var(--hb-border);
-            color: var(--hb-muted);
+            color: var(--hb-text-secondary);
             padding: 8px 14px;
-            border-radius: 50px;
+            border-radius: var(--radius-pill);
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s;
+            transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
-        .filter-pill span.pill-count {
-            background: #1f222b;
+        .filter-pill .pill-count {
+            background: var(--hb-card-elevated);
             color: #fff;
-            padding: 2px 7px;
-            border-radius: 20px;
-            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            font-size: 10.5px;
+            font-variant-numeric: tabular-nums;
         }
 
-        .filter-pill:hover,
+        .filter-pill:hover {
+            border-color: var(--hb-red-border);
+            color: #fff;
+        }
+
         .filter-pill.active {
             background: var(--hb-red);
             border-color: var(--hb-red);
             color: #fff;
         }
 
-        .filter-pill.active span.pill-count {
-            background: rgba(0, 0, 0, 0.3);
+        .filter-pill.active .pill-count {
+            background: rgba(0, 0, 0, 0.28);
         }
 
         .toolbar-inputs {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .admin-search-wrap {
@@ -460,44 +737,50 @@
             transform: translateY(-50%);
             color: var(--hb-muted);
             font-size: 13px;
+            pointer-events: none;
         }
 
         .admin-input,
         .admin-select {
             height: 40px;
-            background: #0e1015;
+            background: var(--hb-surface);
             border: 1px solid var(--hb-border);
             border-radius: 10px;
-            color: #fff;
+            color: var(--hb-text);
             font-size: 13px;
             padding: 0 14px;
-            outline: none;
-            transition: border-color .2s;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
 
         .admin-input {
             padding-left: 36px;
-            min-width: 250px;
+            min-width: 260px;
+        }
+
+        .admin-input::placeholder {
+            color: var(--hb-muted);
         }
 
         .admin-input:focus,
         .admin-select:focus {
+            outline: none;
             border-color: var(--hb-red);
+            box-shadow: var(--focus-ring);
         }
 
-        /* BARRA DE EXCLUSÃO EM MASSA */
+        /* Barra de ações em massa */
         .bulk-action-bar {
             display: none;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            background: rgba(227, 6, 19, 0.12);
-            border: 1px solid rgba(227, 6, 19, 0.45);
-            border-radius: 12px;
+            background: var(--hb-red-soft);
+            border: 1px solid var(--hb-red-border);
+            border-radius: var(--radius-md);
             padding: 12px 18px;
             margin-bottom: 16px;
-            animation: fadeInBar .2s ease;
+            animation: fadeInBar 0.2s var(--ease);
         }
 
         .bulk-action-bar.visible {
@@ -505,8 +788,14 @@
         }
 
         @keyframes fadeInBar {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .bulk-info {
@@ -518,26 +807,33 @@
             gap: 10px;
         }
 
+        .bulk-info i {
+            color: #ff5c65;
+            font-size: 18px;
+        }
+
         .bulk-info strong {
             color: #ff5c65;
             font-size: 15px;
+            font-variant-numeric: tabular-nums;
         }
 
         .bulk-buttons {
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn-bulk-clear {
             background: transparent;
-            border: 1px solid #44495a;
-            color: #d1d5db;
-            border-radius: 8px;
+            border: 1px solid var(--hb-border-strong);
+            color: var(--hb-text-secondary);
+            border-radius: var(--radius-sm);
             padding: 8px 14px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s;
+            transition: border-color var(--transition-fast), color var(--transition-fast);
         }
 
         .btn-bulk-clear:hover {
@@ -549,7 +845,7 @@
             background: var(--hb-red);
             border: 1px solid var(--hb-red);
             color: #fff;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             padding: 8px 16px;
             font-size: 12px;
             font-weight: 800;
@@ -558,30 +854,30 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            transition: .2s;
+            transition: background var(--transition-fast), transform var(--transition-fast);
             box-shadow: 0 4px 14px rgba(227, 6, 19, 0.35);
         }
 
         .btn-bulk-delete:hover {
-            background: #ff1e2b;
+            background: var(--hb-red-bright);
             transform: translateY(-1px);
         }
 
-        /* CHECKBOX CUSTOMIZADO */
+        /* Checkbox */
         .hb-checkbox {
             width: 18px;
             height: 18px;
             accent-color: var(--hb-red);
             cursor: pointer;
-            border-radius: 4px;
             vertical-align: middle;
         }
 
+        /* Tabela */
         .dynamic-table-wrap {
             overflow-x: auto;
             border: 1px solid var(--hb-border);
-            border-radius: 12px;
-            background: #101217;
+            border-radius: var(--radius-md);
+            background: var(--hb-surface);
         }
 
         .dynamic-table {
@@ -592,7 +888,7 @@
         }
 
         .dynamic-table thead {
-            background: #171a22;
+            background: #171a23;
             border-bottom: 1px solid var(--hb-border);
         }
 
@@ -606,15 +902,21 @@
             white-space: nowrap;
         }
 
+        .dynamic-table th.col-check,
+        .dynamic-table td.col-check {
+            width: 46px;
+            text-align: center;
+        }
+
         .dynamic-table td {
-            padding: 16px;
-            border-bottom: 1px solid #1e212b;
+            padding: 15px 16px;
+            border-bottom: 1px solid #1e222d;
             font-size: 13px;
             vertical-align: middle;
         }
 
         .dynamic-table tbody tr {
-            transition: background .18s ease;
+            transition: background var(--transition-fast);
         }
 
         .dynamic-table tbody tr:hover {
@@ -622,7 +924,7 @@
         }
 
         .dynamic-table tbody tr.row-selected {
-            background: rgba(227, 6, 19, 0.11);
+            background: rgba(227, 6, 19, 0.12);
         }
 
         .dynamic-table tbody tr:last-child td {
@@ -638,15 +940,28 @@
 
         .cand-cell-sub {
             color: var(--hb-muted);
-            font-size: 11px;
+            font-size: 11.5px;
             display: block;
             margin-top: 3px;
         }
 
+        .cand-cell-address {
+            max-width: 215px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cand-cell-date {
+            color: var(--hb-muted);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
         .vaga-tag {
             display: inline-block;
-            background: rgba(227, 6, 19, 0.14);
-            color: #ff5c65;
+            background: var(--hb-red-soft);
+            color: #ff6b73;
             border: 1px solid rgba(227, 6, 19, 0.35);
             padding: 4px 10px;
             border-radius: 6px;
@@ -659,30 +974,30 @@
             align-items: center;
             gap: 6px;
             padding: 5px 11px;
-            border-radius: 50px;
+            border-radius: var(--radius-pill);
             font-size: 11px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: .5px;
+            letter-spacing: 0.5px;
             white-space: nowrap;
         }
 
         .status-badge.pendente {
-            background: rgba(245, 158, 11, 0.14);
+            background: var(--hb-amber-soft);
             color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.4);
+            border: 1px solid var(--hb-amber-border);
         }
 
         .status-badge.aprovado {
-            background: rgba(34, 197, 94, 0.14);
+            background: var(--hb-green-soft);
             color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.4);
+            border: 1px solid var(--hb-green-border);
         }
 
         .status-badge.recusado {
-            background: rgba(239, 68, 68, 0.14);
+            background: var(--hb-danger-soft);
             color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.4);
+            border: 1px solid var(--hb-danger-border);
         }
 
         .table-actions {
@@ -694,7 +1009,7 @@
 
         .btn-tbl {
             border: 1px solid transparent;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             padding: 7px 11px;
             font-size: 11px;
             font-weight: 800;
@@ -703,36 +1018,36 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            transition: .2s;
+            transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
             text-decoration: none;
         }
 
         .btn-tbl-accept {
-            background: rgba(34, 197, 94, 0.16);
+            background: var(--hb-green-soft);
             color: #4ade80;
-            border-color: rgba(34, 197, 94, 0.4);
+            border-color: var(--hb-green-border);
         }
 
         .btn-tbl-accept:hover {
-            background: #22c55e;
-            color: #fff;
+            background: var(--hb-green);
+            color: #06130b;
         }
 
         .btn-tbl-reject {
-            background: rgba(245, 158, 11, 0.14);
+            background: var(--hb-amber-soft);
             color: #fbbf24;
-            border-color: rgba(245, 158, 11, 0.35);
+            border-color: var(--hb-amber-border);
         }
 
         .btn-tbl-reject:hover {
-            background: #f59e0b;
+            background: var(--hb-amber);
             color: #111;
         }
 
         .btn-tbl-view {
-            background: #1d2029;
+            background: var(--hb-card-elevated);
             color: #e5e7eb;
-            border-color: #323746;
+            border-color: var(--hb-border-strong);
         }
 
         .btn-tbl-view:hover {
@@ -741,30 +1056,33 @@
         }
 
         .btn-tbl-whats {
-            background: rgba(37, 211, 102, 0.16);
-            color: #25d366;
-            border-color: rgba(37, 211, 102, 0.4);
+            background: var(--hb-whatsapp-soft);
+            color: var(--hb-whatsapp);
+            border-color: var(--hb-whatsapp-border);
         }
 
         .btn-tbl-whats:hover {
-            background: #25d366;
-            color: #fff;
+            background: var(--hb-whatsapp);
+            color: #06160c;
         }
 
         .btn-tbl-trash {
-            background: rgba(239, 68, 68, 0.16);
+            background: var(--hb-danger-soft);
             color: #f87171;
-            border-color: rgba(239, 68, 68, 0.4);
+            border-color: var(--hb-danger-border);
         }
 
         .btn-tbl-trash:hover {
-            background: #ef4444;
+            background: var(--hb-danger);
             color: #fff;
         }
 
-        /* OUTROS ELEMENTOS DO DASHBOARD */
+        /* =========================================================
+           10. GRÁFICO, LISTAS & CALENDÁRIO
+           ========================================================= */
         .chart-wrap {
-            height: 270px;
+            height: 275px;
+            position: relative;
         }
 
         .sales-list > div,
@@ -775,9 +1093,18 @@
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            padding: 14px 0;
-            border-bottom: 1px solid #252832;
-            font-size: 13px;
+            padding: 13px 10px;
+            border-bottom: 1px solid #232733;
+            font-size: 13.5px;
+            border-radius: 6px;
+            transition: background var(--transition-fast);
+        }
+
+        .sales-list > div:hover,
+        .training-list > div:hover,
+        .student-list > div:hover,
+        .instructor-list > div:hover {
+            background: rgba(255, 255, 255, 0.025);
         }
 
         .sales-list > div:last-child,
@@ -791,71 +1118,236 @@
         .training-list span,
         .student-list span,
         .instructor-list span {
-            color: #b4bac6;
+            color: var(--hb-text-secondary);
         }
 
         .sales-list strong {
             color: #fff;
+            font-variant-numeric: tabular-nums;
         }
 
         .student-status,
         .status-aprovado {
-            color: #22c55e !important;
-            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--hb-green-soft);
+            border: 1px solid var(--hb-green-border);
+            color: #4ade80 !important;
+            font-size: 10.5px;
             font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
         }
 
         .empty-state {
             color: var(--hb-muted);
             font-size: 13px;
-            padding: 24px 12px;
+            padding: 28px 14px;
             text-align: center;
         }
 
+        .empty-state i {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
+            color: var(--hb-red);
+        }
+
+        /* Calendário */
         .calendar-scroll {
             overflow-x: auto;
+            border: 1px solid var(--hb-border);
+            border-radius: var(--radius-md);
+            background: var(--hb-surface);
         }
 
         .calendar {
             width: 100%;
-            min-width: 700px;
+            min-width: 680px;
             border-collapse: collapse;
         }
 
         .calendar th,
         .calendar td {
             border: 1px solid var(--hb-border);
-            padding: 13px;
+            padding: 14px 12px;
             text-align: center;
             font-size: 12px;
         }
 
-        .calendar th {
+        .calendar thead th {
             color: var(--hb-muted);
-            background: #111318;
+            background: #171a23;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-top: 0;
+        }
+
+        .calendar tbody td:first-child {
+            font-weight: 800;
+            color: var(--hb-text-secondary);
+            background: #13151d;
+            font-variant-numeric: tabular-nums;
         }
 
         .calendar .training {
-            background: rgba(227, 6, 19, 0.16);
-            color: #ff4d57;
+            background: var(--hb-red-soft);
+            color: #ff6b73;
             font-weight: 800;
+            letter-spacing: 0.6px;
         }
 
-        /* MODAL DETALHES DO CANDIDATO */
-        .modal {
+        /* =========================================================
+           11. PAINEL DO ALUNO (DADOS & METAS)
+           ========================================================= */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .info-grid > div {
+            background: var(--hb-surface);
+            border: 1px solid var(--hb-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .info-grid span {
+            display: block;
+            color: var(--hb-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .info-grid strong {
+            font-size: 13.5px;
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .goal-box label {
+            display: block;
+            color: var(--hb-muted);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin: 12px 0 6px;
+        }
+
+        .goal-box label:first-child {
+            margin-top: 0;
+        }
+
+        .goal-box input[type="text"] {
+            width: 100%;
+            height: 44px;
+            background: var(--hb-surface);
+            border: 1px solid var(--hb-border);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 13.5px;
+            padding: 0 14px;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .goal-box input[type="text"]:focus {
+            outline: none;
+            border-color: var(--hb-red);
+            box-shadow: var(--focus-ring);
+        }
+
+        .goal-progress-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 16px;
+            margin-bottom: 6px;
+        }
+
+        .goal-progress-head label {
+            margin: 0;
+        }
+
+        .goal-progress-head strong {
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--hb-red-bright);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-line {
+            height: 9px;
+            background: #232734;
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            margin: 8px 0 12px;
+        }
+
+        .progress-line div {
+            height: 100%;
+            background: linear-gradient(90deg, var(--hb-red-dark), var(--hb-red-bright));
+            border-radius: var(--radius-pill);
+            transition: width 0.15s ease;
+        }
+
+        .goal-box input[type="range"] {
+            width: 100%;
+            accent-color: var(--hb-red);
+            cursor: pointer;
+        }
+
+        .goal-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        /* =========================================================
+           12. MODAIS (FICHA DO CANDIDATO & CONFIRMAÇÃO)
+           ========================================================= */
+        .modal,
+        .hb-confirm-modal {
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 9999;
-            background: rgba(0, 0, 0, .85);
+            background: rgba(5, 6, 9, 0.84);
             backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             align-items: center;
             justify-content: center;
             padding: 20px;
         }
 
-        .modal.show {
+        .modal {
+            z-index: 9999;
+        }
+
+        .hb-confirm-modal {
+            z-index: 10050;
+        }
+
+        .modal.show,
+        .hb-confirm-modal.show {
             display: flex;
+            animation: fadeInModal 0.2s var(--ease);
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .modal-box {
@@ -863,28 +1355,31 @@
             max-width: 780px;
             max-height: 90vh;
             overflow-y: auto;
-            background: #14161c;
-            border: 1px solid #323644;
+            background: #14161e;
+            border: 1px solid var(--hb-border-strong);
             border-top: 4px solid var(--hb-red);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             padding: 32px;
             position: relative;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+            box-shadow: var(--shadow-lg);
         }
 
         .modal-close {
             position: absolute;
             right: 18px;
             top: 18px;
-            width: 36px;
-            height: 36px;
-            border: 1px solid #2d313e;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--hb-border-strong);
             border-radius: 10px;
-            background: #1c1f28;
+            background: var(--hb-card-elevated);
             color: #fff;
-            font-size: 18px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            transition: .2s;
+            transition: background var(--transition-fast), border-color var(--transition-fast);
         }
 
         .modal-close:hover {
@@ -894,7 +1389,7 @@
 
         .modal-title {
             margin-bottom: 24px;
-            padding-right: 45px;
+            padding-right: 48px;
         }
 
         .modal-title span {
@@ -906,21 +1401,22 @@
         }
 
         .modal-title h2 {
-            margin: 5px 0 0;
-            font-family: Oswald, sans-serif;
+            margin: 6px 0 0;
+            font-family: var(--font-display);
             text-transform: uppercase;
-            font-size: 30px;
+            font-size: 28px;
+            line-height: 1.15;
         }
 
         .candidate-info {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
         }
 
-        .candidate-info div {
-            background: #0e1015;
-            border: 1px solid #262a36;
+        .candidate-info > div {
+            background: var(--hb-surface);
+            border: 1px solid var(--hb-border);
             border-radius: 10px;
             padding: 14px 16px;
         }
@@ -932,17 +1428,17 @@
         .candidate-info small {
             display: block;
             color: var(--hb-muted);
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: .8px;
+            letter-spacing: 0.8px;
             margin-bottom: 6px;
         }
 
         .candidate-info strong,
         .candidate-info p {
             color: #fff;
-            font-size: 13px;
+            font-size: 13.5px;
             margin: 0;
             line-height: 1.6;
             word-break: break-word;
@@ -956,95 +1452,77 @@
 
         .curriculo-box i {
             color: var(--hb-red);
-            font-size: 24px;
+            font-size: 22px;
+            flex-shrink: 0;
         }
 
         .modal-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
             margin-top: 24px;
         }
 
         .modal-button {
-            border: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid transparent;
             border-radius: 10px;
-            padding: 15px;
+            padding: 14px;
             cursor: pointer;
             font-weight: 800;
             font-size: 12px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            transition: .2s;
+            transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
         }
 
         .approve {
-            background: #22c55e;
-            color: #fff;
+            background: var(--hb-green);
+            color: #06130b;
         }
 
         .approve:hover {
             background: #16a34a;
+            color: #fff;
         }
 
         .reject {
-            background: #262934;
+            background: var(--hb-card-elevated);
             color: #fff;
-            border: 1px solid #3a3f4f;
+            border-color: var(--hb-border-strong);
         }
 
         .reject:hover {
-            background: #f59e0b;
-            border-color: #f59e0b;
+            background: var(--hb-amber);
+            border-color: var(--hb-amber);
             color: #111;
         }
 
         .delete-modal-btn {
-            background: rgba(239, 68, 68, 0.16);
+            background: var(--hb-danger-soft);
             color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-color: var(--hb-danger-border);
         }
 
         .delete-modal-btn:hover {
-            background: #ef4444;
+            background: var(--hb-danger);
             color: #fff;
         }
 
-        /* =========================================================
-           MODAL CUSTOMIZADO DE CONFIRMAÇÃO (SUBSTITUI CONFIRM NATIVO)
-           ========================================================= */
-        .hb-confirm-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 10050;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(6px);
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .hb-confirm-modal.show {
-            display: flex;
-            animation: fadeInConfirm .2s ease;
-        }
-
-        @keyframes fadeInConfirm {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
+        /* Modal de confirmação */
         .hb-confirm-box {
             width: 100%;
             max-width: 430px;
-            background: #15171e;
-            border: 1px solid #2e3240;
+            background: #15171f;
+            border: 1px solid var(--hb-border-strong);
             border-top: 4px solid var(--hb-red);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             padding: 28px;
             text-align: center;
-            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+            box-shadow: var(--shadow-lg);
         }
 
         .hb-confirm-icon {
@@ -1052,9 +1530,9 @@
             height: 60px;
             margin: 0 auto 16px;
             border-radius: 50%;
-            background: rgba(227, 6, 19, 0.15);
-            border: 1px solid rgba(227, 6, 19, 0.4);
-            color: #ff4d57;
+            background: var(--hb-red-soft);
+            border: 1px solid var(--hb-red-border);
+            color: #ff5c65;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1063,7 +1541,7 @@
 
         .hb-confirm-box h3 {
             margin: 0 0 8px;
-            font-family: Oswald, sans-serif;
+            font-family: var(--font-display);
             font-size: 23px;
             text-transform: uppercase;
             color: #fff;
@@ -1072,7 +1550,7 @@
         .hb-confirm-box p {
             margin: 0 0 24px;
             color: var(--hb-muted);
-            font-size: 13px;
+            font-size: 13.5px;
             line-height: 1.55;
         }
 
@@ -1083,16 +1561,16 @@
         }
 
         .hb-confirm-cancel {
-            background: #1f222c;
-            border: 1px solid #353948;
-            color: #d1d5db;
+            background: var(--hb-card-elevated);
+            border: 1px solid var(--hb-border-strong);
+            color: var(--hb-text-secondary);
             border-radius: 10px;
             padding: 13px;
             font-size: 12px;
             font-weight: 800;
             text-transform: uppercase;
             cursor: pointer;
-            transition: .2s;
+            transition: border-color var(--transition-fast), color var(--transition-fast);
         }
 
         .hb-confirm-cancel:hover {
@@ -1110,32 +1588,36 @@
             font-weight: 800;
             text-transform: uppercase;
             cursor: pointer;
-            transition: .2s;
+            transition: background var(--transition-fast);
             box-shadow: 0 6px 20px rgba(227, 6, 19, 0.35);
         }
 
         .hb-confirm-ok:hover {
-            background: #ff1e2b;
+            background: var(--hb-red-bright);
         }
 
-        /* TOAST NOTIFICATION */
+        /* =========================================================
+           13. TOAST NOTIFICATION
+           ========================================================= */
         #adminToast {
             position: fixed;
             bottom: 24px;
             right: 24px;
             z-index: 10100;
-            background: #161922;
-            border: 1px solid var(--hb-border);
+            max-width: min(420px, calc(100vw - 32px));
+            background: #161923;
+            border: 1px solid var(--hb-border-strong);
             border-left: 4px solid var(--hb-green);
             color: #fff;
             padding: 14px 20px;
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-            transform: translateY(120%);
+            box-shadow: var(--shadow-md);
+            transform: translateY(140%);
             opacity: 0;
-            transition: all .3s ease;
+            pointer-events: none;
+            transition: transform 0.28s var(--ease), opacity 0.28s var(--ease);
         }
 
         #adminToast.show {
@@ -1143,127 +1625,71 @@
             opacity: 1;
         }
 
-        /* ESTILOS ALUNO */
-        .red-button,
-        .outline-button {
-            border: 0;
-            border-radius: 8px;
-            padding: 12px 18px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: .2s;
-            margin-top: 12px;
-        }
-
-        .red-button {
-            background: var(--hb-red);
-            color: #fff;
-        }
-
-        .membership-count {
-            text-align: center;
-            border-left: 1px solid #333;
-            padding-left: 35px;
-        }
-
-        .membership-count small,
-        .membership-count span {
-            display: block;
-            color: #888;
-            font-size: 10px;
-            text-transform: uppercase;
-        }
-
-        .membership-count strong {
-            color: var(--hb-red);
-            font-family: Oswald, sans-serif;
-            font-size: 48px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
-        .info-grid span {
-            display: block;
-            color: #777;
-            font-size: 10px;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        .info-grid strong {
-            font-size: 13px;
-            word-break: break-word;
-        }
-
-        .goal-box label {
-            display: block;
-            color: #777;
-            font-size: 10px;
-            text-transform: uppercase;
-            margin: 10px 0 6px;
-        }
-
-        .goal-box input[type=text] {
-            width: 100%;
-            height: 42px;
-            background: #202020;
-            border: 1px solid #333;
-            border-radius: 8px;
-            color: #fff;
-            padding: 0 12px;
-        }
-
-        .goal-box input[type=range] {
-            width: 100%;
-            accent-color: var(--hb-red);
-        }
-
-        .progress-line {
-            height: 7px;
-            background: #2b2b2b;
-            border-radius: 6px;
-            overflow: hidden;
-            margin: 8px 0;
-        }
-
-        .progress-line div {
-            height: 100%;
-            background: var(--hb-red);
-        }
-
-        #studentDashboard,
-        #adminDashboard {
-            display: none;
-        }
-
-        @media(max-width:950px) {
+        /* =========================================================
+           14. RESPONSIVIDADE & PREFERÊNCIAS DO USUÁRIO
+           ========================================================= */
+        @media (max-width: 1024px) {
             .stats-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .dashboard-grid,
-            .admin-actions,
-            .modal-actions {
+            .admin-actions {
                 grid-template-columns: 1fr;
             }
         }
 
-        @media(max-width:600px) {
+        @media (max-width: 860px) {
+            .dashboard-grid,
+            .modal-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-hero,
+            .membership-hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+
+            .membership-count {
+                width: 100%;
+                border-left: 0;
+                border-top: 1px solid var(--hb-border);
+                padding-left: 0;
+                padding-top: 18px;
+                text-align: left;
+                display: flex;
+                align-items: baseline;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .membership-count strong {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 600px) {
             .profile-page {
-                padding: 20px 12px 40px;
+                padding: 18px 14px 48px;
             }
 
             .profile-top {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
+                align-items: stretch;
+                padding: 18px;
             }
 
-            .candidate-info {
+            .logout {
+                width: 100%;
+            }
+
+            .dashboard-card {
+                padding: 20px;
+            }
+
+            .candidate-info,
+            .info-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1271,12 +1697,27 @@
                 grid-column: auto;
             }
 
-            .modal-box {
-                padding: 22px;
+            .toolbar-inputs,
+            .admin-search-wrap,
+            .admin-input,
+            .admin-select {
+                width: 100%;
+                min-width: 0;
             }
 
-            .admin-input {
-                min-width: 100%;
+            .modal-box {
+                padding: 22px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
@@ -1290,34 +1731,34 @@
         <header class="profile-top">
             <div class="profile-identity">
                 <div class="profile-photo-wrap">
-                    <img id="profilePhoto" class="profile-photo" alt="Foto">
-                    <div id="profileFallback" class="profile-photo-fallback">
+                    <img id="profilePhoto" class="profile-photo" alt="Foto de perfil">
+                    <div id="profileFallback" class="profile-photo-fallback" aria-hidden="true">
                         <i class="fa fa-user"></i>
                     </div>
 
-                    <label class="photo-edit" for="photoInput" title="Alterar foto">
-                        <i class="fa fa-camera"></i>
+                    <label class="photo-edit" for="photoInput" title="Alterar foto de perfil" aria-label="Alterar foto de perfil">
+                        <i class="fa fa-camera" aria-hidden="true"></i>
                     </label>
 
                     <input id="photoInput" type="file" accept="image/*">
                 </div>
 
-                <div>
+                <div class="profile-identity-meta">
                     <span class="profile-kicker">Área exclusiva</span>
                     <h1 id="profileName"></h1>
                     <p id="profileRole"></p>
                 </div>
             </div>
 
-            <button class="logout" id="logout">
-                <i class="fa fa-sign-out"></i> SAIR
+            <button type="button" class="logout" id="logout">
+                <i class="fa fa-sign-out" aria-hidden="true"></i> SAIR
             </button>
         </header>
 
         <!-- =========================================================
              PAINEL ADMINISTRATIVO
              ========================================================= -->
-        <section id="adminDashboard">
+        <section id="adminDashboard" aria-label="Painel Administrativo">
 
             <div class="admin-hero">
                 <div>
@@ -1327,57 +1768,57 @@
                 </div>
 
                 <div class="admin-badge">
-                    <i class="fa fa-shield"></i> ADMIN MASTER
+                    <i class="fa fa-shield" aria-hidden="true"></i> ADMIN MASTER
                 </div>
             </div>
 
             <!-- KPIs -->
             <div class="stats-grid">
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-users"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-users" aria-hidden="true"></i></div>
                     <span>Alunos ativos</span>
                     <strong id="adminStudents">0</strong>
                 </div>
 
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-id-badge"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-id-badge" aria-hidden="true"></i></div>
                     <span>Instrutores</span>
                     <strong id="adminInstructors">0</strong>
                 </div>
 
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-file-text"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-file-text" aria-hidden="true"></i></div>
                     <span>Currículos pendentes</span>
                     <strong id="adminCandidates">0</strong>
                 </div>
 
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-check-circle"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-check-circle" aria-hidden="true"></i></div>
                     <span>Candidatos aprovados</span>
-                    <strong id="adminApprovedCount" style="color: #22c55e;">0</strong>
+                    <strong id="adminApprovedCount" class="text-success">0</strong>
                 </div>
             </div>
 
             <!-- AÇÕES RÁPIDAS -->
             <div class="admin-actions">
-                <button class="action-button" id="openInstructor">
-                    <i class="fa fa-user-plus"></i>
+                <button type="button" class="action-button" id="openInstructor">
+                    <i class="fa fa-user-plus" aria-hidden="true"></i>
                     <div>
                         <strong>Cadastrar instrutor</strong>
                         <small>Adicionar um novo profissional à equipe</small>
                     </div>
                 </button>
 
-                <button class="action-button" id="openCandidates">
-                    <i class="fa fa-file-text-o"></i>
+                <button type="button" class="action-button" id="openCandidates">
+                    <i class="fa fa-file-text-o" aria-hidden="true"></i>
                     <div>
                         <strong>Próxima candidatura pendente</strong>
                         <small><span id="candidateActionText">Nenhuma pendente</span></small>
                     </div>
                 </button>
 
-                <button class="action-button" onclick="window.open('/pgs/trabalhe.html', '_blank')">
-                    <i class="fa fa-external-link"></i>
+                <button type="button" class="action-button" onclick="window.open('/pgs/trabalhe.html', '_blank', 'noopener,noreferrer')">
+                    <i class="fa fa-external-link" aria-hidden="true"></i>
                     <div>
                         <strong>Abrir Trabalhe Conosco</strong>
                         <small>Testar envio de novo currículo no formulário</small>
@@ -1389,31 +1830,31 @@
             <section class="dashboard-card full careers-admin-card" id="secao-tabela-curriculos">
                 <div class="card-head">
                     <div class="card-head-title">
-                        <i class="fa fa-briefcase"></i>
-                        <h2>Banco de Currículos & Candidaturas (Trabalhe Conosco)</h2>
+                        <i class="fa fa-briefcase" aria-hidden="true"></i>
+                        <h2>Banco de Currículos &amp; Candidaturas (Trabalhe Conosco)</h2>
                     </div>
-                    <span style="font-size: 12px; color: var(--hb-muted);">
+                    <span class="card-head-hint">
                         Marque as caixas para exclusão em lote ou use a lixeira individual em cada item
                     </span>
                 </div>
 
                 <!-- BARRA DE EXCLUSÃO EM MASSA -->
-                <div class="bulk-action-bar" id="bulkActionBar">
+                <div class="bulk-action-bar" id="bulkActionBar" role="region" aria-live="polite">
                     <div class="bulk-info">
-                        <i class="fa fa-check-square-o" style="color: #ff5c65; font-size: 18px;"></i>
+                        <i class="fa fa-check-square-o" aria-hidden="true"></i>
                         <span><strong id="selectedCountText">0</strong> currículo(s) selecionado(s)</span>
                     </div>
                     <div class="bulk-buttons">
                         <button type="button" class="btn-bulk-clear" id="btnClearSelection">Desmarcar todos</button>
                         <button type="button" class="btn-bulk-delete" id="btnDeleteSelected">
-                            <i class="fa fa-trash"></i> Excluir Selecionados
+                            <i class="fa fa-trash" aria-hidden="true"></i> Excluir Selecionados
                         </button>
                     </div>
                 </div>
 
                 <!-- BARRA DE FILTROS E BUSCA DINÂMICA -->
                 <div class="table-toolbar">
-                    <div class="filter-pills" id="statusFilterPills">
+                    <div class="filter-pills" id="statusFilterPills" role="group" aria-label="Filtrar por status">
                         <button type="button" class="filter-pill active" data-status="todos">
                             Todos <span class="pill-count" id="cnt-todos">0</span>
                         </button>
@@ -1429,7 +1870,7 @@
                     </div>
 
                     <div class="toolbar-inputs">
-                        <select id="filterVagaSelect" class="admin-select">
+                        <select id="filterVagaSelect" class="admin-select" aria-label="Filtrar por vaga">
                             <option value="todas">Todas as vagas</option>
                             <option value="Instrutor(a) de Boxe">Instrutor(a) de Boxe</option>
                             <option value="Recepcionista / Atendimento">Recepcionista / Atendimento</option>
@@ -1439,8 +1880,8 @@
                         </select>
 
                         <div class="admin-search-wrap">
-                            <i class="fa fa-search"></i>
-                            <input type="text" id="searchCandidateInput" class="admin-input" placeholder="Buscar por nome, CPF, e-mail ou cidade...">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                            <input type="text" id="searchCandidateInput" class="admin-input" placeholder="Buscar por nome, CPF, e-mail ou cidade..." aria-label="Buscar candidato">
                         </div>
                     </div>
                 </div>
@@ -1450,13 +1891,13 @@
                     <table class="dynamic-table">
                         <thead>
                             <tr>
-                                <th style="width: 44px; text-align: center;">
-                                    <input type="checkbox" id="selectAllCheckbox" class="hb-checkbox" title="Selecionar todos visíveis">
+                                <th class="col-check">
+                                    <input type="checkbox" id="selectAllCheckbox" class="hb-checkbox" title="Selecionar todos visíveis" aria-label="Selecionar todos os currículos visíveis">
                                 </th>
                                 <th>Candidato / CPF</th>
-                                <th>Vaga & Turno</th>
+                                <th>Vaga &amp; Turno</th>
                                 <th>Pretensão</th>
-                                <th>Contato & Cidade</th>
+                                <th>Contato &amp; Cidade</th>
                                 <th>Data</th>
                                 <th>Status</th>
                                 <th>Ações</th>
@@ -1472,7 +1913,7 @@
                 <section class="dashboard-card">
                     <div class="card-head">
                         <div class="card-head-title">
-                            <i class="fa fa-bar-chart"></i>
+                            <i class="fa fa-bar-chart" aria-hidden="true"></i>
                             <h2>Desempenho mensal</h2>
                         </div>
                     </div>
@@ -1485,7 +1926,7 @@
                 <section class="dashboard-card">
                     <div class="card-head">
                         <div class="card-head-title">
-                            <i class="fa fa-shopping-cart"></i>
+                            <i class="fa fa-shopping-cart" aria-hidden="true"></i>
                             <h2>Resumo de vendas</h2>
                         </div>
                     </div>
@@ -1505,7 +1946,7 @@
                         </div>
                         <div>
                             <span>Total no mês</span>
-                            <strong style="color: #22c55e;">R$ 3.280</strong>
+                            <strong class="text-success">R$ 3.280</strong>
                         </div>
                     </div>
                 </section>
@@ -1516,7 +1957,7 @@
                 <section class="dashboard-card">
                     <div class="card-head">
                         <div class="card-head-title">
-                            <i class="fa fa-users"></i>
+                            <i class="fa fa-users" aria-hidden="true"></i>
                             <h2>Instrutores da equipe</h2>
                         </div>
                     </div>
@@ -1526,7 +1967,7 @@
                 <section class="dashboard-card">
                     <div class="card-head">
                         <div class="card-head-title">
-                            <i class="fa fa-users"></i>
+                            <i class="fa fa-users" aria-hidden="true"></i>
                             <h2>Alunos cadastrados</h2>
                         </div>
                     </div>
@@ -1538,7 +1979,7 @@
             <section class="dashboard-card full">
                 <div class="card-head">
                     <div class="card-head-title">
-                        <i class="fa fa-calendar"></i>
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
                         <h2>Agenda semanal</h2>
                     </div>
                 </div>
@@ -1595,7 +2036,7 @@
         <!-- =========================================================
              PAINEL DO ALUNO
              ========================================================= -->
-        <section id="studentDashboard">
+        <section id="studentDashboard" aria-label="Painel do Aluno">
 
             <div class="membership-hero">
                 <div>
@@ -1613,24 +2054,24 @@
 
             <div class="stats-grid">
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-calendar"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-calendar" aria-hidden="true"></i></div>
                     <span>Próximo treino</span>
                     <strong>Hoje</strong>
                 </div>
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-clock-o"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
                     <span>Horário</span>
                     <strong>18:00</strong>
                 </div>
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-bolt"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-bolt" aria-hidden="true"></i></div>
                     <span>Modalidade</span>
                     <strong>Boxe</strong>
                 </div>
                 <div class="stat">
-                    <div class="stat-icon-bg"><i class="fa fa-check-circle"></i></div>
+                    <div class="stat-icon-bg"><i class="fa fa-check-circle" aria-hidden="true"></i></div>
                     <span>Status</span>
-                    <strong style="color:#22c55e">ATIVO</strong>
+                    <strong class="text-success">ATIVO</strong>
                 </div>
             </div>
 
@@ -1638,7 +2079,7 @@
                 <section class="dashboard-card">
                     <div class="card-head">
                         <div class="card-head-title">
-                            <i class="fa fa-user"></i>
+                            <i class="fa fa-user" aria-hidden="true"></i>
                             <h2>Meus dados</h2>
                         </div>
                     </div>
@@ -1674,24 +2115,31 @@
                 <section class="dashboard-card">
                     <div class="card-head">
                         <div class="card-head-title">
-                            <i class="fa fa-bullseye"></i>
+                            <i class="fa fa-bullseye" aria-hidden="true"></i>
                             <h2>Minha meta</h2>
                         </div>
                     </div>
 
                     <div class="goal-box">
-                        <label>Objetivo</label>
-                        <input id="studentGoal" type="text">
+                        <label for="studentGoal">Objetivo</label>
+                        <input id="studentGoal" type="text" placeholder="Ex.: Melhorar condicionamento físico">
 
-                        <label>Progresso</label>
+                        <div class="goal-progress-head">
+                            <label for="studentProgress">Progresso</label>
+                            <strong id="studentProgressValue">35%</strong>
+                        </div>
+
                         <div class="progress-line">
                             <div id="studentProgressBar"></div>
                         </div>
 
                         <input id="studentProgress" type="range" min="0" max="100" value="35">
-                        <strong id="studentProgressValue">35%</strong>
 
-                        <button id="saveGoal" class="red-button">SALVAR</button>
+                        <div class="goal-actions">
+                            <button type="button" id="saveGoal" class="red-button">
+                                <i class="fa fa-save" aria-hidden="true"></i> SALVAR
+                            </button>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -1699,7 +2147,7 @@
             <section class="dashboard-card">
                 <div class="card-head">
                     <div class="card-head-title">
-                        <i class="fa fa-calendar"></i>
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
                         <h2>Meu calendário de treinos</h2>
                     </div>
                 </div>
@@ -1749,11 +2197,11 @@
 <!-- =========================================================
      MODAL FICHA COMPLETA DO CANDIDATO
      ========================================================= -->
-<div class="modal" id="candidateModal">
+<div class="modal" id="candidateModal" role="dialog" aria-modal="true" aria-labelledby="candidateModalName">
     <div class="modal-box">
 
-        <button class="modal-close" id="candidateModalClose">
-            <i class="fa fa-times"></i>
+        <button type="button" class="modal-close" id="candidateModalClose" aria-label="Fechar ficha do candidato">
+            <i class="fa fa-times" aria-hidden="true"></i>
         </button>
 
         <div class="modal-title">
@@ -1770,17 +2218,17 @@
 
             <div>
                 <small>CPF</small>
-                <strong id="detailCpf"></strong>
+                <strong id="detailCpf" class="tabular-nums"></strong>
             </div>
 
             <div>
                 <small>Data de nascimento</small>
-                <strong id="detailBirth"></strong>
+                <strong id="detailBirth" class="tabular-nums"></strong>
             </div>
 
             <div>
                 <small>Vaga / Área pretendida</small>
-                <strong id="detailArea" style="color: #ff5c65;"></strong>
+                <strong id="detailArea" class="text-accent"></strong>
             </div>
 
             <div>
@@ -1790,7 +2238,7 @@
 
             <div>
                 <small>WhatsApp / Telefone</small>
-                <strong id="detailPhone"></strong>
+                <strong id="detailPhone" class="tabular-nums"></strong>
             </div>
 
             <div>
@@ -1800,12 +2248,12 @@
 
             <div>
                 <small>Pretensão salarial</small>
-                <strong id="detailSalary" style="color: #22c55e;"></strong>
+                <strong id="detailSalary" class="text-success tabular-nums"></strong>
             </div>
 
             <div>
                 <small>Data da candidatura</small>
-                <strong id="detailDate"></strong>
+                <strong id="detailDate" class="tabular-nums"></strong>
             </div>
 
             <div>
@@ -1819,14 +2267,14 @@
             </div>
 
             <div class="full">
-                <small>Apresentação & Experiência Profissional</small>
+                <small>Apresentação &amp; Experiência Profissional</small>
                 <p id="detailMessage"></p>
             </div>
 
             <div class="full">
                 <small>CREF / Currículo / LinkedIn</small>
                 <div class="curriculo-box">
-                    <i class="fa fa-file-text-o"></i>
+                    <i class="fa fa-file-text-o" aria-hidden="true"></i>
                     <strong id="detailCurriculo"></strong>
                 </div>
             </div>
@@ -1834,16 +2282,16 @@
         </div>
 
         <div class="modal-actions" id="candidateActions">
-            <button class="modal-button approve" id="approveCandidate">
-                <i class="fa fa-check"></i> ACEITAR
+            <button type="button" class="modal-button approve" id="approveCandidate">
+                <i class="fa fa-check" aria-hidden="true"></i> ACEITAR
             </button>
 
-            <button class="modal-button reject" id="rejectCandidate">
-                <i class="fa fa-times"></i> RECUSAR
+            <button type="button" class="modal-button reject" id="rejectCandidate">
+                <i class="fa fa-times" aria-hidden="true"></i> RECUSAR
             </button>
 
-            <button class="modal-button delete-modal-btn" id="deleteCandidateModalBtn">
-                <i class="fa fa-trash"></i> EXCLUIR
+            <button type="button" class="modal-button delete-modal-btn" id="deleteCandidateModalBtn">
+                <i class="fa fa-trash" aria-hidden="true"></i> EXCLUIR
             </button>
         </div>
 
@@ -1856,7 +2304,7 @@
 <div class="hb-confirm-modal" id="hbConfirmModal" role="dialog" aria-modal="true" aria-labelledby="hbConfirmTitle">
     <div class="hb-confirm-box">
         <div class="hb-confirm-icon">
-            <i class="fa fa-trash"></i>
+            <i class="fa fa-trash" aria-hidden="true"></i>
         </div>
         <h3 id="hbConfirmTitle">Confirmar exclusão</h3>
         <p id="hbConfirmMessage">Deseja realmente excluir este item permanentemente?</p>
@@ -1867,13 +2315,52 @@
     </div>
 </div>
 
-<div id="adminToast"></div>
+<div id="adminToast" role="status" aria-live="polite"></div>
+    <div id="acessibilidade-placeholder"></div>
+
+    <script src="/assets/js/acessibilidade.js"></script>
 
 <script>
+function carregar(url, idDestino) {
+    return fetch(url)
+        .then(function (res) {
+            if (!res.ok) throw new Error(url + " -> " + res.status);
+            return res.text();
+        })
+        .then(function (html) {
+            var el = document.getElementById(idDestino);
+            if (el) el.innerHTML = html;
+        })
+        .catch(function (err) {
+            console.error("Erro ao carregar componente:", err);
+        });
+}
+
+// O loader vem primeiro, sozinho
+carregar("/components/loader.html", "hitboxe-loader").then(function () {
+    document.dispatchEvent(new Event("loaderReady"));
+});
+
+// O resto carrega em paralelo
+Promise.all([
+    carregar("/components/acessibilidade.html", "acessibilidade-placeholder")
+]).then(function () {
+    document.dispatchEvent(new Event("componentsLoaded"));
+});
+
+// Rede de segurança: se algo falhar, o loader não prende o site
+setTimeout(function () {
+    var l = document.getElementById("hitboxe-loader");
+    if (l) l.classList.add("loader-hidden");
+}, 8000);
+
+
+
+
 (function () {
     "use strict";
 
-    // Bloqueia qualquer alert/confirm nativo residual nesta página
+    // Bloqueia qualquer alert nativo residual nesta página
     window.alert = function (msg) {
         showToast(String(msg || ""), false);
     };
@@ -1953,6 +2440,14 @@
 
     document.getElementById("hbConfirmModal").addEventListener("click", function (e) {
         if (e.target === this) closeCustomConfirm();
+    });
+
+    // Fecha modais com a tecla ESC
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            closeCustomConfirm();
+            closeCandidate();
+        }
     });
 
     const profileName = document.getElementById("profileName");
@@ -2087,12 +2582,17 @@
                 data: {
                     labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set"],
                     datasets: [{
-                        label: "Desempenho",
+                        label: "Desempenho (%)",
                         data: [62, 67, 65, 74, 71, 79, 76, 86, 91],
                         borderColor: "#e30613",
-                        backgroundColor: "rgba(227, 6, 19, 0.15)",
+                        backgroundColor: "rgba(227, 6, 19, 0.16)",
+                        pointBackgroundColor: "#ff1e2b",
+                        pointBorderColor: "#16181f",
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
                         borderWidth: 3,
-                        tension: .35,
+                        tension: 0.35,
                         fill: true
                     }]
                 },
@@ -2100,11 +2600,32 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { labels: { color: "#aaa" } }
+                        legend: {
+                            labels: {
+                                color: "#cbd2df",
+                                font: { family: "Mulish, Arial, sans-serif", weight: "700" }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: "#11131a",
+                            borderColor: "#353a49",
+                            borderWidth: 1,
+                            titleColor: "#fff",
+                            bodyColor: "#cbd2df",
+                            padding: 10
+                        }
                     },
                     scales: {
-                        x: { ticks: { color: "#777" }, grid: { color: "#262932" } },
-                        y: { beginAtZero: true, max: 100, ticks: { color: "#777" }, grid: { color: "#262932" } }
+                        x: {
+                            ticks: { color: "#98a0b2" },
+                            grid: { color: "rgba(38, 42, 53, 0.7)" }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { color: "#98a0b2" },
+                            grid: { color: "rgba(38, 42, 53, 0.7)" }
+                        }
                     }
                 }
             });
@@ -2165,7 +2686,7 @@
             tbody.innerHTML = `
                 <tr>
                     <td colspan="8" class="empty-state">
-                        <i class="fa fa-folder-open-o" style="font-size: 22px; display: block; margin-bottom: 8px; color: #e30613;"></i>
+                        <i class="fa fa-folder-open-o" aria-hidden="true"></i>
                         Nenhum currículo encontrado para os filtros selecionados.
                     </td>
                 </tr>
@@ -2192,50 +2713,50 @@
 
             const cleanPhone = String(c.telefone || "").replace(/\D/g, "");
             const whatsBtn = cleanPhone
-                ? `<a href="https://wa.me/55${cleanPhone}" target="_blank" class="btn-tbl btn-tbl-whats" title="Chamar no WhatsApp"><i class="fa fa-whatsapp"></i></a>`
+                ? `<a href="https://wa.me/55${cleanPhone}" target="_blank" rel="noopener noreferrer" class="btn-tbl btn-tbl-whats" title="Chamar no WhatsApp" aria-label="Chamar ${c.nome || "candidato"} no WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>`
                 : "";
 
             return `
                 <tr class="${isChecked ? "row-selected" : ""}">
-                    <td style="text-align: center;">
+                    <td class="col-check">
                         <input type="checkbox" class="hb-checkbox row-checkbox" data-id="${idStr}" ${isChecked ? "checked" : ""} aria-label="Selecionar ${c.nome || "candidato"}">
                     </td>
                     <td>
                         <span class="cand-cell-name">${c.nome || "Candidato"}</span>
-                        <span class="cand-cell-sub">CPF: ${c.cpf || "Não informado"}</span>
+                        <span class="cand-cell-sub tabular-nums">CPF: ${c.cpf || "Não informado"}</span>
                     </td>
                     <td>
                         <span class="vaga-tag">${c.area || c.vaga || "Geral"}</span>
-                        <span class="cand-cell-sub"><i class="fa fa-clock-o"></i> ${c.turno || "Turno flexível"}</span>
+                        <span class="cand-cell-sub"><i class="fa fa-clock-o" aria-hidden="true"></i> ${c.turno || "Turno flexível"}</span>
                     </td>
                     <td>
-                        <strong style="color: #fff;">${c.salario || "A combinar"}</strong>
+                        <strong class="tabular-nums">${c.salario || "A combinar"}</strong>
                     </td>
                     <td>
-                        <span>${c.telefone || "-"}</span>
+                        <span class="tabular-nums">${c.telefone || "-"}</span>
                         <span class="cand-cell-sub">${c.email || ""}</span>
-                        <span class="cand-cell-sub" style="max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${c.endereco || ""}">${c.endereco || ""}</span>
+                        <span class="cand-cell-sub cand-cell-address" title="${c.endereco || ""}">${c.endereco || ""}</span>
                     </td>
-                    <td style="color: var(--hb-muted); white-space: nowrap;">${c.data || "-"}</td>
+                    <td class="cand-cell-date">${c.data || "-"}</td>
                     <td>
                         <span class="status-badge ${badgeClass}">
-                            <i class="fa ${statusIcon}"></i> ${c.status || "Pendente"}
+                            <i class="fa ${statusIcon}" aria-hidden="true"></i> ${c.status || "Pendente"}
                         </span>
                     </td>
                     <td>
                         <div class="table-actions">
                             <button type="button" class="btn-tbl btn-tbl-accept" data-action="accept" data-id="${idStr}" title="Aceitar currículo">
-                                <i class="fa fa-check"></i> Aceitar
+                                <i class="fa fa-check" aria-hidden="true"></i> Aceitar
                             </button>
                             <button type="button" class="btn-tbl btn-tbl-reject" data-action="reject" data-id="${idStr}" title="Recusar currículo">
-                                <i class="fa fa-times"></i> Recusar
+                                <i class="fa fa-times" aria-hidden="true"></i> Recusar
                             </button>
-                            <button type="button" class="btn-tbl btn-tbl-view" data-action="view" data-id="${idStr}" title="Ver ficha completa">
-                                <i class="fa fa-eye"></i>
+                            <button type="button" class="btn-tbl btn-tbl-view" data-action="view" data-id="${idStr}" title="Ver ficha completa" aria-label="Ver ficha completa">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
                             </button>
                             ${whatsBtn}
-                            <button type="button" class="btn-tbl btn-tbl-trash" data-action="delete" data-id="${idStr}" title="Excluir currículo">
-                                <i class="fa fa-trash"></i>
+                            <button type="button" class="btn-tbl btn-tbl-trash" data-action="delete" data-id="${idStr}" title="Excluir currículo" aria-label="Excluir currículo">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
                             </button>
                         </div>
                     </td>
@@ -2424,23 +2945,21 @@
         window.location.href = "/index.html";
     });
 
-    document.getElementById("photoInput").addEventListener("change", function (event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function () {
-            if (session.tipo === "admin") {
-                localStorage.setItem("hitboxAdminFoto", reader.result);
-            }
-            setPhoto(reader.result);
-            showToast("Foto de perfil atualizada!");
-        };
-        reader.readAsDataURL(file);
-    });
-
     if (session.tipo === "admin") {
         setPhoto(localStorage.getItem("hitboxAdminFoto") || "");
         renderAdmin();
+
+        document.getElementById("photoInput").addEventListener("change", function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function () {
+                localStorage.setItem("hitboxAdminFoto", reader.result);
+                setPhoto(reader.result);
+                showToast("Foto de perfil atualizada!");
+            };
+            reader.readAsDataURL(file);
+        });
     } else {
         const users = getUsers();
         const user = users.find(u =>
@@ -2496,6 +3015,7 @@
                     localStorage.setItem(USERS_KEY, JSON.stringify(all));
                 }
                 setPhoto(reader.result);
+                showToast("Foto de perfil atualizada!");
             };
             reader.readAsDataURL(file);
         });

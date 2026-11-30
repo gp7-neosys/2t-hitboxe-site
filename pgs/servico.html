@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Gym Template">
-    <meta name="keywords" content="Gym, unica, creative, html">
+    <meta name="description" content="HitBoxe - Serviços e Planos de Treinamento de Boxe">
+    <meta name="keywords" content="HitBoxe, boxe, academia, planos, serviços">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Gym | Template</title>
+    <title>HitBoxe | Serviços e Planos</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 
     <!-- Css Styles -->
@@ -26,19 +25,384 @@
     <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
     <link rel="stylesheet" href="/assets/css/acesso.css">
     <link rel="stylesheet" href="/assets/css/acessibilidade.css">
+
+    <style>
+        :root {
+            --hb-red: #e30613;
+            --hb-red-bright: #ff1e2b;
+            --hb-bg: #08080a;
+            --hb-card: #121318;
+            --hb-border: #252832;
+            --hb-muted: #9ca3af;
+            --hb-green: #22c55e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--hb-bg);
+        }
+
+        /* =====================================================
+           SERVIÇOS (MANTENDO AS IMAGENS ORIGINAIS)
+        ===================================================== */
+        .services-section {
+            background: var(--hb-bg);
+            padding-top: 85px;
+            padding-bottom: 85px;
+        }
+
+        .services-section .ss-text {
+            background: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            transition: border-color 0.25s ease;
+        }
+
+        .services-section .ss-text:hover {
+            border-color: rgba(227, 6, 19, 0.55);
+        }
+
+        /* =====================================================
+           PLANOS DE ASSINATURA (PADRÃO DO INÍCIO)
+        ===================================================== */
+        .pricing-section.service-pricing {
+            background: #0a0b0e !important;
+            padding-top: 85px !important;
+            padding-bottom: 85px !important;
+        }
+
+        .ps-item {
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100% !important;
+            transform: none !important;
+            background: var(--hb-card) !important;
+            border: 1px solid var(--hb-border) !important;
+            border-radius: 18px !important;
+            padding: 42px 30px 34px !important;
+            position: relative;
+            text-align: center !important;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+        }
+
+        .ps-item h3,
+        .ps-item .pi-price,
+        .ps-item ul,
+        .ps-item .pricing-btn {
+            transform: none !important;
+        }
+
+        .ps-item:hover {
+            transform: translateY(-8px) !important;
+            border-color: rgba(227, 6, 19, 0.7) !important;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+        }
+
+        .ps-item.featured {
+            border: 2px solid var(--hb-red) !important;
+            background: linear-gradient(180deg, #1b1318 0%, #121318 100%) !important;
+            box-shadow: 0 20px 50px rgba(227, 6, 19, 0.22);
+        }
+
+        .plan-popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%) !important;
+            background: var(--hb-red);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 5px 18px;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(227, 6, 19, 0.5);
+            white-space: nowrap;
+        }
+
+        .ps-item h3 {
+            font-size: 26px !important;
+            color: #ffffff !important;
+            margin-bottom: 14px !important;
+        }
+
+        .ps-item .pi-price {
+            margin-bottom: 24px !important;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #232631;
+        }
+
+        .ps-item .pi-price h2 {
+            font-size: 48px !important;
+            color: var(--hb-red) !important;
+            font-weight: 700 !important;
+            margin-bottom: 4px !important;
+        }
+
+        .ps-item .pi-price span {
+            color: var(--hb-muted) !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .ps-item ul {
+            flex: 1;
+            margin-bottom: 28px !important;
+            padding: 0 !important;
+            list-style: none !important;
+        }
+
+        .ps-item ul li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #d1d5db !important;
+            font-size: 14px !important;
+            line-height: 2.2 !important;
+        }
+
+        .ps-item ul li::before {
+            content: "\f00c";
+            font-family: "FontAwesome";
+            color: var(--hb-red);
+            font-size: 12px;
+        }
+
+        .ps-item .pricing-btn {
+            display: block !important;
+            width: 100% !important;
+            margin-top: auto !important;
+            padding: 15px 20px !important;
+            background: #232631 !important;
+            border: 1px solid #353948 !important;
+            border-radius: 10px !important;
+            color: #ffffff !important;
+            font-weight: 800 !important;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s !important;
+        }
+
+        .ps-item.featured .pricing-btn,
+        .ps-item .pricing-btn:hover {
+            background: var(--hb-red) !important;
+            border-color: var(--hb-red) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 20px rgba(227, 6, 19, 0.35);
+        }
+
+        /* =====================================================
+           CONTATO (SEM PONTOS NOS TELEFONES)
+        ===================================================== */
+        .gettouch-section {
+            background: #0d0e13;
+            border-top: 1px solid var(--hb-border);
+        }
+
+        .gt-text ul {
+            list-style: none !important;
+            padding-left: 0 !important;
+            margin: 0 !important;
+        }
+
+        .gt-text ul li {
+            list-style: none !important;
+            padding-left: 0 !important;
+        }
+
+        .gt-text ul li::before {
+            content: none !important;
+            display: none !important;
+        }
+
+        .gt-text a {
+            color: #c4c4c4;
+            transition: color 0.2s;
+        }
+
+        .gt-text a:hover {
+            color: var(--hb-red);
+        }
+
+        /* =====================================================
+           MODAL INTERATIVO DE CONTRATAÇÃO
+        ===================================================== */
+        .hb-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hb-modal-overlay.show {
+            display: flex;
+            animation: hbFadeScale 0.22s ease;
+        }
+
+        @keyframes hbFadeScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hb-modal-card {
+            width: 100%;
+            max-width: 460px;
+            background: #14161d;
+            border: 1px solid #2b2f3c;
+            border-top: 4px solid var(--hb-red);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+        }
+
+        .hb-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #2e3240;
+            background: #1b1e27;
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .hb-modal-close:hover {
+            background: var(--hb-red);
+            border-color: var(--hb-red);
+        }
+
+        .hb-modal-card h3 {
+            font-family: "Oswald", sans-serif;
+            font-size: 25px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .hb-modal-card p {
+            color: var(--hb-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hb-field-group {
+            margin-bottom: 14px;
+        }
+
+        .hb-field-group label {
+            display: block;
+            color: #e5e7eb;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hb-field-group input,
+        .hb-field-group select {
+            width: 100%;
+            height: 44px;
+            background: #0e1015;
+            border: 1px solid #2e3240;
+            border-radius: 8px;
+            padding: 0 13px;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .hb-field-group input:focus,
+        .hb-field-group select:focus {
+            border-color: var(--hb-red);
+        }
+
+        .hb-field-error {
+            display: block;
+            min-height: 15px;
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ff4d57;
+        }
+
+        .hb-modal-submit {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        /* TOAST */
+        #serviceToast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 10100;
+            background: #161922;
+            border: 1px solid #2c303d;
+            border-left: 4px solid var(--hb-green);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        #serviceToast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 991px) {
+            .ps-item.featured {
+                margin-top: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <!-- Loader placeholder -->
-    <div id="hitboxe-loader">
-    </div>
+    <div id="hitboxe-loader"></div>
 
     <!-- Header -->
     <header class="header-section">
         <div id="header-placeholder"></div>
     </header>
 
-    <!-- Breadcrumb Section Begin -->
+    <!-- Breadcrumb Section Begin (IMAGEM ORIGINAL MANTIDA) -->
     <section class="breadcrumb-section set-bg" data-setbg="/assets/img/banner2.png">
         <div class="container">
             <div class="row">
@@ -46,7 +410,7 @@
                     <div class="breadcrumb-text">
                         <h2>Nossos Planos</h2>
                         <div class="bt-option">
-                            <a href="/index.html">Inicío</a>
+                            <a href="/index.html">Início</a>
                             <span>Serviços</span>
                         </div>
                     </div>
@@ -56,7 +420,7 @@
     </section>
     <!-- Breadcrumb Section End -->
 
-    <!-- Services Section Begin -->
+    <!-- Services Section Begin (IMAGENS ORIGINAIS MANTIDAS) -->
     <section class="services-section spad">
         <div class="container">
             <div class="row">
@@ -70,7 +434,7 @@
             <div class="row">
                 <div class="col-lg-3 order-lg-1 col-md-6 p-0">
                     <div class="ss-pic">
-                        <img src="/assets/img/ali.png" alt="">
+                        <img src="/assets/img/ali.png" alt="Aperfeiçoamento no Boxe">
                     </div>
                 </div>
                 <div class="col-lg-3 order-lg-2 col-md-6 p-0">
@@ -81,29 +445,29 @@
                 </div>
                 <div class="col-lg-3 order-lg-3 col-md-6 p-0">
                     <div class="ss-pic">
-                        <img src="/assets/img/spider.png" alt="">
+                        <img src="/assets/img/spider.png" alt="Turmas por Níveis">
                     </div>
                 </div>
                 <div class="col-lg-3 order-lg-4 col-md-6 p-0">
                     <div class="ss-text">
                         <h4>Turmas por Níveis</h4>
-                        <p>Não tema por ser iniciante, aqui na hitboxe temos diferentes turmas que levam em consideração: Seu peso, estatura, se é iniciante ou não e entre outros. Sempre garantindo aos nossos alunos a melhor experiência possível.</p>
+                        <p>Não tema por ser iniciante, aqui na HitBoxe temos diferentes turmas que levam em consideração: seu peso, estatura, se é iniciante ou não e entre outros. Sempre garantindo aos nossos alunos a melhor experiência possível.</p>
                     </div>
                 </div>
                 <div class="col-lg-3 order-lg-8 col-md-6 p-0">
                     <div class="ss-pic">
-                        <img src="/assets/img/mcgregor.png" alt="">
+                        <img src="/assets/img/mcgregor.png" alt="Equilíbrio Físico">
                     </div>
                 </div>
                 <div class="col-lg-3 order-lg-7 col-md-6 p-0">
                     <div class="ss-text second-row">
-                        <h4>Equilibrio Físico</h4>
-                        <p>Nosso objetivo é entregar aos nossos alunos um equilibrio entre estética, força, resiliência e qualidade de vida. Sempre mantendo a saúde em primeiro lugar.</p>
+                        <h4>Equilíbrio Físico</h4>
+                        <p>Nosso objetivo é entregar aos nossos alunos um equilíbrio entre estética, força, resiliência e qualidade de vida. Sempre mantendo a saúde em primeiro lugar.</p>
                     </div>
                 </div>
                 <div class="col-lg-3 order-lg-6 col-md-6 p-0">
                     <div class="ss-pic">
-                        <img src="/assets/img/poatan.png" alt="">
+                        <img src="/assets/img/poatan.png" alt="Treino Especializado">
                     </div>
                 </div>
                 <div class="col-lg-3 order-lg-5 col-md-6 p-0">
@@ -117,13 +481,13 @@
     </section>
     <!-- Services Section End -->
 
-    <!-- Banner Section Begin -->
+    <!-- Banner Section Begin (IMAGEM ORIGINAL MANTIDA) -->
     <section class="banner-section set-bg" data-setbg="/assets/img/faixahitboxe.png">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <div class="bs-text service-banner">
-                        <h2 id="tit">Venha fazer parte do time Hitboxe</h2>
+                        <h2 id="tit">Venha fazer parte do time HitBoxe</h2>
                         <div id="subtit">Onde os campeões são forjados com excelência um por um</div>
                         <a href="https://www.youtube-nocookie.com/embed/4EEK0kXtjRs?si=C3iXe8j8SQUDjkIb" class="play-btn video-popup"><i
                                 class="fa fa-caret-right"></i></a>
@@ -134,8 +498,8 @@
     </section>
     <!-- Banner Section End -->
 
-    <!-- Pricing Section Begin -->
-    <section class="pricing-section service-pricing spad">
+    <!-- Pricing Section Begin (MESMO ESTILO DOS PLANOS DO INÍCIO) -->
+    <section class="pricing-section service-pricing spad" id="planos">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -145,12 +509,14 @@
                     </div>
                 </div>
             </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-4 col-md-8">
+
+            <div class="row justify-content-center align-items-stretch">
+                <!-- PLANO 1 -->
+                <div class="col-lg-4 col-md-8 mb-4">
                     <div class="ps-item">
                         <h3>Plano Round</h3>
                         <div class="pi-price">
-                            <h2>R$149.00</h2>
+                            <h2>R$ 149,00</h2>
                             <span>Ponto de Entrada</span>
                         </div>
                         <ul>
@@ -160,14 +526,20 @@
                             <li>2 Avaliações de habilidades</li>
                             <li>Acesso à Plataforma Digital</li>
                         </ul>
-                        <a href="#" class="primary-btn pricing-btn">Contrate agora</a>
+                        <button type="button" class="primary-btn pricing-btn js-select-plan"
+                            data-plan="Plano Round" data-price="R$ 149,00/mês">
+                            Contrate agora
+                        </button>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-8">
-                    <div class="ps-item">
+
+                <!-- PLANO 2 (DESTAQUE) -->
+                <div class="col-lg-4 col-md-8 mb-4">
+                    <div class="ps-item featured">
+                        <div class="plan-popular-badge">Mais Escolhido</div>
                         <h3>Plano Professional</h3>
                         <div class="pi-price">
-                            <h2>R$250.00</h2>
+                            <h2>R$ 250,00</h2>
                             <span>Pra quem deseja desafios</span>
                         </div>
                         <ul>
@@ -177,14 +549,19 @@
                             <li>6 Avaliações de habilidades</li>
                             <li>Gestão via Plataforma Digital</li>
                         </ul>
-                        <a href="#" class="primary-btn pricing-btn">Contrate agora</a>
+                        <button type="button" class="primary-btn pricing-btn js-select-plan"
+                            data-plan="Plano Professional" data-price="R$ 250,00/mês">
+                            Contrate agora
+                        </button>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-8">
+
+                <!-- PLANO 3 -->
+                <div class="col-lg-4 col-md-8 mb-4">
                     <div class="ps-item">
                         <h3>Plano Nocaute</h3>
                         <div class="pi-price">
-                            <h2>R$399.00</h2>
+                            <h2>R$ 399,00</h2>
                             <span>Para os verdadeiros campeões</span>
                         </div>
                         <ul>
@@ -194,7 +571,10 @@
                             <li>12 Avaliações de habilidades</li>
                             <li>Gestão via Plataforma Digital</li>
                         </ul>
-                        <a href="#" class="primary-btn pricing-btn">Contrate agora</a>
+                        <button type="button" class="primary-btn pricing-btn js-select-plan"
+                            data-plan="Plano Nocaute" data-price="R$ 399,00/mês">
+                            Contrate agora
+                        </button>
                     </div>
                 </div>
             </div>
@@ -202,7 +582,7 @@
     </section>
     <!-- Pricing Section End -->
 
-    <!-- Get In Touch Section Begin -->
+    <!-- Get In Touch Section Begin (SEM PONTOS NOS TELEFONES) -->
     <div class="gettouch-section">
         <div class="container">
             <div class="row">
@@ -216,15 +596,15 @@
                     <div class="gt-text">
                         <i class="fa fa-mobile"></i>
                         <ul>
-                            <li>(18) 12345-6789</li>
-                            <li>(18) 98765-4321</li>
+                            <li><a href="tel:+5518123456789">(18) 12345-6789</a></li>
+                            <li><a href="tel:+5518987654321">(18) 98765-4321</a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="gt-text email">
                         <i class="fa fa-envelope"></i>
-                        <p>suportehitboxe@gmail.com.br</p>
+                        <p><a href="mailto:suportehitboxe@gmail.com.br">suportehitboxe@gmail.com.br</a></p>
                     </div>
                 </div>
             </div>
@@ -234,9 +614,54 @@
 
     <!-- Footer placeholder -->
     <div id="footer-placeholder"></div>
-
     <div id="authModal" class="auth-modal"></div>
     <div id="acessibilidade-placeholder"></div>
+
+    <!-- MODAL DE CONTRATAÇÃO DO PLANO -->
+    <div class="hb-modal-overlay" id="hbPlanModal" role="dialog" aria-modal="true">
+        <div class="hb-modal-card">
+            <button type="button" class="hb-modal-close" id="hbPlanModalClose" aria-label="Fechar">
+                <i class="fa fa-times"></i>
+            </button>
+
+            <h3 id="hbPlanModalTitle">Contratar Plano</h3>
+            <p id="hbPlanModalSubtitle">Preencha seus dados para finalizar sua matrícula na HitBoxe.</p>
+
+            <form id="hbPlanModalForm" novalidate>
+                <input type="hidden" id="hbPlanSelected" value="">
+
+                <div class="hb-field-group">
+                    <label for="hbPlanNome">Nome completo *</label>
+                    <input type="text" id="hbPlanNome" placeholder="Seu nome completo">
+                    <small class="hb-field-error" id="hbPlanNomeErr"></small>
+                </div>
+
+                <div class="hb-field-group">
+                    <label for="hbPlanTelefone">WhatsApp / Telefone *</label>
+                    <input type="text" id="hbPlanTelefone" maxlength="15" inputmode="numeric" placeholder="(18) 99999-9999">
+                    <small class="hb-field-error" id="hbPlanTelErr"></small>
+                </div>
+
+                <div class="hb-field-group">
+                    <label for="hbPlanTurno">Melhor período para treino *</label>
+                    <select id="hbPlanTurno">
+                        <option value="">Selecione um período</option>
+                        <option value="Manhã (06h às 11h)">Manhã (06h às 11h)</option>
+                        <option value="Tarde (14h às 17h)">Tarde (14h às 17h)</option>
+                        <option value="Noite (18h às 22h)">Noite (18h às 22h)</option>
+                    </select>
+                    <small class="hb-field-error" id="hbPlanTurnoErr"></small>
+                </div>
+
+                <button type="submit" class="primary-btn hb-modal-submit">
+                    Finalizar Matrícula
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="serviceToast"></div>
 
     <!-- Js Plugins -->
     <script src="/assets/js/jquery-3.3.1.min.js"></script>
@@ -249,8 +674,115 @@
     <script src="/assets/js/main.js"></script>
     <script src="/assets/js/acesso.js"></script>
     <script src="/assets/js/acessibilidade.js"></script>
-
-    <!-- Carregar componentes -->
     <script src="/assets/js/comploader.js"></script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const modal = document.getElementById("hbPlanModal");
+            const form = document.getElementById("hbPlanModalForm");
+            const telInput = document.getElementById("hbPlanTelefone");
+
+            function mostrarToast(mensagem, tipo = "success") {
+                const toast = document.getElementById("serviceToast");
+                if (!toast) return;
+                const icone = tipo === "error"
+                    ? '<i class="fa fa-exclamation-circle" style="color:#ff4d57;font-size:16px;"></i>'
+                    : '<i class="fa fa-check-circle" style="color:#22c55e;font-size:16px;"></i>';
+                toast.innerHTML = icone + "<span>" + mensagem + "</span>";
+                toast.style.borderLeftColor = tipo === "error" ? "#e30613" : "#22c55e";
+                toast.classList.add("show");
+                clearTimeout(toast._timer);
+                toast._timer = setTimeout(() => toast.classList.remove("show"), 3500);
+            }
+
+            function limparErros() {
+                document.getElementById("hbPlanNomeErr").textContent = "";
+                document.getElementById("hbPlanTelErr").textContent = "";
+                document.getElementById("hbPlanTurnoErr").textContent = "";
+            }
+
+            function abrirModalPlano(nomePlano, precoPlano) {
+                limparErros();
+                form.reset();
+                document.getElementById("hbPlanSelected").value = `${nomePlano} (${precoPlano})`;
+                document.getElementById("hbPlanModalTitle").textContent = `Contratar ${nomePlano}`;
+                document.getElementById("hbPlanModalSubtitle").textContent =
+                    `Valor: ${precoPlano}. Confirme seus dados para ativar sua matrícula.`;
+                modal.classList.add("show");
+            }
+
+            function fecharModal() {
+                modal.classList.remove("show");
+            }
+
+            document.querySelectorAll(".js-select-plan").forEach((btn) => {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    abrirModalPlano(this.dataset.plan, this.dataset.price);
+                });
+            });
+
+            document.getElementById("hbPlanModalClose").addEventListener("click", fecharModal);
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) fecharModal();
+            });
+
+            telInput.addEventListener("input", function () {
+                let d = this.value.replace(/\D/g, "").substring(0, 11);
+                if (d.length > 6) {
+                    d = d.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+                } else if (d.length > 2) {
+                    d = d.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+                }
+                this.value = d;
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                limparErros();
+
+                const nome = document.getElementById("hbPlanNome").value.trim();
+                const tel = telInput.value.replace(/\D/g, "");
+                const turno = document.getElementById("hbPlanTurno").value;
+                const plano = document.getElementById("hbPlanSelected").value;
+
+                let valido = true;
+
+                if (nome.length < 3) {
+                    document.getElementById("hbPlanNomeErr").textContent = "Informe seu nome completo.";
+                    valido = false;
+                }
+                if (tel.length < 10) {
+                    document.getElementById("hbPlanTelErr").textContent = "Informe um WhatsApp válido com DDD.";
+                    valido = false;
+                }
+                if (!turno) {
+                    document.getElementById("hbPlanTurnoErr").textContent = "Selecione um período de treino.";
+                    valido = false;
+                }
+
+                if (!valido) return;
+
+                try {
+                    const registros = JSON.parse(localStorage.getItem("hitboxeSolicitacoes") || "[]");
+                    registros.push({
+                        tipo: "plano",
+                        plano,
+                        nome,
+                        telefone: telInput.value,
+                        turno,
+                        data: new Date().toLocaleDateString("pt-BR")
+                    });
+                    localStorage.setItem("hitboxeSolicitacoes", JSON.stringify(registros));
+                } catch (err) {}
+
+                fecharModal();
+                mostrarToast(`Matrícula no ${plano} solicitada com sucesso! Nossa equipe entrará em contato.`, "success");
+            });
+        })();
+    </script>
 </body>
+
 </html>
