@@ -48,6 +48,13 @@
         const modal = document.getElementById("authModal");
         if (!modal) return;
 
+        if (!modal.querySelector(".auth-box")) {
+            document.addEventListener("componentsLoaded", function onLoaded() {
+                openModal(tab);
+            }, { once: true });
+            return;
+        }
+
         modal.classList.add("show");
         modal.style.display = "flex";
         document.body.style.overflow = "hidden";
@@ -935,34 +942,40 @@
     }
 
     function updateHeader() {
-        const session = localStorage.getItem(SESSION_KEY);
-        const loginArea = document.getElementById("loginArea");
-        const profileArea = document.getElementById("profileArea");
-
-        if (!loginArea || !profileArea) return;
-
-        if (session) {
-            loginArea.style.display = "none";
-            profileArea.style.display = "flex";
-        } else {
-            loginArea.style.display = "flex";
-            profileArea.style.display = "none";
+        let logado = false;
+        try {
+            logado = Boolean(JSON.parse(localStorage.getItem(SESSION_KEY) || "null"));
+        } catch (e) {
+            logado = false;
         }
+        const loginAreas = document.querySelectorAll(".login-area");
+        const profileAreas = document.querySelectorAll(".profile-area");
+
+        loginAreas.forEach(function (el) {
+            el.style.display = logado ? "none" : "flex";
+        });
+
+        profileAreas.forEach(function (el) {
+            el.style.display = logado ? "flex" : "none";
+        });
     }
 
     // CLIQUES
     document.addEventListener("click", function (event) {
         const t = event.target;
+        if (!t || typeof t.closest !== "function") return;
 
-        if (t.closest("#loginOpen") || t.closest("#footerLogin")) {
+        const openBtn = t.closest(".js-open-login, #loginOpen, #footerLogin, #footerCadastro");
+        if (openBtn) {
             event.preventDefault();
-            openModal("login");
-            return;
-        }
 
-        if (t.closest("#footerCadastro")) {
-            event.preventDefault();
-            openModal("cadastro");
+            const offcanvas = document.querySelector(".offcanvas-menu-wrapper");
+            const overlay = document.querySelector(".offcanvas-menu-overlay");
+            if (offcanvas) offcanvas.classList.remove("show-offcanvas-menu-wrapper");
+            if (overlay) overlay.classList.remove("active");
+
+            const tab = openBtn.getAttribute("data-tab") || (openBtn.id === "footerCadastro" ? "cadastro" : "login");
+            openModal(tab);
             return;
         }
 
@@ -987,6 +1000,15 @@
         }
         if (t.closest("#toggleCadConfirmarSenha")) {
             togglePassword("cadConfirmarSenha", "toggleCadConfirmarSenha");
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            const modal = document.getElementById("authModal");
+            if (modal && modal.classList.contains("show")) {
+                closeModal();
+            }
         }
     });
 
@@ -1074,5 +1096,7 @@
         }
     });
 
+    document.addEventListener("DOMContentLoaded", updateHeader);
+    document.addEventListener("componentsLoaded", updateHeader);
     updateHeader();
 })();

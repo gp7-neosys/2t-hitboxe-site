@@ -1,4 +1,6 @@
 .top-option {
+    position: relative;
+    z-index: 2;
     display: flex !important;
     align-items: center !important;
     justify-content: flex-end !important;
@@ -12,6 +14,10 @@
     justify-content: center !important;
     margin: 0 !important;
     cursor: pointer;
+}
+
+.canvas-auth {
+    margin-bottom: 20px;
 }
 
 .login-area,
@@ -28,24 +34,33 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 112px;
+    min-width: 112px;
+    width: auto;
     height: 42px;
     padding: 0 15px;
     background: #e30613;
     color: #fff !important;
+    border: 1px solid transparent;
     border-radius: 3px;
     font-size: 13px;
     font-weight: 800;
     letter-spacing: .4px;
     text-decoration: none;
+    white-space: nowrap;
     transition: .2s;
     cursor: pointer;
+}
+
+.canvas-auth .login-area a,
+.canvas-auth .profile-area a {
+    width: 100%;
 }
 
 .login-area a:hover,
 .profile-area a:hover {
     background: #fff;
     color: #e30613 !important;
+    border-color: #e30613;
     transform: translateY(-1px);
 }
 
@@ -62,7 +77,7 @@
     bottom: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    z-index: 999999 !important;
+    z-index: 2147483010 !important;
     background: rgba(0, 0, 0, .86) !important;
     backdrop-filter: blur(6px);
     align-items: center !important;

@@ -68,12 +68,12 @@
     function initMobileMenu() {
         if ($('.slicknav_menu').length) return;
 
-        $(".canvas-open").on('click', function () {
+        $(".canvas-open").off('click.hbCanvas').on('click.hbCanvas', function () {
             $(".offcanvas-menu-wrapper").addClass("show-offcanvas-menu-wrapper");
             $(".offcanvas-menu-overlay").addClass("active");
         });
 
-        $(".canvas-close, .offcanvas-menu-overlay").on('click', function () {
+        $(".canvas-close, .offcanvas-menu-overlay").off('click.hbCanvas').on('click.hbCanvas', function () {
             $(".offcanvas-menu-wrapper").removeClass("show-offcanvas-menu-wrapper");
             $(".offcanvas-menu-overlay").removeClass("active");
         });
@@ -267,7 +267,7 @@
         if (!link || navegando) return;
 
         var href = link.getAttribute("href");
-        if (!href || href === "#" || href.charAt(0) === "#") return;
+        if (!href || href === "#" || href.charAt(0) === "#" || link.classList.contains("js-open-login")) return;
 
         // Links externos
         if (

@@ -14,7 +14,8 @@
     <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
 
     <!-- Flaticons -->
-    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 
     <!-- Css Styles -->
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
@@ -28,16 +29,6 @@
     <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
 
     <style>
-        :root {
-            --hb-red: #e30613;
-            --hb-red-bright: #ff1e2b;
-            --hb-bg: #08080a;
-            --hb-card: #121318;
-            --hb-border: #252832;
-            --hb-muted: #9ca3af;
-            --hb-green: #22c55e;
-        }
-
         html {
             scroll-behavior: smooth;
         }
@@ -49,101 +40,310 @@
         /* =====================================================
            HERO
         ===================================================== */
+
         .hero-section {
-    position: relative;
-}
+            position: relative;
+            background-color: var(--hb-bg);
+        }
 
-.hero-section .hs-slider .hs-item {
-    position: relative;
-    overflow: hidden;
-    height: 100vh;
-    height: 100svh;
-    min-height: 600px;
-    padding-top: 80px;    /* compensa a altura do header */
-    padding-bottom: 70px; /* reserva espaço para os dots */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+        .hero-section .hs-slider .hs-item {
+            position: relative;
+            overflow: hidden;
+            height: auto;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 120px 0 90px;
+            /* compensa header e reserva espaço para os dots */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-.hero-section .hs-video-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
+        .hero-section .hs-video-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
 
-.hero-section .hs-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(8, 8, 10, 0.35) 0%, rgba(8, 8, 10, 0.88) 100%);
-    z-index: 1;
-}
+        .hero-section .hs-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center,
+                    rgba(8, 8, 10, 0.42) 0%,
+                    rgba(8, 8, 10, 0.88) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
 
-.hero-section .container {
-    position: relative;
-    z-index: 2;
-}
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
 
-.hero-section .hs-item .hi-text {
-    text-align: center;
-    max-width: 900px;
-    margin: 0 auto;
-}
+        .hero-section .hs-item .hi-text {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
 
-.hero-section .hs-item .hi-text h1 {
-    margin-bottom: 28px;
-}
+        /* Badge superior */
+        .hero-section .hs-item .hi-text .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(227, 6, 19, 0.18);
+            border: 1px solid rgba(227, 6, 19, 0.6);
+            backdrop-filter: blur(6px);
+            color: #ff4d57;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-family: "Muli", sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
 
-/* Remove as setas laterais */
-.hero-section .hs-slider.owl-carousel .owl-nav {
-    display: none !important;
-}
+        /* Subtítulo ("Cada round") */
+        .hero-section .hs-item .hi-text span {
+            display: block;
+            position: relative;
+            top: 0 !important;
+            font-family: "Muli", sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f3f4f6;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
 
-/* Dots centralizados na base do hero */
-.hero-section .hs-slider.owl-carousel .owl-dots {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 30px;
-    z-index: 10;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
+        /* Título principal ("um campeão.") */
+        .hero-section .hs-item .hi-text h1 {
+            position: relative;
+            top: 0 !important;
+            font-family: "Oswald", sans-serif;
+            font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+            font-weight: 700;
+            line-height: 1.08;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 32px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+        }
 
-.hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot {
-    background: transparent;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
+        .hero-section .hs-item .hi-text h1 strong {
+            color: var(--hb-red);
+            font-weight: 700;
+        }
 
-.hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot span {
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.35);
-    transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-}
+        /* Grupo de botões CTA */
+        .hero-section .hs-item .hi-text .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
 
-.hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot:hover span {
-    background: rgba(255, 255, 255, 0.75);
-}
+        /* Base compartilhada dos botões (mesma altura e alinhamento) */
+        .hero-section .hs-item .hi-text .hero-btn-primary,
+        .hero-section .hs-item .hi-text .hero-btn-outline {
+            position: relative;
+            top: 0 !important;
+            opacity: 1 !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 52px;
+            padding: 14px 32px !important;
+            border-radius: 50px !important;
+            font-family: "Oswald", sans-serif !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            letter-spacing: 1.2px !important;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
 
-.hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot.active span {
-    width: 32px;
-    background: var(--hb-red);
-    box-shadow: 0 0 12px rgba(227, 6, 19, 0.75);
-}
+        /* Botão Primário */
+        .hero-section .hs-item .hi-text .hero-btn-primary {
+            background: var(--hb-red) !important;
+            border: 2px solid var(--hb-red) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.45);
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-primary:hover,
+        .hero-section .hs-item .hi-text .hero-btn-primary:focus {
+            background: var(--hb-red-bright) !important;
+            border-color: var(--hb-red-bright) !important;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.65);
+        }
+
+        /* Botão Secundário (Outline) */
+        .hero-section .hs-item .hi-text .hero-btn-outline {
+            background: rgba(18, 19, 24, 0.65) !important;
+            border: 2px solid rgba(255, 255, 255, 0.4) !important;
+            backdrop-filter: blur(8px);
+            color: #ffffff !important;
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-outline i {
+            font-size: 15px;
+            color: #ffffff;
+            transition: color 0.25s ease;
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-outline:hover,
+        .hero-section .hs-item .hi-text .hero-btn-outline:focus {
+            background: rgba(227, 6, 19, 0.18) !important;
+            border-color: var(--hb-red) !important;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-outline:hover i {
+            color: #ffffff;
+        }
+
+        /* Animação sincronizada na troca de slides do Owl Carousel */
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text .hero-badge,
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text span,
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text h1,
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text .hero-cta-group {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text .hero-badge {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text span {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text h1 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text .hero-cta-group {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+
+        /* Remove as setas laterais */
+        .hero-section .hs-slider.owl-carousel .owl-nav {
+            display: none !important;
+        }
+
+        /* Dots centralizados na base do hero */
+        .hero-section .hs-slider.owl-carousel .owl-dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 30px;
+            z-index: 10;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot span {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot:hover span {
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot.active span {
+            width: 32px;
+            background: var(--hb-red);
+            box-shadow: 0 0 12px rgba(227, 6, 19, 0.75);
+        }
+
+        /* Responsividade do Hero */
+        @media (max-width: 767px) {
+            .hero-section .hs-slider .hs-item {
+                min-height: 580px;
+                padding: 110px 0 84px;
+            }
+
+            .hero-section .hs-item .hi-text .hero-badge {
+                font-size: 10px;
+                letter-spacing: 1.4px;
+                padding: 6px 14px;
+            }
+
+            .hero-section .hs-item .hi-text span {
+                font-size: 14px;
+                letter-spacing: 4px;
+            }
+
+            .hero-section .hs-item .hi-text h1 {
+                margin-bottom: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section .hs-item .hi-text .hero-cta-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 24px auto 0;
+            }
+
+            .hero-section .hs-item .hi-text .hero-btn-primary,
+            .hero-section .hs-item .hi-text .hero-btn-outline {
+                width: 100%;
+            }
+        }
 
         /* =====================================================
            POR QUE ESCOLHER A HITBOXE
@@ -189,13 +389,31 @@
         ===================================================== */
         .banner-section {
             position: relative;
+            height: auto;
+            min-height: 754px;
+            padding: 96px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            background-color: #08080a;
         }
 
         .banner-section::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(8, 8, 10, 0.85), rgba(8, 8, 10, 0.65), rgba(8, 8, 10, 0.85));
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(8, 8, 10, 0.88) 0%,
+                rgba(8, 8, 10, 0.68) 50%,
+                rgba(8, 8, 10, 0.88) 100%
+            );
         }
 
         .banner-section .container {
@@ -203,18 +421,79 @@
             z-index: 2;
         }
 
-        #btnjunte-se {
-            border-radius: 50px !important;
-            padding: 15px 36px !important;
-            font-weight: 800 !important;
-            letter-spacing: 1px;
-            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.45);
-            transition: 0.25s;
+        .banner-section .bs-text {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 12px;
         }
 
-        #btnjunte-se:hover {
+        .banner-section .bs-text h2,
+        #tit {
+            font-family: "Oswald", sans-serif;
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin: 0 0 16px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        #subtit {
+            font-family: "Muli", sans-serif;
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            font-weight: 500;
+            line-height: 1.6;
+            color: #e5e7eb;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        #btnjunte-se {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            margin-top: 32px;
+            background: var(--hb-red) !important;
+            border: 2px solid var(--hb-red) !important;
+            color: #ffffff !important;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            font-family: "Oswald", sans-serif;
+            font-size: 14px;
+            line-height: 1;
+            border-radius: 50px !important;
+            padding: 15px 36px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.2px;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.45);
+            transition: transform 0.25s ease, background-color 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #btnjunte-se:hover,
+        #btnjunte-se:focus {
             transform: translateY(-3px);
             background: var(--hb-red-bright) !important;
+            border-color: var(--hb-red-bright) !important;
+            color: #ffffff !important;
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.65);
+        }
+
+        @media (max-width: 767px) {
+            .banner-section {
+                min-height: 380px;
+                padding: 72px 0;
+            }
+
+            #btnjunte-se {
+                width: 100%;
+                max-width: 300px;
+                margin-top: 26px;
+            }
         }
 
         /* =====================================================
@@ -350,23 +629,6 @@
         }
 
         /* =====================================================
-           CONTATO
-        ===================================================== */
-        .gettouch-section {
-            background: #0d0e13;
-            border-top: 1px solid var(--hb-border);
-        }
-
-        .gt-text a {
-            color: #c4c4c4;
-            transition: color 0.2s;
-        }
-
-        .gt-text a:hover {
-            color: var(--hb-red);
-        }
-
-        /* =====================================================
            MODAL INTERATIVO (AVALIAÇÃO & CONTRATAÇÃO)
         ===================================================== */
         .hb-modal-overlay {
@@ -391,6 +653,7 @@
                 opacity: 0;
                 transform: scale(0.95);
             }
+
             to {
                 opacity: 1;
                 transform: scale(1);
@@ -751,8 +1014,8 @@
                             <li>2 Avaliações de habilidades</li>
                             <li>Acesso à Plataforma Digital</li>
                         </ul>
-                        <button type="button" class="primary-btn pricing-btn js-select-plan"
-                            data-plan="Plano Round" data-price="R$ 149,00/mês">
+                        <button type="button" class="primary-btn pricing-btn js-select-plan" data-plan="Plano Round"
+                            data-price="R$ 149,00/mês">
                             Contrate agora
                         </button>
                     </div>
@@ -796,8 +1059,8 @@
                             <li>12 Avaliações de habilidades</li>
                             <li>Gestão via Plataforma Digital</li>
                         </ul>
-                        <button type="button" class="primary-btn pricing-btn js-select-plan"
-                            data-plan="Plano Nocaute" data-price="R$ 399,00/mês">
+                        <button type="button" class="primary-btn pricing-btn js-select-plan" data-plan="Plano Nocaute"
+                            data-price="R$ 399,00/mês">
                             Contrate agora
                         </button>
                     </div>
@@ -806,45 +1069,16 @@
         </div>
     </section>
 
-    <!-- =====================================================
-         CONTATO RÁPIDO
-    ===================================================== -->
-    <div class="gettouch-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="gt-text">
-                        <i class="fa fa-map-marker"></i>
-                        <p>
-                            R. José Bongiovani, 700 - Cidade Universitária,<br>
-                            Pres. Prudente - SP, 19050-920
-                        </p>
-                    </div>
-                </div>
+    <!-- TOAST -->
+    <div id="homeToast"></div>
 
-                <div class="col-md-4">
-                    <div class="gt-text">
-                        <i class="fa fa-mobile"></i>
-                        <ul>
-                            <li><a href="tel:+5518123456789">(18) 12345-6789</a></li>
-                            <li><a href="tel:+5518987654321">(18) 98765-4321</a></li>
-                        </ul>
-                    </div>
-                </div>
+    <!-- Footer placeholder -->
+    <div id="phfooter"></div>
 
-                <div class="col-md-4">
-                    <div class="gt-text email">
-                        <i class="fa fa-envelope"></i>
-                        <p><a href="mailto:suportehitboxe@gmail.com.br">suportehitboxe@gmail.com.br</a></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div id="phauth"></div>
 
-    <div id="footer-placeholder"></div>
-    <div id="authModal" class="auth-modal"></div>
-    <div id="acessibilidade-placeholder"></div>
+    <!-- Acessibilidade placeholder -->
+    <div id="phacess"></div>
 
     <!-- =====================================================
          MODAL INTERATIVO (AVALIAÇÃO GRATUITA / CONTRATAÇÃO)
@@ -870,7 +1104,8 @@
 
                 <div class="hb-field-group">
                     <label for="hbModalTelefone">WhatsApp / Telefone *</label>
-                    <input type="text" id="hbModalTelefone" maxlength="15" inputmode="numeric" placeholder="(18) 99999-9999">
+                    <input type="text" id="hbModalTelefone" maxlength="15" inputmode="numeric"
+                        placeholder="(18) 99999-9999">
                     <small class="hb-field-error" id="hbModalTelErr"></small>
                 </div>
 
@@ -892,12 +1127,7 @@
         </div>
     </div>
 
-    <!-- TOAST -->
-    <div id="homeToast"></div>
-
-    <div id="phfooter"></div>
-
-<script>
+    <script>
         (function () {
             "use strict";
 
@@ -1019,7 +1249,7 @@
                         data: new Date().toLocaleDateString("pt-BR")
                     });
                     localStorage.setItem("hitboxeSolicitacoes", JSON.stringify(registros));
-                } catch (err) {}
+                } catch (err) { }
 
                 fecharModal();
                 if (tipo === "plano") {
@@ -1040,6 +1270,9 @@
     <script src="/assets/js/jquery.slicknav.js"></script>
     <script src="/assets/js/owl.carousel.min.js"></script>
     <script src="/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="/assets/js/acesso.js"></script>
+    <script src="/assets/js/acessibilidade.js"></script>
     <script src="/assets/js/comploader.js"></script>
 
 </body>
