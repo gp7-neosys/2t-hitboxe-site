@@ -3,17 +3,19 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Template de Academia">
-    <meta name="keywords" content="Academia, fitness, crossfit, html">
+    <meta name="description" content="HitBoxe | Nosso Time - Conheça os treinadores da HitBoxe em Presidente Prudente">
+    <meta name="keywords" content="HitBoxe, treinadores, boxe, academia, Presidente Prudente, artes marciais, treino">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Academia | Nosso Time</title>
+    <title>HitBoxe | Nosso Time</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <!-- Flaticons -->
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 
     <!-- Css Styles -->
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
@@ -24,66 +26,149 @@
     <link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
     <link rel="stylesheet" href="/assets/css/slicknav.min.css" type="text/css">
     <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
-    <link rel="stylesheet" href="/assets/css/acesso.css">
-    <link rel="stylesheet" href="/assets/css/acessibilidade.css">
+    <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
 
-    <!-- ESTILOS DO NOVO LAYOUT DE TREINADORES PREMIUM (VERSÃO VERMELHA) -->
     <style>
-        :root {
-            --cor-destaque: #e50000; /* Vermelho vibrante */
-            --cor-escura: #151515;
-            --cor-mais-escura: #0a0a0a;
+        /* --- Base da página alinhada à identidade HitBoxe --- */
+        html {
+            scroll-behavior: smooth;
         }
 
-        .team-page {
-            background-color: var(--cor-mais-escura);
-            padding-bottom: 100px;
+        body {
+            background-color: var(--hb-bg);
+            color: var(--hb-white);
+            overflow-x: hidden;
         }
 
+        /* --- Breadcrumb com overlay escuro --- */
+        .breadcrumb-section {
+            position: relative;
+            background-color: var(--hb-bg);
+            border-bottom: 1px solid var(--hb-border);
+        }
+
+        .breadcrumb-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.92) 100%);
+            z-index: 1;
+        }
+
+        .breadcrumb-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Seção de Treinadores --- */
+        .team-section.team-page {
+            background-color: var(--hb-bg);
+            padding-top: 90px;
+            padding-bottom: 80px;
+        }
+
+        .team-title {
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .team-title .section-title {
+            float: none;
+            text-align: left;
+        }
+
+        .team-title .section-title span {
+            color: var(--hb-red);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .team-title .section-title h2 {
+            font-size: 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--hb-white);
+            margin-bottom: 0;
+        }
+
+        /* --- Botão Agendar Aula --- */
+        .btn-agendar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background-color: var(--hb-red);
+            border: 2px solid var(--hb-red);
+            color: var(--hb-white);
+            font-family: "Oswald", sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-agendar:hover,
+        .btn-agendar:focus {
+            background-color: var(--hb-red-bright);
+            border-color: var(--hb-red-bright);
+            color: var(--hb-white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(227, 6, 19, 0.35);
+        }
+
+        /* --- Cards dos Treinadores --- */
         .card-treinador {
-            background: var(--cor-escura);
-            border-radius: 10px;
+            background-color: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            border-radius: 8px;
             overflow: hidden;
             margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: all 0.4s ease;
-            position: relative;
             cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .card-treinador:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(229, 0, 0, 0.2);
+            transform: translateY(-6px);
+            border-color: var(--hb-red);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(227, 6, 19, 0.25);
         }
 
         .foto-treinador-box {
             position: relative;
+            width: 100%;
+            height: 370px;
             overflow: hidden;
-            aspect-ratio: 3/4;
+            background: radial-gradient(circle at 50% 35%, #1c1e26 0%, #0d0e12 100%);
         }
 
         .foto-treinador-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease, filter 0.6s ease;
+            object-position: top center;
+            display: block;
+            transition: transform 0.45s ease, filter 0.35s ease;
         }
 
         .card-treinador:hover .foto-treinador-box img {
-            transform: scale(1.12);
-            filter: grayscale(100%) contrast(120%);
+            transform: scale(1.06);
+            filter: brightness(0.78);
         }
 
-        /* Efeito Hover "Ver Perfil +" com degradê vermelho */
         .overlay-clique {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(229, 0, 0, 0.9), transparent);
+            background: linear-gradient(180deg, rgba(8, 8, 10, 0.15) 0%, rgba(8, 8, 10, 0.78) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             opacity: 0;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.3s ease;
         }
 
         .card-treinador:hover .overlay-clique {
@@ -91,13 +176,18 @@
         }
 
         .texto-clique {
-            color: #fff;
-            font-size: 18px;
-            font-weight: 700;
+            display: inline-block;
+            padding: 10px 22px;
+            background-color: var(--hb-red);
+            color: var(--hb-white);
+            font-family: "Oswald", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            transform: translateY(30px);
-            transition: all 0.4s ease;
+            border-radius: 4px;
+            transform: translateY(12px);
+            transition: transform 0.3s ease, background-color 0.25s ease;
         }
 
         .card-treinador:hover .texto-clique {
@@ -105,88 +195,152 @@
         }
 
         .info-treinador {
-            padding: 25px 20px;
+            padding: 22px 20px;
             text-align: center;
-            border-bottom: 4px solid var(--cor-destaque);
-            position: relative;
-            z-index: 2;
+            background-color: var(--hb-card);
+            border-top: 3px solid var(--hb-border);
+            transition: border-color 0.3s ease;
+        }
+
+        .card-treinador:hover .info-treinador {
+            border-top-color: var(--hb-red);
         }
 
         .info-treinador h4 {
-            color: #ffffff;
-            font-size: 22px;
-            font-weight: 700;
+            color: var(--hb-white);
+            font-family: "Oswald", sans-serif;
+            font-size: 24px;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .info-treinador span {
-            color: #aaaaaa;
-            font-size: 14px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Estilos da Janela Flutuante (Modal) */
-        .modal-treinador-dark {
-            background-color: var(--cor-escura);
-            border: 1px solid #333;
-            border-radius: 10px;
-        }
-        .modal-treinador-dark .close {
-            color: #fff;
-            opacity: 0.8;
-            font-size: 30px;
-            text-shadow: none;
-        }
-        .modal-treinador-dark .close:hover {
-            color: var(--cor-destaque);
-            opacity: 1;
-        }
-        .foto-modal {
-            border-bottom: 4px solid var(--cor-destaque);
-            border-radius: 8px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            width: 100%;
-        }
-
-       /* Botão Agendar Totalmente Quadrado com Hover Suave */
-        .btn-agendar {
-            display: inline-block;
-            padding: 15px 40px;
-            font-size: 18px;
+            display: block;
+            color: var(--hb-red);
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            border-radius: 0; 
-            background: var(--cor-destaque);
-            color: #fff !important;
-            border: none;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            letter-spacing: 1px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1.2px;
         }
 
-        .btn-agendar:hover {
-            background: #ff1a1a; 
-            transform: translateY(-3px); 
-            box-shadow: 0 8px 15px rgba(229, 0, 0, 0.4); 
-            color: #fff;
+        /* --- Modais dos Treinadores --- */
+        .modal-backdrop.show {
+            opacity: 0.8;
+        }
+
+        .modal-treinador-dark {
+            background-color: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            border-top: 3px solid var(--hb-red);
+            border-radius: 10px;
+            color: var(--hb-white);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .modal-treinador-dark .close {
+            color: var(--hb-muted);
+            opacity: 1;
+            text-shadow: none;
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1;
+            padding: 10px 16px;
+            transition: color 0.25s ease;
+        }
+
+        .modal-treinador-dark .close:hover,
+        .modal-treinador-dark .close:focus {
+            color: var(--hb-red-bright);
+            outline: none;
+        }
+
+        .foto-modal {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 8px;
+            border: 1px solid var(--hb-border);
+            background: radial-gradient(circle at 50% 35%, #1c1e26 0%, #0d0e12 100%);
+        }
+
+        .modal-treinador-nome {
+            color: var(--hb-red);
+            font-family: "Oswald", sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .modal-treinador-especialidade {
+            color: var(--hb-muted);
+            font-family: "Oswald", sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        .modal-treinador-bio {
+            color: #d1d5db;
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 0;
+        }
+
+        .modal-treinador-lista {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hb-border);
+        }
+
+        .modal-treinador-lista li {
+            color: var(--hb-muted);
+            font-size: 14px;
+            line-height: 1.9;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .modal-treinador-lista li i {
+            color: var(--hb-red);
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        /* --- Responsivo --- */
+        @media only screen and (max-width: 767px) {
+            .team-title {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .team-title .section-title h2 {
+                font-size: 30px;
+            }
+
+            .foto-treinador-box {
+                height: 340px;
+            }
+
+            .modal-treinador-nome {
+                font-size: 26px;
+            }
         }
     </style>
 </head>
 
 <body>
-<!-- Loader placeholder -->
-    <div id="hitboxe-loader">
-    </div>
+    <!-- Page Preloder Placeholder -->
+    <div id="phloader"></div>
 
-    <!-- Header -->
-    <header class="header-section">
-        <div id="header-placeholder"></div>
-    </header>
+    <!-- Header Placeholder -->
+    <div id="phheader"></div>
 
     <!-- Breadcrumb Section Begin -->
     <section class="breadcrumb-section set-bg" data-setbg="/assets/img/breadcrumb-bg.jpg">
@@ -209,12 +363,12 @@
     <!-- Team Section Begin -->
     <section class="team-section team-page spad">
         <div class="container">
-       <div class="row">
+            <div class="row">
                 <div class="col-lg-12">
                     <div class="team-title d-flex justify-content-between align-items-end mb-5">
                         <div class="section-title mb-0">
-                            <span style="color: var(--cor-destaque); font-weight: 700; letter-spacing: 2px;">Conheça a Tropa</span>
-                            <h2 style="font-size: 40px; text-transform: uppercase; margin-bottom: 0;">A Elite da Nossa Academia</h2>
+                            <span>Conheça a Tropa</span>
+                            <h2>A Elite da Nossa Academia</h2>
                         </div>
                         <a href="/pgs/Contato.html" class="btn-agendar">Agendar Aula</a>
                     </div>
@@ -232,7 +386,7 @@
                         </div>
                         <div class="info-treinador">
                             <h4>Gustavo</h4>
-                            <span>Musculação & Hipertrofia</span>
+                            <span>Musculação &amp; Hipertrofia</span>
                         </div>
                     </div>
                 </div>
@@ -248,7 +402,7 @@
                         </div>
                         <div class="info-treinador">
                             <h4>Pedro</h4>
-                            <span>Crossfit & LPO</span>
+                            <span>Crossfit &amp; LPO</span>
                         </div>
                     </div>
                 </div>
@@ -280,7 +434,7 @@
                         </div>
                         <div class="info-treinador">
                             <h4>Kauenderson</h4>
-                            <span>Box e Reflexos</span>
+                            <span>Boxe e Reflexos</span>
                         </div>
                     </div>
                 </div>
@@ -312,7 +466,7 @@
                         </div>
                         <div class="info-treinador">
                             <h4>Luiz</h4>
-                            <span>reflexos e Atividades </span>
+                            <span>Reflexos e Atividades</span>
                         </div>
                     </div>
                 </div>
@@ -340,13 +494,13 @@
                             <img src="/assets/img/team/Gustavo.png" alt="Gustavo" class="img-fluid foto-modal">
                         </div>
                         <div class="col-md-7">
-                            <h3 style="color: var(--cor-destaque); font-weight: 800; text-transform: uppercase;">Gustavo</h3>
-                            <h5 style="color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Musculação & Hipertrofia</h5>
-                            <p style="color: #ccc; line-height: 1.8;">Com mais de 10 anos de experiência nos ferros, Gustavo é especialista em biomecânica aplicada. Focado na execução perfeita para prevenção de lesões e resultados agressivos de hipertrofia.</p>
-                            <ul class="list-unstyled mt-4" style="color: #aaa; line-height: 2;">
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Pós-graduado em Fisiologia do Exercício</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Especialista em correção postural</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Preparador de atletas amadores</li>
+                            <h3 class="modal-treinador-nome">Gustavo</h3>
+                            <h5 class="modal-treinador-especialidade">Musculação &amp; Hipertrofia</h5>
+                            <p class="modal-treinador-bio">Com mais de 10 anos de experiência nos ferros, Gustavo é especialista em biomecânica aplicada. Focado na execução perfeita para prevenção de lesões e resultados agressivos de hipertrofia.</p>
+                            <ul class="list-unstyled modal-treinador-lista">
+                                <li><i class="fa fa-check"></i> Pós-graduado em Fisiologia do Exercício</li>
+                                <li><i class="fa fa-check"></i> Especialista em correção postural</li>
+                                <li><i class="fa fa-check"></i> Preparador de atletas amadores</li>
                             </ul>
                         </div>
                     </div>
@@ -370,13 +524,13 @@
                             <img src="/assets/img/team/Pedro.png" alt="Pedro" class="img-fluid foto-modal">
                         </div>
                         <div class="col-md-7">
-                            <h3 style="color: var(--cor-destaque); font-weight: 800; text-transform: uppercase;">Pedro</h3>
-                            <h5 style="color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Crossfit & LPO</h5>
-                            <p style="color: #ccc; line-height: 1.8;">Alta intensidade é o sobrenome do Pedro. Ex-atleta competitiva, ela traz para os treinos a dinâmica dos WODs oficiais. Vai te empurrar além dos seus limites com segurança e precisão.</p>
-                            <ul class="list-unstyled mt-4" style="color: #aaa; line-height: 2;">
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Coach Level 2 Crossfit</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Certificação em Levantamento de Peso (LPO)</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Especialista em emagrecimento extremo</li>
+                            <h3 class="modal-treinador-nome">Pedro</h3>
+                            <h5 class="modal-treinador-especialidade">Crossfit &amp; LPO</h5>
+                            <p class="modal-treinador-bio">Alta intensidade é o sobrenome do Pedro. Ex-atleta competitiva, ela traz para os treinos a dinâmica dos WODs oficiais. Vai te empurrar além dos seus limites com segurança e precisão.</p>
+                            <ul class="list-unstyled modal-treinador-lista">
+                                <li><i class="fa fa-check"></i> Coach Level 2 Crossfit</li>
+                                <li><i class="fa fa-check"></i> Certificação em Levantamento de Peso (LPO)</li>
+                                <li><i class="fa fa-check"></i> Especialista em emagrecimento extremo</li>
                             </ul>
                         </div>
                     </div>
@@ -400,13 +554,13 @@
                             <img src="/assets/img/team/Eu.png" alt="João" class="img-fluid foto-modal">
                         </div>
                         <div class="col-md-7">
-                            <h3 style="color: var(--cor-destaque); font-weight: 800; text-transform: uppercase;">João</h3>
-                            <h5 style="color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Artes Marciais (MMA)</h5>
-                            <p style="color: #ccc; line-height: 1.8;">Disciplina e técnica. João tem experiência nos tatames e no octógono. Suas aulas misturam Muay Thai e Jiu-Jitsu para criar um cardio absurdo, força explosiva e inteligência emocional.</p>
-                            <ul class="list-unstyled mt-4" style="color: #aaa; line-height: 2;">
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Faixa Preta em Jiu-Jitsu</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Grau Preto em Muay Thai</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Treino focado em resistência e defesa pessoal</li>
+                            <h3 class="modal-treinador-nome">João</h3>
+                            <h5 class="modal-treinador-especialidade">Artes Marciais (MMA)</h5>
+                            <p class="modal-treinador-bio">Disciplina e técnica. João tem experiência nos tatames e no octógono. Suas aulas misturam Muay Thai e Jiu-Jitsu para criar um cardio absurdo, força explosiva e inteligência emocional.</p>
+                            <ul class="list-unstyled modal-treinador-lista">
+                                <li><i class="fa fa-check"></i> Faixa Preta em Jiu-Jitsu</li>
+                                <li><i class="fa fa-check"></i> Grau Preto em Muay Thai</li>
+                                <li><i class="fa fa-check"></i> Treino focado em resistência e defesa pessoal</li>
                             </ul>
                         </div>
                     </div>
@@ -430,13 +584,13 @@
                             <img src="/assets/img/team/Kaoenderosn.png" alt="Kauenderson" class="img-fluid foto-modal">
                         </div>
                         <div class="col-md-7">
-                            <h3 style="color: var(--cor-destaque); font-weight: 800; text-transform: uppercase;">Kauenderson</h3>
-                            <h5 style="color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Box e Reflexos</h5>
-                            <p style="color: #ccc; line-height: 1.8;">Kauenderson transforma a forma como você controla seu próprio corpo. Focada em mobilidade, fortalecimento do core e reabilitação, suas aulas são fundamentais para equilibrar quem treina pesado.</p>
-                            <ul class="list-unstyled mt-4" style="color: #aaa; line-height: 2;">
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Formação Internacional em Pilates Aparelhos</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Especialista em Mobilidade e Alongamento</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Foco em prevenção de dores crônicas</li>
+                            <h3 class="modal-treinador-nome">Kauenderson</h3>
+                            <h5 class="modal-treinador-especialidade">Pilates &amp; Core</h5>
+                            <p class="modal-treinador-bio">Kauenderson transforma a forma como você controla seu próprio corpo. Focada em mobilidade, fortalecimento do core e reabilitação, suas aulas são fundamentais para equilibrar quem treina pesado.</p>
+                            <ul class="list-unstyled modal-treinador-lista">
+                                <li><i class="fa fa-check"></i> Formação Internacional em Pilates Aparelhos</li>
+                                <li><i class="fa fa-check"></i> Especialista em Mobilidade e Alongamento</li>
+                                <li><i class="fa fa-check"></i> Foco em prevenção de dores crônicas</li>
                             </ul>
                         </div>
                     </div>
@@ -460,13 +614,13 @@
                             <img src="/assets/img/team/Juan.png" alt="Juan" class="img-fluid foto-modal">
                         </div>
                         <div class="col-md-7">
-                            <h3 style="color: var(--cor-destaque); font-weight: 800; text-transform: uppercase;">Juan</h3>
-                            <h5 style="color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Personal Fisiologista</h5>
-                            <p style="color: #ccc; line-height: 1.8;">Juan não aplica treinos de gaveta. Ele faz uma análise completa do seu metabolismo e estrutura física para desenhar um projeto 100% focado no seu biotipo e objetivo pessoal.</p>
-                            <ul class="list-unstyled mt-4" style="color: #aaa; line-height: 2;">
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Avaliação Física Avançada</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Mentor de alta performance</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Planejamento de treinos periodizados</li>
+                            <h3 class="modal-treinador-nome">Juan</h3>
+                            <h5 class="modal-treinador-especialidade">Personal Fisiologista</h5>
+                            <p class="modal-treinador-bio">Juan não aplica treinos de gaveta. Ele faz uma análise completa do seu metabolismo e estrutura física para desenhar um projeto 100% focado no seu biotipo e objetivo pessoal.</p>
+                            <ul class="list-unstyled modal-treinador-lista">
+                                <li><i class="fa fa-check"></i> Avaliação Física Avançada</li>
+                                <li><i class="fa fa-check"></i> Mentor de alta performance</li>
+                                <li><i class="fa fa-check"></i> Planejamento de treinos periodizados</li>
                             </ul>
                         </div>
                     </div>
@@ -490,13 +644,13 @@
                             <img src="/assets/img/team/Luiz.png" alt="Luiz" class="img-fluid foto-modal">
                         </div>
                         <div class="col-md-7">
-                            <h3 style="color: var(--cor-destaque); font-weight: 800; text-transform: uppercase;">Luiz</h3>
-                            <h5 style="color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Reflexos e Atividades</h5>
-                            <p style="color: #ccc; line-height: 1.8;">Quem disse que queimar calorias não pode ser divertido? Luiz traz toda a energia da dança para dentro da academia. Suas aulas são uma verdadeira festa, ideais para saúde cardiovascular e alívio do estresse.</p>
-                            <ul class="list-unstyled mt-4" style="color: #aaa; line-height: 2;">
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Instrutora Licenciada Zin™ (Zumba)</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Coreógrafa profissional</li>
-                                <li><i class="fa fa-check" style="color: var(--cor-destaque); margin-right: 10px;"></i> Alta queima calórica com diversão</li>
+                            <h3 class="modal-treinador-nome">Luiz</h3>
+                            <h5 class="modal-treinador-especialidade">Reflexos e Atividades</h5>
+                            <p class="modal-treinador-bio">Exercícios para aprimorar reflexos, agilidade, coordenação e velocidade de reação, desenvolvendo respostas rápidas e maior controle dos movimentos durante o boxe.</p>
+                            <ul class="list-unstyled modal-treinador-lista">
+                                <li><i class="fa fa-check"></i> Reflexos e Tempo de Reação</li>
+                                <li><i class="fa fa-check"></i> Coordenação e Agilidade</li>
+                                <li><i class="fa fa-check"></i> Esquiva e Deslocamento</li>
                             </ul>
                         </div>
                     </div>
@@ -506,42 +660,13 @@
     </div>
     <!-- FIM DAS JANELAS FLUTUANTES -->
 
-    <!-- Get In Touch Section Begin -->
-    <div class="gettouch-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="gt-text">
-                        <i class="fa fa-map-marker"></i>
-                        <p>Rua Exemplo da Silva, 123<br/> São Paulo - SP</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="gt-text">
-                        <i class="fa fa-mobile"></i>
-                        <ul>
-                            <li>(11) 91234-5678</li>
-                            <li>(11) 98765-4321</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="gt-text email">
-                        <i class="fa fa-envelope"></i>
-                        <p>contato@suaacademia.com.br</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Get In Touch Section End -->
-
     <!-- Footer placeholder -->
-    <div id="footer-placeholder"></div>
+    <div id="phfooter"></div>
 
-    <div id="authModal" class="auth-modal"></div>
+    <div id="phauth"></div>
 
-    <div id="acessibilidade-placeholder"></div>
+    <!-- Acessibilidade placeholder -->
+    <div id="phacess"></div>
 
     <!-- Js Plugins -->
     <script src="/assets/js/jquery-3.3.1.min.js"></script>
@@ -552,10 +677,10 @@
     <script src="/assets/js/jquery.slicknav.js"></script>
     <script src="/assets/js/owl.carousel.min.js"></script>
     <script src="/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="/assets/js/acesso.js"></script>
     <script src="/assets/js/acessibilidade.js"></script>
-
-    <!-- Carregar componentes -->
     <script src="/assets/js/comploader.js"></script>
 </body>
+
 </html>
