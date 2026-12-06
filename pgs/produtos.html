@@ -1,16 +1,21 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="zxx">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HitBoxe - Produtos</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Gym Template">
+    <meta name="keywords" content="Gym, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HitBoxe | Loja</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <!-- Flaticons -->
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 
     <!-- Css Styles -->
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
@@ -21,8 +26,8 @@
     <link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
     <link rel="stylesheet" href="/assets/css/slicknav.min.css" type="text/css">
     <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
-    <link rel="stylesheet" href="/assets/css/acesso.css">
-    <link rel="stylesheet" href="/assets/css/acessibilidade.css">
+    <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
+
     <style>
         :root {
             --hb-red: #e30613;
@@ -73,48 +78,64 @@
         }
 
         /* =====================================================
-           FOOTER
+           CARRINHO HEADER
         ===================================================== */
-        .footer-section .fs-widget ul li a {
-            transition: all 0.3s ease;
+        .header-section .top-option a.cart-header,
+        .offcanvas-menu-wrapper a.cart-header,
+        .cart-header {
+            position: relative;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin-left: 16px;
+            margin-right: 0;
+            padding: 0 !important;
+            width: 42px;
+            height: 42px;
+            line-height: 1;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            cursor: pointer;
+            text-decoration: none !important;
+            transition: 0.25s;
         }
 
-        .footer-section .fs-widget ul li a:hover {
+        .header-section .top-option a.cart-header i,
+        .offcanvas-menu-wrapper a.cart-header i,
+        .cart-header i {
+            color: #ffffff !important;
+            font-size: 19px;
+            margin: 0 !important;
+            transition: 0.25s;
+        }
+
+        .header-section .top-option a.cart-header:hover,
+        .offcanvas-menu-wrapper a.cart-header:hover,
+        .cart-header:hover {
+            border-color: var(--hb-red) !important;
+            background: rgba(227, 6, 19, 0.14) !important;
+        }
+
+        .header-section .top-option a.cart-header:hover i,
+        .offcanvas-menu-wrapper a.cart-header:hover i,
+        .cart-header:hover i {
             color: var(--hb-red) !important;
         }
 
-        /* =====================================================
-           CARRINHO HEADER
-        ===================================================== */
-        .cart-header {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: 16px;
-            width: 42px;
-            height: 42px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            cursor: pointer;
-            text-decoration: none;
-            transition: 0.25s;
+        .header-section .nav-menu ul li.active > a,
+        .header-section .nav-menu ul li:hover > a,
+        .nav-menu ul li.active > a,
+        .nav-menu ul li:hover > a {
+            color: var(--hb-red) !important;
         }
 
-        .cart-header i {
-            color: #ffffff;
-            font-size: 19px;
-            transition: 0.25s;
-        }
-
-        .cart-header:hover {
-            border-color: var(--hb-red);
-            background: rgba(227, 6, 19, 0.14);
-        }
-
-        .cart-header:hover i {
-            color: var(--hb-red);
+        .header-section .nav-menu ul li > a:after,
+        .header-section .nav-menu ul li.active > a:after,
+        .header-section .nav-menu ul li:hover > a:after,
+        .nav-menu ul li a:after {
+            background: var(--hb-red) !important;
         }
 
         .cart-count {
@@ -134,6 +155,43 @@
             font-weight: 800;
             box-shadow: 0 3px 10px rgba(227, 6, 19, 0.5);
         }
+
+        /* Botão do carrinho na navbar mobile (oculto no desktop) */
+a.cart-header.cart-header-mobile {
+    display: none !important;
+}
+
+@media only screen and (max-width: 991px) {
+    a.cart-header.cart-header-mobile {
+        position: absolute;
+        top: 56px;
+        right: 80px; /* 24px (right do .canvas-open) + 42px (largura) + 14px (espaço p/ badge) */
+        z-index: 99;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 10px;
+        background: rgba(18, 19, 24, 0.75) !important;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--hb-border) !important;
+        transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    a.cart-header.cart-header-mobile:hover {
+        background: var(--hb-red) !important;
+        border-color: var(--hb-red) !important;
+        box-shadow: 0 6px 20px rgba(227, 6, 19, 0.45);
+    }
+
+    a.cart-header.cart-header-mobile:hover i {
+        color: #ffffff !important;
+    }
+}
 
         /* =====================================================
            BARRA DE FILTROS E BUSCA DA LOJA
@@ -1146,93 +1204,26 @@
             }
         }
     </style>
+    <style>
+    .nav-menu ul li.active > a,
+    .nav-menu ul li:hover > a {
+        color: var(--hb-red);
+    }
+
+    .nav-menu ul li a:after {
+        background: var(--hb-red);
+    }
+</style>
 </head>
 
 <body>
+    <!-- Page Preloder Placeholder -->
+    <div id="phloader"></div>
 
-    <!-- Loader placeholder -->
-    <div id="hitboxe-loader"></div>
+    <!-- Header Placeholder -->
+    <div id="phheader"></div>     
 
-    <!-- Header -->
-    <header class="header-section">
-        <div class="offcanvas-menu-overlay"></div>
-        <div class="offcanvas-menu-wrapper">
-            <div class="canvas-close">
-                <i class="fa fa-close"></i>
-            </div>
-            <div class="canvas-search search-switch">
-                <i class="fa fa-search"></i>
-            </div>
-            <nav class="canvas-menu mobile-menu">
-                <ul>
-                    <li><a href="/index.html">Início</a></li>
-                    <li><a href="/pgs/sobre.html">Sobre</a></li>
-                    <li><a href="/pgs/servico.html">Serviços</a></li>
-                    <li><a href="/pgs/Treinadores.html">Nosso Time</a></li>
-                    <li><a href="/pgs/Contato.html">FAQ</a></li>
-                    <li><a href="/pgs/produtos.html">Produtos</a></li>
-                    <li><a href="/pgs/trabalhe-conosco.html">Trabalhe Conosco</a></li>
-                </ul>
-            </nav>
-            <div id="mobile-menu-wrap"></div>
-            <div class="canvas-social">
-                <a href="#"><i class="fa fa-facebook"></i></a>
-                <a href="#"><i class="fa fa-twitter"></i></a>
-                <a href="#"><i class="fa fa-youtube-play"></i></a>
-                <a href="#"><i class="fa fa-instagram"></i></a>
-            </div>
-        </div>
-
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-3">
-                    <div class="logo">
-                        <a href="/index.html">
-                            <img src="/assets/img/logo.png" alt="HitBoxe">
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <nav class="nav-menu">
-                        <ul>
-                            <li><a href="/index.html">Início</a></li>
-                            <li><a href="/pgs/sobre.html">Sobre</a></li>
-                            <li><a href="/pgs/servico.html">Serviços</a></li>
-                            <li><a href="/pgs/Treinadores.html">Nosso Time</a></li>
-                            <li><a href="/pgs/Contato.html">FAQ</a></li>
-                            <li class="active"><a href="/pgs/produtos.html">Produtos</a></li>
-                            <li><a href="/pgs/trabalhe-conosco.html">Trabalhe Conosco</a></li>
-                        </ul>
-                    </nav>
-                </div>
-                <div class="col-lg-3">
-                    <div class="top-option">
-                        <div id="loginArea" class="login-area">
-                            <a href="#" id="loginOpen">
-                                <i class="fa fa-user"></i>
-                                <span>ENTRAR</span>
-                            </a>
-                        </div>
-                        <div id="profileArea" class="profile-area">
-                            <a href="/pgs/perfil.html">
-                                <i class="fa fa-user"></i>
-                                <span>MEU PERFIL</span>
-                            </a>
-                        </div>
-                        <a href="#" id="openCart" class="cart-header" title="Abrir carrinho">
-                            <i class="fa fa-shopping-cart"></i>
-                            <span id="cartCount" class="cart-count">0</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="canvas-open">
-                <i class="fa fa-bars"></i>
-            </div>
-        </div>
-    </header>
-
-    <!-- =====================================================
+<!-- =====================================================
          BANNER
     ===================================================== -->
     <section class="breadcrumb-section produtos-banner">
@@ -1621,12 +1612,16 @@
         </div>
     </section>
 
+
+
+
+
     <!-- Footer placeholder -->
-    <div id="footer-placeholder"></div>
+    <div id="phfooter"></div>
 
-    <div id="authModal" class="auth-modal"></div>
+    <div id="phauth"></div>
 
-    <!-- =====================================================
+<!-- =====================================================
          OVERLAY & SIDEBAR DO CARRINHO
     ===================================================== -->
     <div id="cartOverlay" class="cart-overlay"></div>
@@ -1870,20 +1865,8 @@
     <!-- TOAST NOTIFICATION -->
     <div id="shopToast"></div>
 
-    <div id="acessibilidade-placeholder"></div>
-
-    <!-- SCRIPTS DO TEMPLATE -->
-    <script src="/assets/js/jquery-3.3.1.min.js"></script>
-    <script src="/assets/js/bootstrap.min.js"></script>
-    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
-    <script src="/assets/js/masonry.pkgd.min.js"></script>
-    <script src="/assets/js/jquery.barfiller.js"></script>
-    <script src="/assets/js/jquery.slicknav.js"></script>
-    <script src="/assets/js/owl.carousel.min.js"></script>
-    <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/acesso.js"></script>
-    <script src="/assets/js/comploader.js"></script>
-    <script src="/assets/js/acessibilidade.js"></script>
+    <!-- Acessibilidade placeholder -->
+    <div id="phacess"></div>
 
     <!-- =====================================================
          SISTEMA COMPLETO DA LOJA (SEM ALERT/CONFIRM NATIVO)
@@ -1902,7 +1885,7 @@
             const cartSidebar = document.getElementById("cartSidebar");
             const cartOverlay = document.getElementById("cartOverlay");
             const cartItems = document.getElementById("cartItems");
-            const cartCount = document.getElementById("cartCount");
+            // const cartCounts = document.querySelectorAll(".js-cart-count");
             const cartSubtotal = document.getElementById("cartSubtotal");
             const cartFrete = document.getElementById("cartFrete");
             const cartTotal = document.getElementById("cartTotal");
@@ -1912,6 +1895,18 @@
             const checkoutContainer = document.getElementById("checkoutContainer");
             const cartTitle = document.getElementById("cartTitle");
             const clearCartBtn = document.getElementById("clearCartBtn");
+            const cartMainContent = document.querySelector(".cart-main-content");
+            const freeShippingBar = document.getElementById("freeShippingBar");
+            const cartFooter = document.getElementById("cartFooter");
+
+            function definirVisibilidadeCheckout(visivel) {
+                const displayValor = visivel ? "" : "none";
+                checkoutContainer
+                    .querySelectorAll(".checkout-title, .checkout-label, .checkout-input, .field-error-msg, .payment-option, .payment-details, .back-to-cart")
+                    .forEach((el) => {
+                        el.style.display = displayValor;
+                    });
+            }
 
             /* =====================================================
                TOAST CUSTOMIZADO
@@ -2034,16 +2029,21 @@
             }
 
             function atualizarContador() {
-                const carrinho = obterCarrinho();
-                let quantidade = 0;
-                carrinho.forEach((produto) => {
-                    quantidade += Number(produto.quantidade);
-                });
-                cartCount.textContent = quantidade;
-                clearCartBtn.style.display = quantidade > 0 && !checkoutContainer.classList.contains("active")
-                    ? "inline-block"
-                    : "none";
-            }
+    const carrinho = obterCarrinho();
+    let quantidade = 0;
+    carrinho.forEach((produto) => {
+        quantidade += Number(produto.quantidade);
+    });
+
+    document.querySelectorAll(".js-cart-count").forEach((el) => {
+        el.textContent = quantidade;
+    });
+
+    clearCartBtn.style.display =
+        quantidade > 0 && !checkoutContainer.classList.contains("active")
+            ? "inline-block"
+            : "none";
+}
 
             function calcularValores() {
                 const carrinho = obterCarrinho();
@@ -2237,18 +2237,46 @@
             /* =====================================================
                ABRIR / FECHAR SIDEBAR
             ===================================================== */
-            document.getElementById("openCart").addEventListener("click", function (event) {
-                event.preventDefault();
-                cartSidebar.classList.add("active");
-                cartOverlay.classList.add("active");
-                document.body.style.overflow = "hidden";
-            });
+            document.addEventListener("click", function (event) {
+    const botao = event.target.closest(".js-open-cart");
+    if (!botao) return;
+    event.preventDefault();
+    cartSidebar.classList.add("active");
+    cartOverlay.classList.add("active");
+    document.body.style.overflow = "hidden";
+});
 
             function fecharCarrinho() {
                 cartSidebar.classList.remove("active");
                 cartOverlay.classList.remove("active");
                 document.body.style.overflow = "";
+
+                const orderSuccess = document.getElementById("orderSuccess");
+                if (orderSuccess.classList.contains("active")) {
+                    voltarCarrinho();
+                }
             }
+
+            checkoutButton.addEventListener("click", function () {
+                const carrinho = obterCarrinho();
+                if (!carrinho.length) return;
+
+                definirVisibilidadeCheckout(true);
+                document.getElementById("orderSuccess").classList.remove("active");
+                if (freeShippingBar) freeShippingBar.style.display = "";
+                if (cartFooter) cartFooter.style.display = "";
+
+                cartProductsContainer.classList.add("hidden");
+                checkoutContainer.classList.add("active");
+                cartTitle.textContent = "Finalizar Pedido";
+                clearCartBtn.style.display = "none";
+                checkoutButton.style.display = "none";
+                finalizarButton.style.display = "block";
+                if (cartMainContent) cartMainContent.scrollTop = 0;
+                atualizarPagamento();
+            });
+
+            document.getElementById("backToCart").addEventListener("click", voltarCarrinho);
 
             document.getElementById("closeCart").addEventListener("click", fecharCarrinho);
             cartOverlay.addEventListener("click", fecharCarrinho);
@@ -2261,10 +2289,10 @@
                 if (!carrinho.length) return;
 
                 checkoutContainer
-                    .querySelectorAll(".checkout-title, .checkout-label, .checkout-input, .field-error-msg, .payment-option, .back-to-cart")
-                    .forEach((el) => {
-                        el.style.display = "";
-                    });
+    .querySelectorAll(".checkout-title, .checkout-label, .checkout-input, .field-error-msg, .payment-option, .payment-details, .back-to-cart")
+    .forEach((el) => {
+        el.style.display = "";
+    });
                 document.getElementById("orderSuccess").classList.remove("active");
 
                 cartProductsContainer.classList.add("hidden");
@@ -2280,11 +2308,15 @@
             document.getElementById("backToCart").addEventListener("click", voltarCarrinho);
 
             function voltarCarrinho() {
+                definirVisibilidadeCheckout(true);
+                document.getElementById("orderSuccess").classList.remove("active");
                 checkoutContainer.classList.remove("active");
                 cartProductsContainer.classList.remove("hidden");
+                if (freeShippingBar) freeShippingBar.style.display = "";
+                if (cartFooter) cartFooter.style.display = "";
                 cartTitle.textContent = "Meu Carrinho";
-                checkoutButton.style.display = "block";
                 finalizarButton.style.display = "none";
+                if (cartMainContent) cartMainContent.scrollTop = 0;
                 renderizarCarrinho();
             }
 
@@ -2695,14 +2727,12 @@
                 document.getElementById("orderTotal").innerHTML =
                     "Total: <strong style='color:#ff4d57;'>" + formatarPreco(valores.total) + "</strong>";
 
-                checkoutContainer
-                    .querySelectorAll(".checkout-title, .checkout-label, .checkout-input, .field-error-msg, .payment-option, .payment-details, .back-to-cart")
-                    .forEach((elemento) => {
-                        elemento.style.display = "none";
-                    });
-
+                definirVisibilidadeCheckout(false);
                 document.getElementById("orderSuccess").classList.add("active");
+                if (freeShippingBar) freeShippingBar.style.display = "none";
+                if (cartFooter) cartFooter.style.display = "none";
                 finalizarButton.style.display = "none";
+                if (cartMainContent) cartMainContent.scrollTop = 0;
 
                 localStorage.removeItem(CHAVE_CARRINHO);
                 atualizarContador();
@@ -2710,10 +2740,95 @@
                 mostrarToast("Pedido #" + numeroPedido + " confirmado com sucesso!", "success");
             });
 
+            function criarBotaoCarrinho(classeExtra = "") {
+    const link = document.createElement("a");
+    link.href = "#";
+    link.className = `cart-header js-open-cart ${classeExtra}`.trim();
+    link.title = "Abrir carrinho";
+    link.setAttribute("aria-label", "Abrir carrinho");
+    link.innerHTML = `
+        <i class="fa fa-shopping-cart"></i>
+        <span class="cart-count js-cart-count">0</span>
+    `;
+    return link;
+}
+
+function inserirCarrinhoNoHeader() {
+    const headerDesktop =
+        document.querySelector(".header-section .top-option") ||
+        document.querySelector(".top-option");
+
+    const canvasOpen =
+        document.querySelector(".header-section .canvas-open") ||
+        document.querySelector(".canvas-open");
+
+    const mobileParent = canvasOpen ? canvasOpen.parentElement : null;
+
+    let inserido = false;
+
+    if (headerDesktop && !headerDesktop.querySelector(".cart-header-desktop")) {
+        headerDesktop.appendChild(criarBotaoCarrinho("cart-header-desktop"));
+        inserido = true;
+    }
+
+    if (canvasOpen && mobileParent && !mobileParent.querySelector(".cart-header-mobile")) {
+        canvasOpen.insertAdjacentElement("beforebegin", criarBotaoCarrinho("cart-header-mobile"));
+        inserido = true;
+    }
+
+    if (inserido) {
+        atualizarContador();
+    }
+
+    const desktopPronto = Boolean(headerDesktop && headerDesktop.querySelector(".cart-header-desktop"));
+    const mobilePronto = Boolean(mobileParent && mobileParent.querySelector(".cart-header-mobile"));
+
+    return desktopPronto && mobilePronto;
+}
+
+if (!inserirCarrinhoNoHeader()) {
+    const phHeader = document.getElementById("phheader");
+    const headerObserver = new MutationObserver(() => {
+        if (inserirCarrinhoNoHeader()) {
+            headerObserver.disconnect();
+        }
+    });
+    headerObserver.observe(phHeader || document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
+if (!inserirCarrinhoNoHeader()) {
+    inserirCarrinhoNoHeader();
+
+            const phHeader = document.getElementById("phheader");
+            const headerObserver = new MutationObserver(() => {
+                inserirCarrinhoNoHeader();
+            });
+            headerObserver.observe(phHeader || document.body, {
+                childList: true,
+                subtree: true
+            });
+}
             renderizarCarrinho();
             atualizarPagamento();
         })();
     </script>
+
+    <!-- Js Plugins -->
+    <script src="/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/jquery.barfiller.js"></script>
+    <script src="/assets/js/jquery.slicknav.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="/assets/js/acesso.js"></script>
+    <script src="/assets/js/acessibilidade.js"></script>
+    <script src="/assets/js/comploader.js"></script>
 </body>
 
 </html>

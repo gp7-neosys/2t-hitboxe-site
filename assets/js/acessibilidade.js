@@ -279,3 +279,147 @@
     // PASSO 4
     whenReady(init);
 })();
+
+
+(function () {
+    "use strict";
+
+    // Mesma ordem de prioridade do CSS (última regra ativa prevalece)
+    const FILTER_ORDER = [
+        ["hb-cvd-strong", "contrast(1.25) saturate(0.85)"],
+        ["hb-cvd-tritan", "url(#hb-tritan-filter)"],
+        ["hb-cvd-deutan", "url(#hb-deutan-filter)"],
+        ["hb-cvd-protan", "url(#hb-protan-filter)"],
+        ["hb-gray", "grayscale(1)"],
+        ["hb-contrast", "grayscale(1) contrast(1.4)"]
+    ];
+
+    function getActiveFilter() {
+        const cls = document.documentElement.classList;
+        for (const [className, filterValue] of FILTER_ORDER) {
+            if (cls.contains(className)) return filterValue;
+        }
+        return "";
+    }
+
+    function ensureSvgFiltersInShadow(shadowRoot) {
+        if (shadowRoot.querySelector("#hb-cvd-filters")) return;
+        const sourceSvg = document.getElementById("hb-cvd-filters");
+        if (!sourceSvg) return;
+
+        const clone = sourceSvg.cloneNode(true);
+        clone.style.cssText =
+            "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;";
+        shadowRoot.appendChild(clone);
+    }
+
+    function getVLibrasShadowRoots() {
+        const roots = new Set();
+
+        // API oficial do widget atual do VLibras
+        if (window.VLibrasWidget && window.VLibrasWidget.initBtn) {
+            const root = window.VLibrasWidget.initBtn.getRootNode();
+            if (root instanceof ShadowRoot) roots.add(root);
+        }
+
+        // Fallback para detectar o Shadow Host criado no DOM pelo plugin
+        const candidates = document.querySelectorAll(
+            "body > *, #phacess > *, [vw], [vw] *, [id*='vlibras' i], [class*='vlibras' i]"
+        );
+        candidates.forEach((el) => {
+            if (!el.shadowRoot) return;
+            const signature = `${el.tagName} ${el.id} ${el.className} ${el.shadowRoot.innerHTML}`;
+            if (el.hasAttribute("vw") || /vlibras|vw-|vpw-|libras/i.test(signature)) {
+                roots.add(el.shadowRoot);
+            }
+        });
+
+        return Array.from(roots);
+    }
+
+    function getTargetsInShadow(shadowRoot) {
+        const targets = new Set();
+
+        Array.from(shadowRoot.children).forEach((child) => {
+            if (/^(STYLE|SCRIPT|LINK|SVG)$/.test(child.tagName)) return;
+
+            const pos = getComputedStyle(child).position;
+            if (pos === "fixed" || pos === "absolute") {
+                targets.add(child);
+                return;
+            }
+
+            // Se o filho direto for um wrapper estático, aplica nos fixed mais externos
+            const fixedEls = Array.from(child.querySelectorAll("*")).filter(
+                (el) => getComputedStyle(el).position === "fixed"
+            );
+
+            if (fixedEls.length > 0) {
+                fixedEls.forEach((el) => {
+                    const hasFixedParent = fixedEls.some(
+                        (other) => other !== el && other.contains(el)
+                    );
+                    if (!hasFixedParent) targets.add(el);
+                });
+            } else {
+                targets.add(child);
+            }
+        });
+
+        return Array.from(targets);
+    }
+
+    let rafId = null;
+
+    function syncVLibras() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+            rafId = null;
+            const filterValue = getActiveFilter();
+
+            // 1. Aplica dentro das Shadow Roots do VLibras
+            getVLibrasShadowRoots().forEach((shadowRoot) => {
+                if (filterValue.includes("url(#")) {
+                    ensureSvgFiltersInShadow(shadowRoot);
+                }
+
+                getTargetsInShadow(shadowRoot).forEach((el) => {
+                    if (filterValue) {
+                        el.style.setProperty("filter", filterValue, "important");
+                    } else {
+                        el.style.removeProperty("filter");
+                    }
+                });
+            });
+
+            // 2. Fallback caso o botão esteja no Light DOM via initBtn
+            if (window.VLibrasWidget && window.VLibrasWidget.initBtn) {
+                const btn = window.VLibrasWidget.initBtn;
+                if (!(btn.getRootNode() instanceof ShadowRoot)) {
+                    if (filterValue) {
+                        btn.style.setProperty("filter", filterValue, "important");
+                    } else {
+                        btn.style.removeProperty("filter");
+                    }
+                }
+            }
+        });
+    }
+
+    // Reage às trocas de opção no <html>
+    new MutationObserver(syncVLibras).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+    // Reage quando o comploader.js ou o vlibras-plugin.js injeta o widget
+    new MutationObserver(syncVLibras).observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    document.addEventListener("componentsLoaded", syncVLibras);
+    window.addEventListener("load", syncVLibras);
+    setTimeout(syncVLibras, 1500);
+    setTimeout(syncVLibras, 4000);
+})();

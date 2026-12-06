@@ -10,14 +10,15 @@
 'use strict';
 
 (function ($) {
+    window.initMobileMenu = initMobileMenu;
 
     /*------------------
         Preloader
     --------------------*/
-    $(window).on('load', function () {
-        $(".loader").fadeOut();
-        $("#preloder").delay(200).fadeOut("slow");
-    });
+    // $(window).on('load', function () {
+    //     $(".loader").fadeOut();
+    //     $("#preloder").delay(200).fadeOut("slow");
+    // });
 
     /*------------------
         Background Set
@@ -28,7 +29,7 @@
     });
 
     //Canvas Menu
-$(document).on('click', '.canvas-open', function() {
+    $(".canvas-open").on('click', function () {
         $(".offcanvas-menu-wrapper").addClass("show-offcanvas-menu-wrapper");
         $(".offcanvas-menu-overlay").addClass("active");
     });
@@ -57,12 +58,31 @@ $(document).on('click', '.canvas-open', function() {
     });
 
     /*------------------
-		Navigation
-	--------------------*/
-    $(".mobile-menu").slicknav({
-        prependTo: '#mobile-menu-wrap',
-        allowParentLinks: true
-    });
+        Navigation
+    --------------------*/
+    // $(".mobile-menu").slicknav({
+    //     prependTo: '#mobile-menu-wrap',
+    //     allowParentLinks: true
+    // });
+
+    function initMobileMenu() {
+        if ($('.slicknav_menu').length) return;
+
+        $(".canvas-open").off('click.hbCanvas').on('click.hbCanvas', function () {
+            $(".offcanvas-menu-wrapper").addClass("show-offcanvas-menu-wrapper");
+            $(".offcanvas-menu-overlay").addClass("active");
+        });
+
+        $(".canvas-close, .offcanvas-menu-overlay").off('click.hbCanvas').on('click.hbCanvas', function () {
+            $(".offcanvas-menu-wrapper").removeClass("show-offcanvas-menu-wrapper");
+            $(".offcanvas-menu-overlay").removeClass("active");
+        });
+
+        $(".mobile-menu").slicknav({
+            prependTo: '#mobile-menu-wrap',
+            allowParentLinks: true
+        });
+    }
 
     /*------------------
         Carousel Slider
@@ -70,16 +90,15 @@ $(document).on('click', '.canvas-open', function() {
     var hero_s = $(".hs-slider");
     hero_s.owlCarousel({
         loop: true,
-        margin: 0,
-        nav: true,
-        items: 1,
-        dots: false,
-        animateOut: 'fadeOut',
-        animateIn: 'fadeIn',
-        navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
-        smartSpeed: 1200,
-        autoHeight: false,
-        autoplay: false
+    margin: 0,
+    nav: false,
+    dots: true,
+    items: 1,
+    animateOut: 'fadeOut',
+    animateIn: 'fadeIn',
+    smartSpeed: 1200,
+    autoHeight: false,
+    autoplay: false
     });
 
     /*------------------
@@ -176,7 +195,7 @@ $(document).on('click', '.canvas-open', function() {
 (function () {
     "use strict";
 
-    var loader = document.getElementById("hitboxe-loader");
+    var loader = document.getElementById("phloader");
     if (!loader) return;
 
     var progress = 0;
@@ -248,7 +267,7 @@ $(document).on('click', '.canvas-open', function() {
         if (!link || navegando) return;
 
         var href = link.getAttribute("href");
-        if (!href || href === "#" || href.charAt(0) === "#") return;
+        if (!href || href === "#" || href.charAt(0) === "#" || link.classList.contains("js-open-login")) return;
 
         // Links externos
         if (
