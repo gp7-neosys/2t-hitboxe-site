@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HitBoxe | Meu Perfil &amp; Gestão Admin</title>
+    <title>HitBoxe | Meu Perfil</title>
 
     <!-- Tipografia -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -962,7 +962,6 @@
             display: inline-block;
             background: var(--hb-red-soft);
             color: #ff6b73;
-            border: 1px solid rgba(227, 6, 19, 0.35);
             padding: 4px 10px;
             border-radius: 6px;
             font-size: 12px;
@@ -985,19 +984,16 @@
         .status-badge.pendente {
             background: var(--hb-amber-soft);
             color: #fbbf24;
-            border: 1px solid var(--hb-amber-border);
         }
 
         .status-badge.aprovado {
             background: var(--hb-green-soft);
             color: #4ade80;
-            border: 1px solid var(--hb-green-border);
         }
 
         .status-badge.recusado {
             background: var(--hb-danger-soft);
             color: #f87171;
-            border: 1px solid var(--hb-danger-border);
         }
 
         .table-actions {
@@ -1034,13 +1030,13 @@
         }
 
         .btn-tbl-reject {
-            background: var(--hb-amber-soft);
-            color: #fbbf24;
-            border-color: var(--hb-amber-border);
+            background: var(--hb-red-soft);
+            color: #ff6b73;
+            border-color: var(--hb-red-border);
         }
 
         .btn-tbl-reject:hover {
-            background: var(--hb-amber);
+            background: var(--hb-red);
             color: #111;
         }
 
@@ -1133,7 +1129,6 @@
             padding: 4px 10px;
             border-radius: var(--radius-pill);
             background: var(--hb-green-soft);
-            border: 1px solid var(--hb-green-border);
             color: #4ade80 !important;
             font-size: 10.5px;
             font-weight: 800;
@@ -1710,6 +1705,122 @@
             }
         }
 
+
+/* =========================================================
+   FORMULÁRIOS RÁPIDOS DAS TABELAS DINÂMICAS
+   ========================================================= */
+.card-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-toggle-form {
+    background: var(--hb-red-soft);
+    border: 1px solid var(--hb-red-border);
+    color: #ff6b73;
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-toggle-form:hover,
+.btn-toggle-form.active {
+    background: var(--hb-red);
+    border-color: var(--hb-red);
+    color: #fff;
+}
+
+.quick-add-form {
+    display: none;
+    background: var(--hb-surface);
+    border: 1px solid var(--hb-border-strong);
+    border-left: 3px solid var(--hb-red);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 18px;
+    animation: fadeInBar 0.2s var(--ease);
+}
+
+.quick-add-form.visible {
+    display: block;
+}
+
+.quick-add-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.quick-add-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quick-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.quick-field.full {
+    grid-column: 1 / -1;
+}
+
+.quick-field label {
+    color: var(--hb-muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.quick-field input,
+.quick-field select {
+    height: 38px;
+    background: var(--hb-card);
+    border: 1px solid var(--hb-border);
+    border-radius: var(--radius-sm);
+    color: var(--hb-text);
+    font-size: 13px;
+    padding: 0 12px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.quick-field input:focus,
+.quick-field select:focus {
+    outline: none;
+    border-color: var(--hb-red);
+    box-shadow: var(--focus-ring);
+}
+
+.quick-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.dynamic-table.compact {
+    min-width: 460px;
+}
+
+@media (max-width: 860px) {
+    .quick-add-grid,
+    .quick-add-grid.compact {
+        grid-template-columns: 1fr;
+    }
+}
+
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1827,86 +1938,144 @@
             </div>
 
             <!-- TABELA DINÂMICA DE CURRÍCULOS / CANDIDATURAS -->
-            <section class="dashboard-card full careers-admin-card" id="secao-tabela-curriculos">
-                <div class="card-head">
-                    <div class="card-head-title">
-                        <i class="fa fa-briefcase" aria-hidden="true"></i>
-                        <h2>Banco de Currículos &amp; Candidaturas (Trabalhe Conosco)</h2>
-                    </div>
-                    <span class="card-head-hint">
-                        Marque as caixas para exclusão em lote ou use a lixeira individual em cada item
-                    </span>
-                </div>
+<section class="dashboard-card full careers-admin-card" id="secao-tabela-curriculos">
+    <div class="card-head">
+        <div class="card-head-title">
+            <i class="fa fa-briefcase" aria-hidden="true"></i>
+            <h2>Banco de Currículos &amp; Candidaturas (Trabalhe Conosco)</h2>
+        </div>
 
-                <!-- BARRA DE EXCLUSÃO EM MASSA -->
-                <div class="bulk-action-bar" id="bulkActionBar" role="region" aria-live="polite">
-                    <div class="bulk-info">
-                        <i class="fa fa-check-square-o" aria-hidden="true"></i>
-                        <span><strong id="selectedCountText">0</strong> currículo(s) selecionado(s)</span>
-                    </div>
-                    <div class="bulk-buttons">
-                        <button type="button" class="btn-bulk-clear" id="btnClearSelection">Desmarcar todos</button>
-                        <button type="button" class="btn-bulk-delete" id="btnDeleteSelected">
-                            <i class="fa fa-trash" aria-hidden="true"></i> Excluir Selecionados
-                        </button>
-                    </div>
-                </div>
+        <div class="card-head-actions">
+            <span class="card-head-hint">
+                Cadastre, filtre ou marque itens para exclusão em lote
+            </span>
+            <button type="button" class="btn-toggle-form" id="btnToggleCandForm" aria-expanded="false" aria-controls="FCadCurriculo">
+                <i class="fa fa-plus" aria-hidden="true"></i> Novo Currículo
+            </button>
+        </div>
+    </div>
 
-                <!-- BARRA DE FILTROS E BUSCA DINÂMICA -->
-                <div class="table-toolbar">
-                    <div class="filter-pills" id="statusFilterPills" role="group" aria-label="Filtrar por status">
-                        <button type="button" class="filter-pill active" data-status="todos">
-                            Todos <span class="pill-count" id="cnt-todos">0</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-status="Pendente">
-                            Pendentes <span class="pill-count" id="cnt-pendente">0</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-status="Aprovado">
-                            Aprovados <span class="pill-count" id="cnt-aprovado">0</span>
-                        </button>
-                        <button type="button" class="filter-pill" data-status="Recusado">
-                            Recusados <span class="pill-count" id="cnt-recusado">0</span>
-                        </button>
-                    </div>
+    <!-- FORMULÁRIO DE INSERÇÃO DINÂMICA (ADAPTADO DE tabeladin.html) -->
+    <form id="FCadCurriculo" class="quick-add-form" novalidate>
+        <div class="quick-add-grid">
+            <div class="quick-field">
+                <label for="cadCandNome">Nome completo *</label>
+                <input type="text" id="cadCandNome" placeholder="Ex.: Carlos Henrique" required>
+            </div>
 
-                    <div class="toolbar-inputs">
-                        <select id="filterVagaSelect" class="admin-select" aria-label="Filtrar por vaga">
-                            <option value="todas">Todas as vagas</option>
-                            <option value="Instrutor(a) de Boxe">Instrutor(a) de Boxe</option>
-                            <option value="Recepcionista / Atendimento">Recepcionista / Atendimento</option>
-                            <option value="Consultor(a) de Vendas">Consultor(a) de Vendas</option>
-                            <option value="Estágio em Educação Física">Estágio em Educação Física</option>
-                            <option value="Banco de Talentos">Banco de Talentos</option>
-                        </select>
+            <div class="quick-field">
+                <label for="cadCandCpf">CPF</label>
+                <input type="text" id="cadCandCpf" placeholder="000.000.000-00">
+            </div>
 
-                        <div class="admin-search-wrap">
-                            <i class="fa fa-search" aria-hidden="true"></i>
-                            <input type="text" id="searchCandidateInput" class="admin-input" placeholder="Buscar por nome, CPF, e-mail ou cidade..." aria-label="Buscar candidato">
-                        </div>
-                    </div>
-                </div>
+            <div class="quick-field">
+                <label for="cadCandArea">Vaga pretendida *</label>
+                <select id="cadCandArea" required>
+                    <option value="Instrutor(a) de Boxe">Instrutor(a) de Boxe</option>
+                    <option value="Recepcionista / Atendimento">Recepcionista / Atendimento</option>
+                    <option value="Consultor(a) de Vendas">Consultor(a) de Vendas</option>
+                    <option value="Estágio em Educação Física">Estágio em Educação Física</option>
+                    <option value="Banco de Talentos">Banco de Talentos</option>
+                </select>
+            </div>
 
-                <!-- TABELA DINÂMICA -->
-                <div class="dynamic-table-wrap">
-                    <table class="dynamic-table">
-                        <thead>
-                            <tr>
-                                <th class="col-check">
-                                    <input type="checkbox" id="selectAllCheckbox" class="hb-checkbox" title="Selecionar todos visíveis" aria-label="Selecionar todos os currículos visíveis">
-                                </th>
-                                <th>Candidato / CPF</th>
-                                <th>Vaga &amp; Turno</th>
-                                <th>Pretensão</th>
-                                <th>Contato &amp; Cidade</th>
-                                <th>Data</th>
-                                <th>Status</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="dynamicCandidatesTbody"></tbody>
-                    </table>
-                </div>
-            </section>
+            <div class="quick-field">
+                <label for="cadCandEmail">E-mail *</label>
+                <input type="email" id="cadCandEmail" placeholder="candidato@email.com" required>
+            </div>
+
+            <div class="quick-field">
+                <label for="cadCandTelefone">WhatsApp / Telefone</label>
+                <input type="text" id="cadCandTelefone" placeholder="(18) 99999-9999">
+            </div>
+
+            <div class="quick-field">
+                <label for="cadCandTurno">Turno</label>
+                <select id="cadCandTurno">
+                    <option value="Manhã">Manhã</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noite">Noite</option>
+                    <option value="Integral / Flexível">Integral / Flexível</option>
+                </select>
+            </div>
+
+            <div class="quick-field">
+                <label for="cadCandSalario">Pretensão salarial</label>
+                <input type="text" id="cadCandSalario" placeholder="Ex.: R$ 2.800,00">
+            </div>
+
+            <div class="quick-field">
+                <label for="cadCandEndereco">Cidade / Endereço</label>
+                <input type="text" id="cadCandEndereco" placeholder="Presidente Prudente - SP">
+            </div>
+
+            <div class="quick-field">
+                <label for="cadCandCurriculo">CREF / LinkedIn / Link do CV</label>
+                <input type="text" id="cadCandCurriculo" placeholder="Link ou registro profissional">
+            </div>
+        </div>
+
+        <div class="quick-form-actions">
+            <button type="button" class="btn-bulk-clear" id="btnCancelCandForm">Cancelar</button>
+            <button type="submit" class="red-button" style="margin-top: 0;">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i> Cadastrar na Tabela
+            </button>
+        </div>
+    </form>
+
+    <!-- BARRA DE EXCLUSÃO EM MASSA -->
+    <div class="bulk-action-bar" id="bulkActionBar" role="region" aria-live="polite">
+        <div class="bulk-info">
+            <i class="fa fa-check-square-o" aria-hidden="true"></i>
+            <span><strong id="selectedCountText">0</strong> currículo(s) selecionado(s)</span>
+        </div>
+        <div class="bulk-buttons">
+            <button type="button" class="btn-bulk-clear" id="btnClearSelection">Desmarcar todos</button>
+            <button type="button" class="btn-bulk-delete" id="btnDeleteSelected">
+                <i class="fa fa-trash" aria-hidden="true"></i> Excluir Selecionados
+            </button>
+        </div>
+    </div>
+
+    <!-- BARRA DE FILTROS E BUSCA DINÂMICA -->
+    <div class="table-toolbar">
+        <div class="filter-pills" id="statusFilterPills" role="group" aria-label="Filtrar por status">
+            <button type="button" class="filter-pill active" data-status="todos">
+                Todos <span class="pill-count" id="cnt-todos">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-status="Pendente">
+                Pendentes <span class="pill-count" id="cnt-pendente">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-status="Aprovado">
+                Aprovados <span class="pill-count" id="cnt-aprovado">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-status="Recusado">
+                Recusados <span class="pill-count" id="cnt-recusado">0</span>
+            </button>
+        </div>
+
+        <div class="toolbar-inputs">
+            <select id="filterVagaSelect" class="admin-select" aria-label="Filtrar por vaga">
+                <option value="todas">Todas as vagas</option>
+                <option value="Instrutor(a) de Boxe">Instrutor(a) de Boxe</option>
+                <option value="Recepcionista / Atendimento">Recepcionista / Atendimento</option>
+                <option value="Consultor(a) de Vendas">Consultor(a) de Vendas</option>
+                <option value="Estágio em Educação Física">Estágio em Educação Física</option>
+                <option value="Banco de Talentos">Banco de Talentos</option>
+            </select>
+
+            <div class="admin-search-wrap">
+                <i class="fa fa-search" aria-hidden="true"></i>
+                <input type="text" id="searchCandidateInput" class="admin-input" placeholder="Buscar por nome, CPF, e-mail ou cidade..." aria-label="Buscar candidato">
+            </div>
+        </div>
+    </div>
+
+    <!-- TABELA RENDERIZADA DINAMICAMENTE VIA JS -->
+    <div class="dynamic-table-wrap">
+        <table class="dynamic-table" id="tabelaCurriculos"></table>
+    </div>
+</section>
 
             <!-- GRÁFICO E RESUMO DE VENDAS -->
             <div class="dashboard-grid">
@@ -1952,28 +2121,95 @@
                 </section>
             </div>
 
-            <!-- INSTRUTORES E ALUNOS -->
-            <div class="dashboard-grid">
-                <section class="dashboard-card">
-                    <div class="card-head">
-                        <div class="card-head-title">
-                            <i class="fa fa-users" aria-hidden="true"></i>
-                            <h2>Instrutores da equipe</h2>
-                        </div>
-                    </div>
-                    <div id="adminInstructorList" class="instructor-list"></div>
-                </section>
-
-                <section class="dashboard-card">
-                    <div class="card-head">
-                        <div class="card-head-title">
-                            <i class="fa fa-users" aria-hidden="true"></i>
-                            <h2>Alunos cadastrados</h2>
-                        </div>
-                    </div>
-                    <div id="adminStudentList" class="student-list"></div>
-                </section>
+            <!-- INSTRUTORES E ALUNOS (TABELAS DINÂMICAS) -->
+<div class="dashboard-grid" id="secao-equipe-alunos">
+    <section class="dashboard-card">
+        <div class="card-head">
+            <div class="card-head-title">
+                <i class="fa fa-id-badge" aria-hidden="true"></i>
+                <h2>Instrutores da equipe</h2>
             </div>
+            <button type="button" class="btn-toggle-form" id="btnToggleInstrutorForm" aria-expanded="false" aria-controls="FCadInstrutor">
+                <i class="fa fa-plus" aria-hidden="true"></i> Adicionar
+            </button>
+        </div>
+
+        <form id="FCadInstrutor" class="quick-add-form" novalidate>
+            <div class="quick-add-grid compact">
+                <div class="quick-field">
+                    <label for="cadInstNome">Nome *</label>
+                    <input type="text" id="cadInstNome" placeholder="Ex.: Marcos" required>
+                </div>
+                <div class="quick-field">
+                    <label for="cadInstSobrenome">Sobrenome</label>
+                    <input type="text" id="cadInstSobrenome" placeholder="Ex.: Silva">
+                </div>
+                <div class="quick-field">
+                    <label for="cadInstEmail">E-mail *</label>
+                    <input type="email" id="cadInstEmail" placeholder="instrutor@hitboxe.com" required>
+                </div>
+                <div class="quick-field">
+                    <label for="cadInstEspecialidade">Especialidade / Turno</label>
+                    <input type="text" id="cadInstEspecialidade" placeholder="Ex.: Boxe Técnico - Noite">
+                </div>
+            </div>
+            <div class="quick-form-actions">
+                <button type="button" class="btn-bulk-clear" id="btnCancelInstrutorForm">Cancelar</button>
+                <button type="submit" class="red-button" style="margin-top: 0;">Cadastrar</button>
+            </div>
+        </form>
+
+        <div class="dynamic-table-wrap">
+            <table class="dynamic-table compact" id="tabelaInstrutores"></table>
+        </div>
+    </section>
+
+    <section class="dashboard-card">
+        <div class="card-head">
+            <div class="card-head-title">
+                <i class="fa fa-users" aria-hidden="true"></i>
+                <h2>Alunos cadastrados</h2>
+            </div>
+            <button type="button" class="btn-toggle-form" id="btnToggleAlunoForm" aria-expanded="false" aria-controls="FCadAluno">
+                <i class="fa fa-plus" aria-hidden="true"></i> Adicionar
+            </button>
+        </div>
+
+        <form id="FCadAluno" class="quick-add-form" novalidate>
+            <div class="quick-add-grid compact">
+                <div class="quick-field">
+                    <label for="cadAlunoNome">Nome *</label>
+                    <input type="text" id="cadAlunoNome" placeholder="Ex.: Maria" required>
+                </div>
+                <div class="quick-field">
+                    <label for="cadAlunoSobrenome">Sobrenome</label>
+                    <input type="text" id="cadAlunoSobrenome" placeholder="Ex.: Clara">
+                </div>
+                <div class="quick-field">
+                    <label for="cadAlunoEmail">E-mail *</label>
+                    <input type="email" id="cadAlunoEmail" placeholder="aluno@email.com" required>
+                </div>
+                <div class="quick-field">
+                    <label for="cadAlunoPlano">Plano</label>
+                    <select id="cadAlunoPlano">
+                        <option value="Mensal">Mensal</option>
+                        <option value="Trimestral">Trimestral</option>
+                        <option value="Semestral">Semestral</option>
+                        <option value="Anual">Anual</option>
+                    </select>
+                </div>
+            </div>
+            <div class="quick-form-actions">
+                <button type="button" class="btn-bulk-clear" id="btnCancelAlunoForm">Cancelar</button>
+                <button type="submit" class="red-button" style="margin-top: 0;">Cadastrar</button>
+            </div>
+        </form>
+
+        <div class="dynamic-table-wrap">
+            <table class="dynamic-table compact" id="tabelaAlunos"></table>
+        </div>
+    </section>
+</div>
 
             <!-- AGENDA SEMANAL -->
             <section class="dashboard-card full">
@@ -2377,7 +2613,21 @@ setTimeout(function () {
         return;
     }
 
+    // Escapa caracteres especiais para inserção segura nas Template Strings
+    function escapeHtml(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // CAMADA DE PERSISTÊNCIA (DATASET LOCALSTORAGE)
+    // =========================================================================
     const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    const saveUsers = (list) => localStorage.setItem(USERS_KEY, JSON.stringify(list));
 
     function getCandidates() {
         const mainList = JSON.parse(localStorage.getItem(CANDIDATES_KEY) || "[]");
@@ -2402,6 +2652,9 @@ setTimeout(function () {
         localStorage.setItem(LEGACY_CANDIDATES_KEY, JSON.stringify(list));
     }
 
+    // =========================================================================
+    // TOAST E MODAL DE CONFIRMAÇÃO CUSTOMIZADO
+    // =========================================================================
     function showToast(msg, isAlert = false) {
         const toast = document.getElementById("adminToast");
         if (!toast) return;
@@ -2412,7 +2665,6 @@ setTimeout(function () {
         toast._timer = setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
-    // Modal de confirmação visual próprio (substitui window.confirm)
     let pendingConfirmCallback = null;
 
     function openCustomConfirm(title, message, onConfirm) {
@@ -2442,7 +2694,6 @@ setTimeout(function () {
         if (e.target === this) closeCustomConfirm();
     });
 
-    // Fecha modais com a tecla ESC
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
             closeCustomConfirm();
@@ -2450,6 +2701,9 @@ setTimeout(function () {
         }
     });
 
+    // =========================================================================
+    // PERFIL & ESTADO GLOBAL DO ADMIN
+    // =========================================================================
     const profileName = document.getElementById("profileName");
     const profileRole = document.getElementById("profileRole");
     const profilePhoto = document.getElementById("profilePhoto");
@@ -2482,6 +2736,169 @@ setTimeout(function () {
     let activeVagaFilter = "todas";
     let activeSearchQuery = "";
     let selectedCandidateIds = new Set();
+    let visibleCandidateIds = [];
+    let performanceChartInstance = null;
+
+    // =========================================================================
+    // TABELA DINÂMICA DE CURRÍCULOS (ADAPTADA DE carregaTabela2 / funcoes.js)
+    // =========================================================================
+    function carregaTabelaCurriculos(dados) {
+        const tab = document.querySelector("#tabelaCurriculos");
+        if (!tab) return;
+
+        // Monta cabeçalho dinâmico (mesma filosofia de carregaTabela2)
+        let html = `
+            <thead>
+                <tr>
+                    <th class="col-check">
+                        <input type="checkbox" id="selectAllCheckbox" class="hb-checkbox"
+                            title="Selecionar todos visíveis"
+                            aria-label="Selecionar todos os currículos visíveis">
+                    </th>
+                    <th>Candidato / CPF</th>
+                    <th>Vaga &amp; Turno</th>
+                    <th>Pretensão</th>
+                    <th>Contato &amp; Cidade</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+        `;
+
+        if (!dados.length) {
+            html += `
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        <i class="fa fa-folder-open-o" aria-hidden="true"></i>
+                        Nenhum currículo encontrado para os filtros selecionados.
+                    </td>
+                </tr>
+            `;
+        } else {
+            // Percorre o vetor com for...of construindo cada linha dinamicamente
+            for (const c of dados) {
+                const idStr = String(c.id);
+                const isChecked = selectedCandidateIds.has(idStr);
+                const statusLower = String(c.status || "Pendente").toLowerCase();
+                const badgeClass = statusLower === "aprovado"
+                    ? "aprovado"
+                    : statusLower === "recusado"
+                        ? "recusado"
+                        : "pendente";
+
+                const statusIcon = badgeClass === "aprovado"
+                    ? "fa-check-circle"
+                    : badgeClass === "recusado"
+                        ? "fa-times-circle"
+                        : "fa-clock-o";
+
+                const cleanPhone = String(c.telefone || "").replace(/\D/g, "");
+                const whatsBtn = cleanPhone
+                    ? `<a href="https://wa.me/55${cleanPhone}" target="_blank" rel="noopener noreferrer" class="btn-tbl btn-tbl-whats" title="Chamar no WhatsApp" aria-label="Chamar ${escapeHtml(c.nome || "candidato")} no WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>`
+                    : "";
+
+                html += `
+                    <tr class="${isChecked ? "row-selected" : ""}">
+                        <td class="col-check">
+                            <input type="checkbox" class="hb-checkbox row-checkbox" data-id="${escapeHtml(idStr)}" ${isChecked ? "checked" : ""} aria-label="Selecionar ${escapeHtml(c.nome || "candidato")}">
+                        </td>
+                        <td>
+                            <span class="cand-cell-name">${escapeHtml(c.nome || "Candidato")}</span>
+                            <span class="cand-cell-sub tabular-nums">CPF: ${escapeHtml(c.cpf || "Não informado")}</span>
+                        </td>
+                        <td>
+                            <span class="vaga-tag">${escapeHtml(c.area || c.vaga || "Geral")}</span>
+                            <span class="cand-cell-sub"><i class="fa fa-clock-o" aria-hidden="true"></i> ${escapeHtml(c.turno || "Turno flexível")}</span>
+                        </td>
+                        <td>
+                            <strong class="tabular-nums">${escapeHtml(c.salario || "A combinar")}</strong>
+                        </td>
+                        <td>
+                            <span class="tabular-nums">${escapeHtml(c.telefone || "-")}</span>
+                            <span class="cand-cell-sub">${escapeHtml(c.email || "")}</span>
+                            <span class="cand-cell-sub cand-cell-address" title="${escapeHtml(c.endereco || "")}">${escapeHtml(c.endereco || "")}</span>
+                        </td>
+                        <td class="cand-cell-date">${escapeHtml(c.data || "-")}</td>
+                        <td>
+                            <span class="status-badge ${badgeClass}">
+                                <i class="fa ${statusIcon}" aria-hidden="true"></i> ${escapeHtml(c.status || "Pendente")}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" class="btn-tbl btn-tbl-accept" data-action="accept" data-id="${escapeHtml(idStr)}" title="Aceitar currículo">
+                                    <i class="fa fa-check" aria-hidden="true"></i> Aceitar
+                                </button>
+                                <button type="button" class="btn-tbl btn-tbl-reject" data-action="reject" data-id="${escapeHtml(idStr)}" title="Recusar currículo">
+                                    <i class="fa fa-times" aria-hidden="true"></i> Recusar
+                                </button>
+                                <button type="button" class="btn-tbl btn-tbl-view" data-action="view" data-id="${escapeHtml(idStr)}" title="Ver ficha completa" aria-label="Ver ficha completa">
+                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                </button>
+                                ${whatsBtn}
+                                <button type="button" class="btn-tbl btn-tbl-trash" data-action="delete" data-id="${escapeHtml(idStr)}" title="Excluir currículo" aria-label="Excluir currículo">
+                                    <i class="fa fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        html += "</tbody>";
+        tab.innerHTML = html;
+
+        visibleCandidateIds = dados.map(c => String(c.id));
+        updateBulkUI(visibleCandidateIds);
+    }
+
+    // Inserção direta de currículo (adaptada de adicionarAluno em funcoes.js)
+    function adicionarCurriculo() {
+        const vNome = document.querySelector("#cadCandNome").value.trim();
+        const vCpf = document.querySelector("#cadCandCpf").value.trim();
+        const vArea = document.querySelector("#cadCandArea").value;
+        const vEmail = document.querySelector("#cadCandEmail").value.trim();
+        const vTelefone = document.querySelector("#cadCandTelefone").value.trim();
+        const vTurno = document.querySelector("#cadCandTurno").value;
+        const vSalario = document.querySelector("#cadCandSalario").value.trim();
+        const vEndereco = document.querySelector("#cadCandEndereco").value.trim();
+        const vCurriculo = document.querySelector("#cadCandCurriculo").value.trim();
+
+        if (!vNome || !vEmail) {
+            showToast("Informe ao menos o nome completo e o e-mail do candidato.", true);
+            return;
+        }
+
+        const vetCurriculos = getCandidates();
+        vetCurriculos.push({
+            id: Date.now(),
+            nome: vNome,
+            cpf: vCpf || "Não informado",
+            area: vArea,
+            vaga: vArea,
+            email: vEmail,
+            telefone: vTelefone || "-",
+            turno: vTurno,
+            salario: vSalario || "A combinar",
+            endereco: vEndereco || "Não informado",
+            curriculo: vCurriculo || "Cadastrado manualmente",
+            mensagem: "Currículo inserido diretamente pelo painel administrativo.",
+            data: new Date().toLocaleDateString("pt-BR"),
+            status: "Pendente"
+        });
+
+        saveCandidates(vetCurriculos);
+
+        // Limpa tabela, reseta formulário e recarrega dinamicamente
+        document.querySelector("#tabelaCurriculos").innerHTML = "";
+        document.querySelector("#FCadCurriculo").reset();
+        toggleQuickForm("FCadCurriculo", "btnToggleCandForm", false);
+        renderCandidates();
+        showToast(`Currículo de ${vNome} adicionado à tabela!`);
+    }
 
     function updateBulkUI(visibleIds = []) {
         const bulkBar = document.getElementById("bulkActionBar");
@@ -2490,12 +2907,9 @@ setTimeout(function () {
 
         const totalSelected = selectedCandidateIds.size;
         countText.textContent = totalSelected;
+        bulkBar.classList.toggle("visible", totalSelected > 0);
 
-        if (totalSelected > 0) {
-            bulkBar.classList.add("visible");
-        } else {
-            bulkBar.classList.remove("visible");
-        }
+        if (!selectAllCb) return;
 
         if (visibleIds.length > 0) {
             const allVisibleChecked = visibleIds.every(id => selectedCandidateIds.has(String(id)));
@@ -2512,9 +2926,7 @@ setTimeout(function () {
         const idsToRemove = new Set(idsArray.map(String));
         if (!idsToRemove.size) return;
 
-        const candidates = getCandidates();
-        const remaining = candidates.filter(c => !idsToRemove.has(String(c.id)));
-
+        const remaining = getCandidates().filter(c => !idsToRemove.has(String(c.id)));
         saveCandidates(remaining);
         idsToRemove.forEach(id => selectedCandidateIds.delete(id));
         renderCandidates();
@@ -2538,10 +2950,179 @@ setTimeout(function () {
         }
     }
 
-    function renderAdmin() {
-        studentDashboard.style.display = "none";
-        adminDashboard.style.display = "block";
+    function renderCandidates() {
+        const candidates = getCandidates();
 
+        const existingIds = new Set(candidates.map(c => String(c.id)));
+        selectedCandidateIds.forEach(id => {
+            if (!existingIds.has(id)) selectedCandidateIds.delete(id);
+        });
+
+        const pendingList = candidates.filter(c => c.status === "Pendente");
+        const approvedList = candidates.filter(c => c.status === "Aprovado");
+        const rejectedList = candidates.filter(c => c.status === "Recusado");
+
+        document.getElementById("adminCandidates").textContent = pendingList.length;
+        document.getElementById("adminApprovedCount").textContent = approvedList.length;
+        document.getElementById("cnt-todos").textContent = candidates.length;
+        document.getElementById("cnt-pendente").textContent = pendingList.length;
+        document.getElementById("cnt-aprovado").textContent = approvedList.length;
+        document.getElementById("cnt-recusado").textContent = rejectedList.length;
+
+        document.getElementById("candidateActionText").textContent = pendingList.length
+            ? pendingList.length + " candidatura(s) aguardando análise"
+            : "Nenhuma pendente";
+
+        const filtered = candidates.filter(c => {
+            const matchStatus = activeStatusFilter === "todos" || c.status === activeStatusFilter;
+            const vagaNome = c.area || c.vaga || "";
+            const matchVaga = activeVagaFilter === "todas" || vagaNome === activeVagaFilter;
+
+            const q = activeSearchQuery.toLowerCase();
+            const matchSearch = !q || [
+                c.nome,
+                c.cpf,
+                c.email,
+                vagaNome,
+                c.endereco,
+                c.telefone
+            ].some(val => String(val || "").toLowerCase().includes(q));
+
+            return matchStatus && matchVaga && matchSearch;
+        });
+
+        filtered.sort((a, b) => {
+            if (a.status === "Pendente" && b.status !== "Pendente") return -1;
+            if (a.status !== "Pendente" && b.status === "Pendente") return 1;
+            return Number(b.id) - Number(a.id);
+        });
+
+        carregaTabelaCurriculos(filtered);
+    }
+
+    // Delegação de eventos na tabela dinâmica de currículos
+    const tabelaCurriculosEl = document.getElementById("tabelaCurriculos");
+    if (tabelaCurriculosEl) {
+        tabelaCurriculosEl.addEventListener("change", function (e) {
+            if (e.target.id === "selectAllCheckbox") {
+                const checked = e.target.checked;
+                const rowCbs = tabelaCurriculosEl.querySelectorAll(".row-checkbox");
+                rowCbs.forEach(cb => {
+                    const id = String(cb.dataset.id);
+                    cb.checked = checked;
+                    const tr = cb.closest("tr");
+                    if (checked) {
+                        selectedCandidateIds.add(id);
+                        if (tr) tr.classList.add("row-selected");
+                    } else {
+                        selectedCandidateIds.delete(id);
+                        if (tr) tr.classList.remove("row-selected");
+                    }
+                });
+                updateBulkUI(visibleCandidateIds);
+                return;
+            }
+
+            if (e.target.classList.contains("row-checkbox")) {
+                const id = String(e.target.dataset.id);
+                const tr = e.target.closest("tr");
+                if (e.target.checked) {
+                    selectedCandidateIds.add(id);
+                    if (tr) tr.classList.add("row-selected");
+                } else {
+                    selectedCandidateIds.delete(id);
+                    if (tr) tr.classList.remove("row-selected");
+                }
+                updateBulkUI(visibleCandidateIds);
+            }
+        });
+
+        tabelaCurriculosEl.addEventListener("click", function (e) {
+            const btn = e.target.closest("[data-action]");
+            if (!btn) return;
+            e.stopPropagation();
+
+            const id = btn.dataset.id;
+            const action = btn.dataset.action;
+
+            if (action === "accept") {
+                updateCandidateStatus(id, "Aprovado");
+            } else if (action === "reject") {
+                updateCandidateStatus(id, "Recusado");
+            } else if (action === "view") {
+                openCandidate(id);
+            } else if (action === "delete") {
+                openCustomConfirm(
+                    "Excluir currículo",
+                    "Deseja realmente excluir este currículo permanentemente do sistema?",
+                    () => deleteCandidatesByIds([id])
+                );
+            }
+        });
+    }
+
+    // =========================================================================
+    // TABELAS DINÂMICAS DE INSTRUTORES E ALUNOS (MESMO PADRÃO carregaTabela2)
+    // =========================================================================
+    function carregaTabelaUsuarios(seletor, dados, tipo) {
+        const tab = document.querySelector(seletor);
+        if (!tab) return;
+
+        const isInstrutor = tipo === "instrutor";
+        const colDetalhe = isInstrutor ? "Especialidade" : "Plano";
+        const badgeTexto = isInstrutor ? "INSTRUTOR" : "ATIVO";
+
+        let html = `
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>${colDetalhe}</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+        `;
+
+        if (!dados.length) {
+            html += `
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        ${isInstrutor ? "Nenhum instrutor cadastrado." : "Nenhum aluno cadastrado ainda."}
+                    </td>
+                </tr>
+            `;
+        } else {
+            for (const u of dados) {
+                const nomeCompleto = `${u.nome || ""} ${u.sobrenome || ""}`.trim() || "Sem nome";
+                const detalhe = isInstrutor
+                    ? (u.especialidade || "Boxe Geral")
+                    : (u.plano || "Mensal");
+                const userId = String(u.id ?? u.email ?? nomeCompleto);
+
+                html += `
+                    <tr>
+                        <td>
+                            <span class="cand-cell-name">${escapeHtml(nomeCompleto)}</span>
+                            <span class="cand-cell-sub">${escapeHtml(u.email || "Sem e-mail")}</span>
+                        </td>
+                        <td>${escapeHtml(detalhe)}</td>
+                        <td><span class="student-status">${badgeTexto}</span></td>
+                        <td>
+                            <button type="button" class="btn-tbl btn-tbl-trash" data-delete-user="${escapeHtml(userId)}" title="Remover ${escapeHtml(nomeCompleto)}" aria-label="Remover ${escapeHtml(nomeCompleto)}">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        html += "</tbody>";
+        tab.innerHTML = html;
+    }
+
+    function renderTeamTables() {
         const users = getUsers();
         const students = users.filter(u => u.tipo === "aluno");
         const instructors = users.filter(u => u.tipo === "instrutor");
@@ -2549,35 +3130,143 @@ setTimeout(function () {
         document.getElementById("adminStudents").textContent = students.length;
         document.getElementById("adminInstructors").textContent = instructors.length;
 
-        const instructorList = document.getElementById("adminInstructorList");
-        if (!instructors.length) {
-            instructorList.innerHTML = '<div class="empty-state">Nenhum instrutor cadastrado.</div>';
-        } else {
-            instructorList.innerHTML = instructors.map(u => `
-                <div>
-                    <span>${u.nome || ""} ${u.sobrenome || ""}</span>
-                    <span class="student-status">INSTRUTOR</span>
-                </div>
-            `).join("");
+        carregaTabelaUsuarios("#tabelaInstrutores", instructors, "instrutor");
+        carregaTabelaUsuarios("#tabelaAlunos", students, "aluno");
+    }
+
+    function adicionarUsuario(tipo) {
+        const isInstrutor = tipo === "instrutor";
+        const formId = isInstrutor ? "#FCadInstrutor" : "#FCadAluno";
+        const tableId = isInstrutor ? "#tabelaInstrutores" : "#tabelaAlunos";
+
+        const nome = document.querySelector(isInstrutor ? "#cadInstNome" : "#cadAlunoNome").value.trim();
+        const sobrenome = document.querySelector(isInstrutor ? "#cadInstSobrenome" : "#cadAlunoSobrenome").value.trim();
+        const email = document.querySelector(isInstrutor ? "#cadInstEmail" : "#cadAlunoEmail").value.trim();
+
+        if (!nome || !email) {
+            showToast("Preencha pelo menos nome e e-mail.", true);
+            return;
         }
 
-        const studentList = document.getElementById("adminStudentList");
-        if (!students.length) {
-            studentList.innerHTML = '<div class="empty-state">Nenhum aluno cadastrado ainda.</div>';
+        const vetUsuarios = getUsers();
+        const novoUsuario = {
+            id: Date.now(),
+            tipo,
+            nome,
+            sobrenome,
+            email
+        };
+
+        if (isInstrutor) {
+            novoUsuario.especialidade = document.querySelector("#cadInstEspecialidade").value.trim() || "Boxe Geral";
         } else {
-            studentList.innerHTML = students.map(u => `
-                <div>
-                    <span>${u.nome || ""} ${u.sobrenome || ""}</span>
-                    <span class="student-status">ATIVO</span>
-                </div>
-            `).join("");
+            novoUsuario.plano = document.querySelector("#cadAlunoPlano").value || "Mensal";
+            novoUsuario.pagamento = "Ativo";
+            novoUsuario.vencimento = new Date(Date.now() + 30 * 86400000).toISOString();
         }
 
+        vetUsuarios.push(novoUsuario);
+        saveUsers(vetUsuarios);
+
+        document.querySelector(tableId).innerHTML = "";
+        document.querySelector(formId).reset();
+        toggleQuickForm(
+            isInstrutor ? "FCadInstrutor" : "FCadAluno",
+            isInstrutor ? "btnToggleInstrutorForm" : "btnToggleAlunoForm",
+            false
+        );
+
+        renderTeamTables();
+        showToast(`${isInstrutor ? "Instrutor" : "Aluno"} ${nome} cadastrado com sucesso!`);
+    }
+
+    function deleteUserById(userId) {
+        const remaining = getUsers().filter(u => String(u.id ?? u.email ?? "") !== String(userId));
+        saveUsers(remaining);
+        renderTeamTables();
+        showToast("Cadastro removido permanentemente.", true);
+    }
+
+    // Delegação para exclusão nas tabelas de instrutores e alunos
+    ["#tabelaInstrutores", "#tabelaAlunos"].forEach(seletor => {
+        const el = document.querySelector(seletor);
+        if (!el) return;
+        el.addEventListener("click", function (e) {
+            const btn = e.target.closest("[data-delete-user]");
+            if (!btn) return;
+            const userId = btn.dataset.deleteUser;
+            openCustomConfirm(
+                "Remover cadastro",
+                "Deseja realmente remover este registro permanentemente?",
+                () => deleteUserById(userId)
+            );
+        });
+    });
+
+    // Controle de exibição dos formulários rápidos
+    function toggleQuickForm(formId, btnId, forceState) {
+        const form = document.getElementById(formId);
+        const btn = document.getElementById(btnId);
+        if (!form || !btn) return;
+
+        const shouldShow = typeof forceState === "boolean"
+            ? forceState
+            : !form.classList.contains("visible");
+
+        form.classList.toggle("visible", shouldShow);
+        btn.classList.toggle("active", shouldShow);
+        btn.setAttribute("aria-expanded", String(shouldShow));
+    }
+
+    document.getElementById("btnToggleCandForm").addEventListener("click", () => {
+        toggleQuickForm("FCadCurriculo", "btnToggleCandForm");
+    });
+    document.getElementById("btnCancelCandForm").addEventListener("click", () => {
+        document.getElementById("FCadCurriculo").reset();
+        toggleQuickForm("FCadCurriculo", "btnToggleCandForm", false);
+    });
+    document.getElementById("FCadCurriculo").addEventListener("submit", function (e) {
+        e.preventDefault();
+        adicionarCurriculo();
+    });
+
+    document.getElementById("btnToggleInstrutorForm").addEventListener("click", () => {
+        toggleQuickForm("FCadInstrutor", "btnToggleInstrutorForm");
+    });
+    document.getElementById("btnCancelInstrutorForm").addEventListener("click", () => {
+        document.getElementById("FCadInstrutor").reset();
+        toggleQuickForm("FCadInstrutor", "btnToggleInstrutorForm", false);
+    });
+    document.getElementById("FCadInstrutor").addEventListener("submit", function (e) {
+        e.preventDefault();
+        adicionarUsuario("instrutor");
+    });
+
+    document.getElementById("btnToggleAlunoForm").addEventListener("click", () => {
+        toggleQuickForm("FCadAluno", "btnToggleAlunoForm");
+    });
+    document.getElementById("btnCancelAlunoForm").addEventListener("click", () => {
+        document.getElementById("FCadAluno").reset();
+        toggleQuickForm("FCadAluno", "btnToggleAlunoForm", false);
+    });
+    document.getElementById("FCadAluno").addEventListener("submit", function (e) {
+        e.preventDefault();
+        adicionarUsuario("aluno");
+    });
+
+    // =========================================================================
+    // PAINEL ADMINISTRATIVO, FILTROS & MODAL DE CANDIDATO
+    // =========================================================================
+    function renderAdmin() {
+        studentDashboard.style.display = "none";
+        adminDashboard.style.display = "block";
+
+        renderTeamTables();
         renderCandidates();
 
         const chart = document.getElementById("performanceChart");
-        if (chart && window.Chart) {
-            new Chart(chart, {
+        if (chart && window.Chart && !performanceChartInstance) {
+            performanceChartInstance = new Chart(chart, {
                 type: "line",
                 data: {
                     labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set"],
@@ -2632,196 +3321,6 @@ setTimeout(function () {
         }
     }
 
-    function renderCandidates() {
-        const candidates = getCandidates();
-
-        const existingIds = new Set(candidates.map(c => String(c.id)));
-        selectedCandidateIds.forEach(id => {
-            if (!existingIds.has(id)) selectedCandidateIds.delete(id);
-        });
-
-        const pendingList = candidates.filter(c => c.status === "Pendente");
-        const approvedList = candidates.filter(c => c.status === "Aprovado");
-        const rejectedList = candidates.filter(c => c.status === "Recusado");
-
-        document.getElementById("adminCandidates").textContent = pendingList.length;
-        document.getElementById("adminApprovedCount").textContent = approvedList.length;
-        document.getElementById("cnt-todos").textContent = candidates.length;
-        document.getElementById("cnt-pendente").textContent = pendingList.length;
-        document.getElementById("cnt-aprovado").textContent = approvedList.length;
-        document.getElementById("cnt-recusado").textContent = rejectedList.length;
-
-        document.getElementById("candidateActionText").textContent = pendingList.length
-            ? pendingList.length + " candidatura(s) aguardando análise"
-            : "Nenhuma pendente";
-
-        const filtered = candidates.filter(c => {
-            const matchStatus = activeStatusFilter === "todos" || c.status === activeStatusFilter;
-            const vagaNome = c.area || c.vaga || "";
-            const matchVaga = activeVagaFilter === "todas" || vagaNome === activeVagaFilter;
-
-            const q = activeSearchQuery.toLowerCase();
-            const matchSearch = !q || [
-                c.nome,
-                c.cpf,
-                c.email,
-                vagaNome,
-                c.endereco,
-                c.telefone
-            ].some(val => String(val || "").toLowerCase().includes(q));
-
-            return matchStatus && matchVaga && matchSearch;
-        });
-
-        filtered.sort((a, b) => {
-            if (a.status === "Pendente" && b.status !== "Pendente") return -1;
-            if (a.status !== "Pendente" && b.status === "Pendente") return 1;
-            return Number(b.id) - Number(a.id);
-        });
-
-        const tbody = document.getElementById("dynamicCandidatesTbody");
-        const visibleIds = filtered.map(c => String(c.id));
-
-        if (!filtered.length) {
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="8" class="empty-state">
-                        <i class="fa fa-folder-open-o" aria-hidden="true"></i>
-                        Nenhum currículo encontrado para os filtros selecionados.
-                    </td>
-                </tr>
-            `;
-            updateBulkUI([]);
-            return;
-        }
-
-        tbody.innerHTML = filtered.map(c => {
-            const idStr = String(c.id);
-            const isChecked = selectedCandidateIds.has(idStr);
-            const statusLower = String(c.status || "Pendente").toLowerCase();
-            const badgeClass = statusLower === "aprovado"
-                ? "aprovado"
-                : statusLower === "recusado"
-                    ? "recusado"
-                    : "pendente";
-
-            const statusIcon = badgeClass === "aprovado"
-                ? "fa-check-circle"
-                : badgeClass === "recusado"
-                    ? "fa-times-circle"
-                    : "fa-clock-o";
-
-            const cleanPhone = String(c.telefone || "").replace(/\D/g, "");
-            const whatsBtn = cleanPhone
-                ? `<a href="https://wa.me/55${cleanPhone}" target="_blank" rel="noopener noreferrer" class="btn-tbl btn-tbl-whats" title="Chamar no WhatsApp" aria-label="Chamar ${c.nome || "candidato"} no WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>`
-                : "";
-
-            return `
-                <tr class="${isChecked ? "row-selected" : ""}">
-                    <td class="col-check">
-                        <input type="checkbox" class="hb-checkbox row-checkbox" data-id="${idStr}" ${isChecked ? "checked" : ""} aria-label="Selecionar ${c.nome || "candidato"}">
-                    </td>
-                    <td>
-                        <span class="cand-cell-name">${c.nome || "Candidato"}</span>
-                        <span class="cand-cell-sub tabular-nums">CPF: ${c.cpf || "Não informado"}</span>
-                    </td>
-                    <td>
-                        <span class="vaga-tag">${c.area || c.vaga || "Geral"}</span>
-                        <span class="cand-cell-sub"><i class="fa fa-clock-o" aria-hidden="true"></i> ${c.turno || "Turno flexível"}</span>
-                    </td>
-                    <td>
-                        <strong class="tabular-nums">${c.salario || "A combinar"}</strong>
-                    </td>
-                    <td>
-                        <span class="tabular-nums">${c.telefone || "-"}</span>
-                        <span class="cand-cell-sub">${c.email || ""}</span>
-                        <span class="cand-cell-sub cand-cell-address" title="${c.endereco || ""}">${c.endereco || ""}</span>
-                    </td>
-                    <td class="cand-cell-date">${c.data || "-"}</td>
-                    <td>
-                        <span class="status-badge ${badgeClass}">
-                            <i class="fa ${statusIcon}" aria-hidden="true"></i> ${c.status || "Pendente"}
-                        </span>
-                    </td>
-                    <td>
-                        <div class="table-actions">
-                            <button type="button" class="btn-tbl btn-tbl-accept" data-action="accept" data-id="${idStr}" title="Aceitar currículo">
-                                <i class="fa fa-check" aria-hidden="true"></i> Aceitar
-                            </button>
-                            <button type="button" class="btn-tbl btn-tbl-reject" data-action="reject" data-id="${idStr}" title="Recusar currículo">
-                                <i class="fa fa-times" aria-hidden="true"></i> Recusar
-                            </button>
-                            <button type="button" class="btn-tbl btn-tbl-view" data-action="view" data-id="${idStr}" title="Ver ficha completa" aria-label="Ver ficha completa">
-                                <i class="fa fa-eye" aria-hidden="true"></i>
-                            </button>
-                            ${whatsBtn}
-                            <button type="button" class="btn-tbl btn-tbl-trash" data-action="delete" data-id="${idStr}" title="Excluir currículo" aria-label="Excluir currículo">
-                                <i class="fa fa-trash" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `;
-        }).join("");
-
-        tbody.querySelectorAll(".row-checkbox").forEach(cb => {
-            cb.addEventListener("change", function () {
-                const id = String(this.dataset.id);
-                const tr = this.closest("tr");
-                if (this.checked) {
-                    selectedCandidateIds.add(id);
-                    if (tr) tr.classList.add("row-selected");
-                } else {
-                    selectedCandidateIds.delete(id);
-                    if (tr) tr.classList.remove("row-selected");
-                }
-                updateBulkUI(visibleIds);
-            });
-        });
-
-        tbody.querySelectorAll("[data-action]").forEach(btn => {
-            btn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                const id = this.dataset.id;
-                const action = this.dataset.action;
-
-                if (action === "accept") {
-                    updateCandidateStatus(id, "Aprovado");
-                } else if (action === "reject") {
-                    updateCandidateStatus(id, "Recusado");
-                } else if (action === "view") {
-                    openCandidate(id);
-                } else if (action === "delete") {
-                    openCustomConfirm(
-                        "Excluir currículo",
-                        "Deseja realmente excluir este currículo permanentemente do sistema?",
-                        () => deleteCandidatesByIds([id])
-                    );
-                }
-            });
-        });
-
-        updateBulkUI(visibleIds);
-    }
-
-    document.getElementById("selectAllCheckbox").addEventListener("change", function () {
-        const rowCbs = document.querySelectorAll("#dynamicCandidatesTbody .row-checkbox");
-        rowCbs.forEach(cb => {
-            const id = String(cb.dataset.id);
-            cb.checked = this.checked;
-            const tr = cb.closest("tr");
-            if (this.checked) {
-                selectedCandidateIds.add(id);
-                if (tr) tr.classList.add("row-selected");
-            } else {
-                selectedCandidateIds.delete(id);
-                if (tr) tr.classList.remove("row-selected");
-            }
-        });
-        const visibleIds = Array.from(rowCbs).map(cb => String(cb.dataset.id));
-        updateBulkUI(visibleIds);
-    });
-
     document.getElementById("btnClearSelection").addEventListener("click", function () {
         selectedCandidateIds.clear();
         renderCandidates();
@@ -2838,8 +3337,7 @@ setTimeout(function () {
     });
 
     function openCandidate(id) {
-        const candidates = getCandidates();
-        const candidate = candidates.find(c => String(c.id) === String(id));
+        const candidate = getCandidates().find(c => String(c.id) === String(id));
         if (!candidate) return;
 
         currentCandidateId = candidate.id;
@@ -2890,8 +3388,11 @@ setTimeout(function () {
     });
 
     window.addEventListener("storage", function (e) {
+        if (session.tipo !== "admin") return;
         if (e.key === CANDIDATES_KEY || e.key === LEGACY_CANDIDATES_KEY) {
-            if (session.tipo === "admin") renderCandidates();
+            renderCandidates();
+        } else if (e.key === USERS_KEY) {
+            renderTeamTables();
         }
     });
 
@@ -2936,8 +3437,11 @@ setTimeout(function () {
         );
     });
 
+    // Atalho "Cadastrar instrutor" rola até a tabela dinâmica e abre o formulário
     document.getElementById("openInstructor").addEventListener("click", function () {
-        window.location.href = "/pgs/trabalhe-conosco.html";
+        toggleQuickForm("FCadInstrutor", "btnToggleInstrutorForm", true);
+        document.getElementById("secao-equipe-alunos").scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("cadInstNome").focus();
     });
 
     document.getElementById("logout").addEventListener("click", function () {
@@ -2945,6 +3449,9 @@ setTimeout(function () {
         window.location.href = "/index.html";
     });
 
+    // =========================================================================
+    // INICIALIZAÇÃO (ADMIN vs ALUNO)
+    // =========================================================================
     if (session.tipo === "admin") {
         setPhoto(localStorage.getItem("hitboxAdminFoto") || "");
         renderAdmin();
@@ -3012,7 +3519,7 @@ setTimeout(function () {
                 const index = all.findIndex(u => u.id === user.id);
                 if (index >= 0) {
                     all[index] = user;
-                    localStorage.setItem(USERS_KEY, JSON.stringify(all));
+                    saveUsers(all);
                 }
                 setPhoto(reader.result);
                 showToast("Foto de perfil atualizada!");
@@ -3032,12 +3539,11 @@ setTimeout(function () {
             const index = all.findIndex(u => u.id === user.id);
             if (index >= 0) {
                 all[index] = user;
-                localStorage.setItem(USERS_KEY, JSON.stringify(all));
+                saveUsers(all);
             }
             showToast("Meta e progresso salvos com sucesso!");
         });
     }
-
 })();
 </script>
 

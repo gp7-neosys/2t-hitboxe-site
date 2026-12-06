@@ -7,7 +7,7 @@
     <meta name="keywords" content="HitBoxe, boxe, treinamento personalizado, planos, academia de boxe, Presidente Prudente">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>HitBoxe - Serviços e Planos</title>
+    <title>HitBoxe | Serviços e Planos</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
@@ -930,7 +930,7 @@
             </button>
 
             <h3 id="hbPlanModalTitle">Contratar Plano</h3>
-            <p id="hbPlanModalSubtitle">Preencha seus dados para finalizar sua matrícula na HitBoxe.</p>
+            <p id="hbPlanModalSubtitle">Preencha seus dados para solicitar sua matrícula na HitBoxe.</p>
 
             <form id="hbPlanModalForm" novalidate>
                 <input type="hidden" id="hbPlanSelected" value="">
@@ -960,7 +960,7 @@
                 </div>
 
                 <button type="submit" class="primary-btn hb-modal-submit">
-                    Finalizar Matrícula
+                    Enviar
                 </button>
             </form>
         </div>
@@ -1002,7 +1002,7 @@
                 document.getElementById("hbPlanSelected").value = `${nomePlano} (${precoPlano})`;
                 document.getElementById("hbPlanModalTitle").textContent = `Contratar ${nomePlano}`;
                 document.getElementById("hbPlanModalSubtitle").textContent =
-                    `Valor: ${precoPlano}. Confirme seus dados para ativar sua matrícula.`;
+                    `Valor: ${precoPlano}. Confirme seus dados para solicitar sua matrícula.`;
                 modal.classList.add("show");
             }
 

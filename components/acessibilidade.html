@@ -614,17 +614,38 @@ html.hb-focus body :focus-visible {
     outline-offset: 3px !important;
 }
 
-html.hb-contrast body {
-    background: #000 !important;
-    color: #fff !important;
-}
-
-html.hb-contrast body :is(header, section, footer, article, nav):not(#hb-access-panel) {
+html.hb-contrast body :is(header, section, footer, article, nav, .gettouch-section, #hb-access-panel) {
     background-color: #000 !important;
     color: #fff !important;
 }
 
-html.hb-contrast body :is(p, h1, h2, h3, h4, li, span):not(#hb-accessibility *) {
+html.hb-contrast #hb-access-panel,
+html.hb-contrast #hb-accessibility :is(button, select, input) {
+    background-color: #000 !important;
+    color: #fff !important;
+    border: 1px solid #fff !important;
+}
+
+html.hb-contrast #hb-whatsapp {
+    background-color: #000 !important;
+    color: #ffeb3b !important;
+    border: 2px solid #fff !important;
+}
+
+html.hb-contrast #hb-whatsapp svg {
+    fill: #ffeb3b !important;
+}
+
+html.hb-contrast :is([vw-access-button], [vw-plugin-wrapper]) {
+    filter: grayscale(1) contrast(1.4) !important;
+}
+
+html.hb-contrast body .offcanvas-menu-wrapper {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+html.hb-contrast body :is(p, h1, h2, h3, h4, h5, h6, li, span, label) {
     color: #fff !important;
 }
 
@@ -632,8 +653,11 @@ html.hb-contrast body a:not(#hb-whatsapp) {
     color: #ffeb3b !important;
 }
 
-html.hb-gray body> :is(header, section, .gettouch-section, #footer-placeholder) {
-    filter: grayscale(1);
+html.hb-gray body > :is(header, main, section, footer, .gettouch-section, .offcanvas-menu-wrapper, .offcanvas-menu-overlay, #authModal),
+html.hb-gray :is(#phheader, #phfooter, #footer-placeholder, #phauth) > :not(style):not(script),
+html.hb-gray #hb-accessibility > :not(svg):not(style):not(script),
+html.hb-gray :is(#hb-whatsapp, [vw-access-button], [vw-plugin-wrapper]) {
+    filter: grayscale(1) !important;
 }
 
 html.hb-motion body *,
@@ -648,23 +672,35 @@ html.hb-motion #hb-whatsapp {
     animation: none !important;
 }
 
-html.hb-cvd-protan body> :is(header, section, .gettouch-section, #footer-placeholder) {
-    filter: url(#hb-protan-filter);
+html.hb-cvd-protan body > :is(header, main, section, footer, .gettouch-section, .offcanvas-menu-wrapper, .offcanvas-menu-overlay, #authModal),
+html.hb-cvd-protan :is(#phheader, #phfooter, #footer-placeholder, #phauth) > :not(style):not(script),
+html.hb-cvd-protan #hb-accessibility > :not(svg):not(style):not(script),
+html.hb-cvd-protan :is(#hb-whatsapp, [vw-access-button], [vw-plugin-wrapper]) {
+    filter: url(#hb-protan-filter) !important;
 }
 
-html.hb-cvd-deutan body> :is(header, section, .gettouch-section, #footer-placeholder) {
-    filter: url(#hb-deutan-filter);
+html.hb-cvd-deutan body > :is(header, main, section, footer, .gettouch-section, .offcanvas-menu-wrapper, .offcanvas-menu-overlay, #authModal),
+html.hb-cvd-deutan :is(#phheader, #phfooter, #footer-placeholder, #phauth) > :not(style):not(script),
+html.hb-cvd-deutan #hb-accessibility > :not(svg):not(style):not(script),
+html.hb-cvd-deutan :is(#hb-whatsapp, [vw-access-button], [vw-plugin-wrapper]) {
+    filter: url(#hb-deutan-filter) !important;
 }
 
-html.hb-cvd-tritan body> :is(header, section, .gettouch-section, #footer-placeholder) {
-    filter: url(#hb-tritan-filter);
+html.hb-cvd-tritan body > :is(header, main, section, footer, .gettouch-section, .offcanvas-menu-wrapper, .offcanvas-menu-overlay, #authModal),
+html.hb-cvd-tritan :is(#phheader, #phfooter, #footer-placeholder, #phauth) > :not(style):not(script),
+html.hb-cvd-tritan #hb-accessibility > :not(svg):not(style):not(script),
+html.hb-cvd-tritan :is(#hb-whatsapp, [vw-access-button], [vw-plugin-wrapper]) {
+    filter: url(#hb-tritan-filter) !important;
 }
 
-html.hb-cvd-strong body> :is(header, section, .gettouch-section, #footer-placeholder) {
-    filter: contrast(1.25) saturate(.85);
+html.hb-cvd-strong body > :is(header, main, section, footer, .gettouch-section, .offcanvas-menu-wrapper, .offcanvas-menu-overlay, #authModal),
+html.hb-cvd-strong :is(#phheader, #phfooter, #footer-placeholder, #phauth) > :not(style):not(script),
+html.hb-cvd-strong #hb-accessibility > :not(svg):not(style):not(script),
+html.hb-cvd-strong :is(#hb-whatsapp, [vw-access-button], [vw-plugin-wrapper]) {
+    filter: contrast(1.25) saturate(.85) !important;
 }
 
-html:is(.hb-cvd-protan, .hb-cvd-deutan, .hb-cvd-tritan, .hb-cvd-strong) body a {
+html:is(.hb-cvd-protan, .hb-cvd-deutan, .hb-cvd-tritan, .hb-cvd-strong) body a:not(#hb-whatsapp) {
     text-decoration: underline !important;
 }
 
