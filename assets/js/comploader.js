@@ -2,6 +2,7 @@
 // Precisa ficar no topo: dentro de callbacks, currentScript vira null.
 const SCRIPT_URL = document.currentScript.src;
 const ROOT = new URL('../../', SCRIPT_URL); // js/ -> assets/ -> raiz
+window.SITE_ROOT = ROOT.href;
 
 // Monta a URL de um componente a partir da raiz do site
 function urlComponente(arquivo) {

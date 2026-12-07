@@ -764,7 +764,7 @@
         setMessage("loginMessage", "Login realizado. Abrindo seu perfil...", "success");
 
         setTimeout(function () {
-            window.location.href = "../../pgs/perfil.html";
+            window.location.href = window.SITE_ROOT + "pgs/perfil.html";
         }, 600);
     }
 
