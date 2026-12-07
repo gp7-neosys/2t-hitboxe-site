@@ -664,7 +664,7 @@
 
             <div class="auth-success">
                 <div class="auth-success-logo">
-                    <img src="/assets/img/logo.png" alt="Hitbox">
+                    <img src="../img/logo.png" alt="Hitbox">
                 </div>
 
                 <div class="auth-success-icon">
@@ -764,7 +764,7 @@
         setMessage("loginMessage", "Login realizado. Abrindo seu perfil...", "success");
 
         setTimeout(function () {
-            window.location.href = "/pgs/perfil.html";
+            window.location.href = window.SITE_ROOT + "pgs/perfil.html";
         }, 600);
     }
 

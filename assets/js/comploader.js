@@ -1,8 +1,24 @@
+// ===== 1. Descobrir a raiz do site a partir do próprio script =====
+// Precisa ficar no topo: dentro de callbacks, currentScript vira null.
+const SCRIPT_URL = document.currentScript.src;
+const ROOT = new URL('../../', SCRIPT_URL); // js/ -> assets/ -> raiz
+window.SITE_ROOT = ROOT.href;
+
+// Monta a URL de um componente a partir da raiz do site
+function urlComponente(arquivo) {
+    return new URL("components/" + arquivo, ROOT).href;
+}
+
+// troca o marcador {{root}} pelo texto real da raiz
 function fetchTexto(url) {
-    return fetch(url).then(function (res) {
-        if (!res.ok) throw new Error(url + " -> " + res.status);
-        return res.text();
-    });
+    return fetch(url)
+        .then(function (res) {
+            if (!res.ok) throw new Error(url + " -> " + res.status);
+            return res.text();
+        })
+        .then(function (html) {
+            return html.replaceAll("{{root}}", ROOT.href);
+        });
 }
 
 function carregar(url, idDestino) {
@@ -20,13 +36,13 @@ function carregar(url, idDestino) {
 
 function carregarHeader() {
     if (document.getElementById("phheader")) {
-        return carregar("/components/header.html", "phheader");
+        return carregar(urlComponente("header.html"), "phheader");
     }
 
     var legacyHeader = document.getElementById("header-placeholder");
     if (!legacyHeader) return Promise.resolve();
 
-    return fetchTexto("/components/header.html")
+    return fetchTexto(urlComponente("header.html"))
         .then(function (html) {
             var parent = legacyHeader.parentElement;
             if (parent && parent.tagName === "HEADER" && parent.classList.contains("header-section")) {
@@ -42,13 +58,13 @@ function carregarHeader() {
 
 function carregarFooter() {
     if (document.getElementById("phfooter")) {
-        return carregar("/components/footer.html", "phfooter");
+        return carregar(urlComponente("footer.html"), "phfooter");
     }
 
     var legacyFooter = document.getElementById("footer-placeholder");
     if (!legacyFooter) return Promise.resolve();
 
-    return fetchTexto("/components/footer.html")
+    return fetchTexto(urlComponente("footer.html"))
         .then(function (html) {
             if (document.querySelector(".gettouch-section")) {
                 var tmp = document.createElement("div");
@@ -67,13 +83,13 @@ function carregarFooter() {
 
 function carregarAuth() {
     if (document.getElementById("phauth")) {
-        return carregar("/components/acesso.html", "phauth");
+        return carregar(urlComponente("acesso.html"), "phauth");
     }
 
     var legacyAuth = document.getElementById("authModal");
     if (!legacyAuth) return Promise.resolve();
 
-    return fetchTexto("/components/acesso.html")
+    return fetchTexto(urlComponente("acesso.html"))
         .then(function (html) {
             legacyAuth.outerHTML = html;
         })
@@ -84,17 +100,18 @@ function carregarAuth() {
 
 function carregarAcessibilidade() {
     if (document.getElementById("phacess")) {
-        return carregar("/components/acessibilidade.html", "phacess");
+        return carregar(urlComponente("acessibilidade.html"), "phacess");
     }
     if (document.getElementById("acessibilidade-placeholder")) {
-        return carregar("/components/acessibilidade.html", "acessibilidade-placeholder");
+        return carregar(urlComponente("acessibilidade.html"), "acessibilidade-placeholder");
     }
     return Promise.resolve();
 }
 
 // O loader vem primeiro, sozinho
 if (document.getElementById("phloader")) {
-    carregar("/components/loader.html", "phloader").then(function () {
+    carregar(urlComponente("loader.html"), "phloader").then(function () {
+        window.loaderIsReady = true;
         document.dispatchEvent(new Event("loaderReady"));
     });
 }
@@ -108,7 +125,7 @@ Promise.all([
 ]).then(function () {
     // Header já está no DOM: agora é seguro ligar o menu mobile
     if (typeof initMobileMenu === "function") initMobileMenu();
-
+    window.componentsAreReady = true;
     document.dispatchEvent(new Event("componentsLoaded"));
 });
 
@@ -117,30 +134,3 @@ setTimeout(function () {
     var l = document.getElementById("phloader");
     if (l) l.classList.add("loader-hidden");
 }, 8000);
-
-// fetch('/components/loader.html')
-//   .then(res => res.text())
-//   .then(html => {
-//     document.getElementById('hitboxe-loader').innerHTML = html;
-//   });
-
-// fetch('/components/header.html')
-//   .then(res => res.text())
-//   .then(html => {
-//     document.getElementById('header-placeholder').innerHTML = html;
-//   });
-
-// fetch('/components/footer.html')
-//   .then(res => res.text())
-//   .then(html => {
-//     document.getElementById('footer-placeholder').innerHTML = html;
-//   });
-
-// fetch('/components/acesso.html')
-//   .then(res => res.text())
-//   .then(html => {
-//     document.getElementById('authModal').innerHTML = html;
-//   });
-
-// fetch('/components/header.html').then(res => res.text()).then(html => { document.getElementById('navbar-placeholder').innerHTML = html; });
-// fetch('footer.html').then(res => res.text()).then(html => { document.getElementById('navbar-placeholder').innerHTML = html; });
