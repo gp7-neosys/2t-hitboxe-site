@@ -20,13 +20,13 @@ function carregar(url, idDestino) {
 
 function carregarHeader() {
     if (document.getElementById("phheader")) {
-        return carregar("/components/header.html", "phheader");
+        return carregar("../../components/header.html", "phheader");
     }
 
     var legacyHeader = document.getElementById("header-placeholder");
     if (!legacyHeader) return Promise.resolve();
 
-    return fetchTexto("/components/header.html")
+    return fetchTexto("../../components/header.html")
         .then(function (html) {
             var parent = legacyHeader.parentElement;
             if (parent && parent.tagName === "HEADER" && parent.classList.contains("header-section")) {
@@ -42,13 +42,13 @@ function carregarHeader() {
 
 function carregarFooter() {
     if (document.getElementById("phfooter")) {
-        return carregar("/components/footer.html", "phfooter");
+        return carregar("../../components/footer.html", "phfooter");
     }
 
     var legacyFooter = document.getElementById("footer-placeholder");
     if (!legacyFooter) return Promise.resolve();
 
-    return fetchTexto("/components/footer.html")
+    return fetchTexto("../../components/footer.html")
         .then(function (html) {
             if (document.querySelector(".gettouch-section")) {
                 var tmp = document.createElement("div");
@@ -67,13 +67,13 @@ function carregarFooter() {
 
 function carregarAuth() {
     if (document.getElementById("phauth")) {
-        return carregar("/components/acesso.html", "phauth");
+        return carregar("../../components/acesso.html", "phauth");
     }
 
     var legacyAuth = document.getElementById("authModal");
     if (!legacyAuth) return Promise.resolve();
 
-    return fetchTexto("/components/acesso.html")
+    return fetchTexto("../../components/acesso.html")
         .then(function (html) {
             legacyAuth.outerHTML = html;
         })
@@ -84,17 +84,17 @@ function carregarAuth() {
 
 function carregarAcessibilidade() {
     if (document.getElementById("phacess")) {
-        return carregar("/components/acessibilidade.html", "phacess");
+        return carregar("../../components/acessibilidade.html", "phacess");
     }
     if (document.getElementById("acessibilidade-placeholder")) {
-        return carregar("/components/acessibilidade.html", "acessibilidade-placeholder");
+        return carregar("../../components/acessibilidade.html", "acessibilidade-placeholder");
     }
     return Promise.resolve();
 }
 
 // O loader vem primeiro, sozinho
 if (document.getElementById("phloader")) {
-    carregar("/components/loader.html", "phloader").then(function () {
+    carregar("../../components/loader.html", "phloader").then(function () {
         document.dispatchEvent(new Event("loaderReady"));
     });
 }
