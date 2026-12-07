@@ -11,11 +11,16 @@ function urlComponente(arquivo) {
 
 
 
+// troca o marcador {{root}} pelo texto real da raiz
 function fetchTexto(url) {
-    return fetch(url).then(function (res) {
-        if (!res.ok) throw new Error(url + " -> " + res.status);
-        return res.text();
-    });
+    return fetch(url)
+        .then(function (res) {
+            if (!res.ok) throw new Error(url + " -> " + res.status);
+            return res.text();
+        })
+        .then(function (html) {
+            return html.replaceAll("{{root}}", ROOT.href);
+        });
 }
 
 function carregar(url, idDestino) {
