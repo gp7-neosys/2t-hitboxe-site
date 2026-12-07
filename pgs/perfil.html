@@ -12,10 +12,8 @@
 
     <!-- Ícones (locais + fallback CDN) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="../assets/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-
+    <link rel="stylesheet" href="../assets/css/font-awesome.min.css">
     <link rel="stylesheet" href="/assets/css/acessibilidade.css">
 
     <!-- Chart.js -->
@@ -1928,7 +1926,7 @@
                     </div>
                 </button>
 
-                <button type="button" class="action-button" onclick="window.open('/pgs/trabalhe-conosco.html', '_blank', 'noopener,noreferrer')">
+                <button type="button" class="action-button" onclick="window.open('trabalhe-conosco.html', '_blank', 'noopener,noreferrer')">
                     <i class="fa fa-external-link" aria-hidden="true"></i>
                     <div>
                         <strong>Abrir Trabalhe Conosco</strong>
@@ -2552,47 +2550,68 @@
 </div>
 
 <div id="adminToast" role="status" aria-live="polite"></div>
-    <div id="acessibilidade-placeholder"></div>
 
-    <script src="/assets/js/acessibilidade.js"></script>
+<!-- Acessibilidade placeholder -->
+    <div id="phacess"></div>
+    <script src="../assets/js/acessibilidade.js"></script>
 
+<!-- COMPLOADER CUSTOMIZADO: SOMENTE LOADER E ACESSIBILIDADE -->
 <script>
+function fetchTexto(url) {
+    return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error(url + " -> " + res.status);
+        return res.text();
+    });
+}
+
 function carregar(url, idDestino) {
-    return fetch(url)
-        .then(function (res) {
-            if (!res.ok) throw new Error(url + " -> " + res.status);
-            return res.text();
-        })
+    var el = document.getElementById(idDestino);
+    if (!el) return Promise.resolve();
+
+    return fetchTexto(url)
         .then(function (html) {
-            var el = document.getElementById(idDestino);
-            if (el) el.innerHTML = html;
+            el.innerHTML = html;
         })
         .catch(function (err) {
             console.error("Erro ao carregar componente:", err);
         });
 }
 
+function carregarAcessibilidade() {
+    if (document.getElementById("phacess")) {
+        return carregar("../components/acessibilidade.html", "phacess");
+    }
+    if (document.getElementById("acessibilidade-placeholder")) {
+        return carregar("../components/acessibilidade.html", "acessibilidade-placeholder");
+    }
+    return Promise.resolve();
+}
+
 // O loader vem primeiro, sozinho
-carregar("/components/loader.html", "hitboxe-loader").then(function () {
-    document.dispatchEvent(new Event("loaderReady"));
-});
+if (document.getElementById("phloader")) {
+    carregar("../components/loader.html", "phloader").then(function () {
+        document.dispatchEvent(new Event("loaderReady"));
+    });
+}
 
 // O resto carrega em paralelo
 Promise.all([
-    carregar("/components/acessibilidade.html", "acessibilidade-placeholder")
+    carregarAcessibilidade()
 ]).then(function () {
+    // Header já está no DOM: agora é seguro ligar o menu mobile
+    if (typeof initMobileMenu === "function") initMobileMenu();
+
     document.dispatchEvent(new Event("componentsLoaded"));
 });
 
 // Rede de segurança: se algo falhar, o loader não prende o site
 setTimeout(function () {
-    var l = document.getElementById("hitboxe-loader");
+    var l = document.getElementById("phloader");
     if (l) l.classList.add("loader-hidden");
 }, 8000);
+</script>
 
-
-
-
+<script>
 (function () {
     "use strict";
 
@@ -2609,7 +2628,7 @@ setTimeout(function () {
     const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
 
     if (!session) {
-        window.location.href = "/pgs/Contato.html";
+        window.location.href = "Contato.html";
         return;
     }
 
@@ -3446,7 +3465,7 @@ setTimeout(function () {
 
     document.getElementById("logout").addEventListener("click", function () {
         localStorage.removeItem(SESSION_KEY);
-        window.location.href = "/index.html";
+        window.location.href = "../index.html";
     });
 
     // =========================================================================
@@ -3477,7 +3496,7 @@ setTimeout(function () {
 
         if (!user) {
             localStorage.removeItem(SESSION_KEY);
-            window.location.href = "/pgs/Contato.html";
+            window.location.href = "Contato.html";
             return;
         }
 

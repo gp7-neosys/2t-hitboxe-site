@@ -13,14 +13,6 @@
     window.initMobileMenu = initMobileMenu;
 
     /*------------------
-        Preloader
-    --------------------*/
-    // $(window).on('load', function () {
-    //     $(".loader").fadeOut();
-    //     $("#preloder").delay(200).fadeOut("slow");
-    // });
-
-    /*------------------
         Background Set
     --------------------*/
     $('.set-bg').each(function () {
@@ -83,6 +75,9 @@
             allowParentLinks: true
         });
     }
+
+    if (window.componentsAreReady) initMobileMenu();
+    else document.addEventListener("componentsLoaded", initMobileMenu, { once: true });
 
     /*------------------
         Carousel Slider
@@ -257,6 +252,13 @@
         paginaOk = true;
         tentarFinalizar();
     });
+
+    // Se os eventos já passaram antes deste script chegar, recupera o estado
+    if (window.loaderIsReady) iniciarLoader();
+    if (window.componentsAreReady) {
+        componentesOk = true;
+        tentarFinalizar();
+    }
 
     /* =================================================
        LOADER AO TROCAR DE PÁGINA
