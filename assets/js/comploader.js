@@ -8,9 +8,6 @@ function urlComponente(arquivo) {
     return new URL("components/" + arquivo, ROOT).href;
 }
 
-
-
-
 // troca o marcador {{root}} pelo texto real da raiz
 function fetchTexto(url) {
     return fetch(url)
@@ -112,7 +109,8 @@ function carregarAcessibilidade() {
 
 // O loader vem primeiro, sozinho
 if (document.getElementById("phloader")) {
-    carregar(urlComponente("acessibilidade.html"), "phloader").then(function () {
+    carregar(urlComponente("loader.html"), "phloader").then(function () {
+        window.loaderIsReady = true;
         document.dispatchEvent(new Event("loaderReady"));
     });
 }
@@ -126,7 +124,7 @@ Promise.all([
 ]).then(function () {
     // Header já está no DOM: agora é seguro ligar o menu mobile
     if (typeof initMobileMenu === "function") initMobileMenu();
-
+    window.componentsAreReady = true;
     document.dispatchEvent(new Event("componentsLoaded"));
 });
 
