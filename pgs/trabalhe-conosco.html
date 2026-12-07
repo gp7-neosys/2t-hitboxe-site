@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="HitBoxe - Trabalhe Conosco | Carreiras e oportunidades em Presidente Prudente">
+    <meta name="keywords" content="HitBoxe, boxe, trabalhe conosco, vagas, Presidente Prudente, academia">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HitBoxe | Trabalhe Conosco</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Flaticons -->
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+
+    <!-- CSS Styles (Padrão HitBoxe) -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/flaticon.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/barfiller.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/acesso.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/acessibilidade.css" type="text/css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--hb-bg, #0a0b0e);
+            color: #f3f4f6;
+            font-family: "Muli", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================
+           HERO CARREIRAS (ALINHADO AO BANNER/HERO DA HOME)
+        ===================================================== */
+        .careers-hero {
+            position: relative;
+            padding: 185px 0 105px;
+            background-color: #08080a;
+            background-image: url('/assets/img/faixahitboxe.png');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            border-bottom: 1px solid var(--hb-border, #2b2f3c);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .careers-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 75% 20%, rgba(227, 6, 19, 0.24) 0%, transparent 48%),
+                linear-gradient(180deg, rgba(8, 8, 10, 0.78) 0%, rgba(10, 11, 14, 0.96) 100%);
+        }
+
+        .careers-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .careers-hero .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(227, 6, 19, 0.18);
+            backdrop-filter: blur(6px);
+            color: #ff4d57;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-family: "Muli", sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .careers-hero h1 {
+            font-family: "Oswald", sans-serif;
+            font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+            font-weight: 700;
+            line-height: 1.08;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin: 0 0 18px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+        }
+
+        .careers-hero h1 strong {
+            color: var(--hb-red, #e30613);
+            font-weight: 700;
+        }
+
+        .careers-hero p {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: #e5e7eb;
+            font-size: 16px;
+            line-height: 1.65;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .careers-hero-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .hb-btn-primary,
+        .hb-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 50px;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-family: "Oswald", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            transition: transform 0.25s ease, background-color 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .hb-btn-primary {
+            background: var(--hb-red, #e30613);
+            border: 2px solid var(--hb-red, #e30613);
+            color: #ffffff !important;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.45);
+        }
+
+        .hb-btn-primary:hover,
+        .hb-btn-primary:focus {
+            background: var(--hb-red-bright, #ff1f2c);
+            border-color: var(--hb-red-bright, #ff1f2c);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.65);
+        }
+
+        .hb-btn-outline {
+            background: rgba(18, 19, 24, 0.65);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            color: #ffffff !important;
+        }
+
+        .hb-btn-outline:hover,
+        .hb-btn-outline:focus {
+            background: rgba(227, 6, 19, 0.18);
+            border-color: var(--hb-red, #e30613);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .careers-breadcrumb {
+            font-size: 14px;
+            color: var(--hb-muted, #9ca3af);
+        }
+
+        .careers-breadcrumb a {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .careers-breadcrumb a:hover {
+            color: var(--hb-red, #e30613);
+        }
+
+        .careers-breadcrumb span {
+            color: var(--hb-red, #e30613);
+            font-weight: 700;
+        }
+
+        /* =====================================================
+           SEÇÃO PRINCIPAL DE CARREIRAS
+        ===================================================== */
+        .careers-section {
+            padding: 85px 0 95px;
+            background:
+                radial-gradient(circle at 8% 30%, rgba(227, 6, 19, 0.08), transparent 42%),
+                var(--hb-bg, #0a0b0e);
+        }
+
+        .careers-section .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .careers-section .section-title span {
+            color: var(--hb-red, #e30613);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .careers-section .section-title h2 {
+            color: #ffffff;
+            font-family: "Oswald", sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* =====================================================
+           CARDS DE VAGAS (PADRÃO .cs-item / .ps-item)
+        ===================================================== */
+        .job-card {
+            background: var(--hb-card, #14161d);
+            border: 1px solid var(--hb-border, #2b2f3c);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s ease, border-color 0.28s ease,
+                box-shadow 0.28s ease, background 0.28s ease;
+        }
+
+        .job-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--hb-red, #e30613);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .job-card:hover,
+        .job-card:focus-visible {
+            transform: translateY(-6px);
+            border-color: rgba(227, 6, 19, 0.65);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+            outline: none;
+        }
+
+        .job-card:hover::before,
+        .job-card.selected::before {
+            opacity: 1;
+        }
+
+        .job-card.selected {
+            border: 2px solid var(--hb-red, #e30613);
+            background: linear-gradient(180deg, #1b1318 0%, #121318 100%);
+            box-shadow: 0 18px 42px rgba(227, 6, 19, 0.22);
+            transform: translateY(-4px);
+        }
+
+        .job-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .job-badge {
+            background: rgba(227, 6, 19, 0.16);
+            color: #ff4d57;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .job-select-hint {
+            font-size: 12px;
+            color: var(--hb-muted, #9ca3af);
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .job-card.selected .job-select-hint {
+            color: var(--hb-green, #10b981);
+        }
+
+        .job-card h4 {
+            font-family: "Oswald", sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .job-card p {
+            color: #d1d5db;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .job-tags span {
+            background: #0e1015;
+            border: 1px solid var(--hb-border, #2b2f3c);
+            color: #e5e7eb;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 6px;
+        }
+
+        /* =====================================================
+           FORMULÁRIO DE CANDIDATURA (PADRÃO .hb-modal-card)
+        ===================================================== */
+        .form-wrapper {
+            background: var(--hb-card, #14161d);
+            border: 1px solid var(--hb-border, #2b2f3c);
+            border-top: 4px solid var(--hb-red, #e30613);
+            border-radius: 18px;
+            padding: 36px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 20px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--hb-border, #2b2f3c);
+        }
+
+        .form-header h3 {
+            font-family: "Oswald", sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin: 0 0 4px;
+        }
+
+        .form-header small {
+            color: var(--hb-muted, #9ca3af);
+            font-size: 13px;
+        }
+
+        .fields-counter {
+            background: #0e1015;
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .fields-counter strong {
+            color: var(--hb-red, #e30613);
+        }
+
+        .form-progress-track {
+            width: 100%;
+            height: 6px;
+            background: #0e1015;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .form-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--hb-red, #e30613), var(--hb-red-bright, #ff1f2c));
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .form-step-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Oswald", sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin: 28px 0 18px;
+        }
+
+        .form-step-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--hb-red, #e30613);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(227, 6, 19, 0.4);
+            flex-shrink: 0;
+        }
+
+        /* INPUTS & VALIDAÇÕES */
+        .hb-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .hb-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            color: #e5e7eb;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .hb-group label span.req {
+            color: var(--hb-red, #e30613);
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap > i.field-ico {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-size: 14px;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .input-icon-wrap > i.status-ico {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            pointer-events: none;
+            display: none;
+        }
+
+        .hb-input {
+            width: 100%;
+            height: 46px;
+            background: #0e1015;
+            border: 1px solid #2e3240;
+            border-radius: 8px;
+            padding: 0 38px 0 40px;
+            color: #ffffff;
+            font-size: 14px;
+            font-family: "Muli", sans-serif;
+            color-scheme: dark;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .hb-input::placeholder {
+            color: #6b7280;
+        }
+
+        .hb-input option {
+            background-color: #14161d;
+            color: #ffffff;
+        }
+
+        .hb-input.no-icon {
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+
+        textarea.hb-input {
+            height: auto;
+            min-height: 115px;
+            padding: 12px 14px;
+            resize: vertical;
+        }
+
+        .hb-input:focus {
+            outline: none;
+            border-color: var(--hb-red, #e30613);
+            background: #12151c;
+            box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.18);
+        }
+
+        .input-icon-wrap:focus-within > i.field-ico {
+            color: var(--hb-red, #e30613);
+        }
+
+        .hb-group.is-valid .hb-input {
+            border-color: var(--hb-green, #10b981);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+        }
+
+        .hb-group.is-valid .status-ico.ok {
+            display: block;
+            color: var(--hb-green, #10b981);
+        }
+
+        .hb-group.is-invalid .hb-input {
+            border-color: #ff4d57;
+            box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.18);
+        }
+
+        .hb-group.is-invalid .status-ico.err {
+            display: block;
+            color: #ff4d57;
+        }
+
+        .error-text {
+            display: none;
+            color: #ff4d57;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .valid-text {
+            display: none;
+            color: #34d399;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .hb-group.is-invalid .error-text {
+            display: block;
+        }
+
+        .hb-group.is-valid .valid-text {
+            display: block;
+        }
+
+        .cep-status {
+            font-size: 11px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .textarea-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .char-counter {
+            font-size: 11px;
+            color: var(--hb-muted, #9ca3af);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .btn-hb-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 54px;
+            margin-top: 12px;
+            padding: 15px 28px;
+            background: var(--hb-red, #e30613);
+            border: 2px solid var(--hb-red, #e30613);
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: "Oswald", sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.42);
+            transition: transform 0.25s ease, background-color 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-hb-submit:hover,
+        .btn-hb-submit:focus {
+            background: var(--hb-red-bright, #ff1f2c);
+            border-color: var(--hb-red-bright, #ff1f2c);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.6);
+        }
+
+        #feedback-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid var(--hb-green, #10b981);
+            color: #ecfdf5;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* =====================================================
+           TOAST HITBOXE (MESMO PADRÃO DO INDEX.HTML)
+        ===================================================== */
+        #careersToast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 10100;
+            background: #161922;
+            border: 1px solid #2c303d;
+            border-left: 4px solid var(--hb-green, #10b981);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        #careersToast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* =====================================================
+           RESPONSIVIDADE
+        ===================================================== */
+        @media (max-width: 991px) {
+            .careers-hero {
+                padding: 150px 0 85px;
+            }
+
+            .form-wrapper {
+                margin-top: 24px;
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .careers-hero-actions {
+                flex-direction: column;
+                max-width: 300px;
+                margin: 0 auto 24px;
+            }
+
+            .hb-btn-primary,
+            .hb-btn-outline {
+                width: 100%;
+            }
+
+            .form-wrapper {
+                padding: 24px 18px;
+            }
+
+            #careersToast {
+                left: 14px;
+                right: 14px;
+                bottom: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page Preloader Placeholder -->
+    <div id="phloader"></div>
+
+    <!-- Header Placeholder -->
+    <div id="phheader"></div>
+
+    <!-- =====================================================
+         HERO SECTION
+    ===================================================== -->
+    <section class="careers-hero set-bg" data-setbg="/assets/img/faixahitboxe.png">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fa fa-bolt"></i> Carreiras &amp; Talentos HitBoxe
+            </div>
+            <h1>Entre no ringue com a <strong>nossa equipe</strong></h1>
+            <p>
+                Buscamos profissionais apaixonados por alta performance, disciplina e atendimento de excelência
+                em Presidente Prudente.
+            </p>
+            <div class="careers-hero-actions">
+                <a href="#formulario-candidatura" class="hb-btn-primary">Enviar Candidatura</a>
+                <a href="#vagas-abertas" class="hb-btn-outline">
+                    <i class="fa fa-briefcase"></i> Ver Vagas Abertas
+                </a>
+            </div>
+            <div class="careers-breadcrumb">
+                <a href="/index.html">Início</a>
+                <span> • Trabalhe Conosco</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CONTEÚDO PRINCIPAL
+    ===================================================== -->
+    <section class="careers-section spad" id="vagas-abertas">
+        <div class="container">
+            <div class="row">
+                <!-- COLUNA ESQUERDA: VAGAS CLICÁVEIS -->
+                <div class="col-lg-4">
+                    <div class="section-title">
+                        <span>Oportunidades</span>
+                        <h2>Vagas Disponíveis</h2>
+                    </div>
+
+                    <div class="job-card" role="button" tabindex="0" aria-pressed="false"
+                        data-vaga="Instrutor(a) de Boxe"
+                        onclick="selecionarVaga('Instrutor(a) de Boxe', this)">
+                        <div class="job-top">
+                            <span class="job-badge">CLT / PJ</span>
+                            <span class="job-select-hint"><i class="fa fa-hand-pointer-o"></i> Clique para aplicar</span>
+                        </div>
+                        <h4>Instrutor(a) de Boxe</h4>
+                        <p>Treinamento técnico, funcional e acompanhamento individualizado de alunos iniciantes a competidores.</p>
+                        <div class="job-tags">
+                            <span>CREF Ativo</span>
+                            <span>Presidente Prudente</span>
+                        </div>
+                    </div>
+
+                    <div class="job-card" role="button" tabindex="0" aria-pressed="false"
+                        data-vaga="Recepcionista / Atendimento"
+                        onclick="selecionarVaga('Recepcionista / Atendimento', this)">
+                        <div class="job-top">
+                            <span class="job-badge">Presencial • 6h</span>
+                            <span class="job-select-hint"><i class="fa fa-hand-pointer-o"></i> Clique para aplicar</span>
+                        </div>
+                        <h4>Recepcionista / Atendimento</h4>
+                        <p>Acolhimento dos alunos, controle de catraca/agendamentos e suporte diário na unidade.</p>
+                        <div class="job-tags">
+                            <span>Comunicação</span>
+                            <span>Organização</span>
+                        </div>
+                    </div>
+
+                    <div class="job-card" role="button" tabindex="0" aria-pressed="false"
+                        data-vaga="Consultor(a) de Vendas"
+                        onclick="selecionarVaga('Consultor(a) de Vendas', this)">
+                        <div class="job-top">
+                            <span class="job-badge">Fixo + Comissão</span>
+                            <span class="job-select-hint"><i class="fa fa-hand-pointer-o"></i> Clique para aplicar</span>
+                        </div>
+                        <h4>Consultor(a) de Vendas</h4>
+                        <p>Apresentação da estrutura, planos Round, Professional e Nocaute e conversão de aulas experimentais.</p>
+                        <div class="job-tags">
+                            <span>Metas</span>
+                            <span>Vendas Consultivas</span>
+                        </div>
+                    </div>
+
+                    <div class="job-card" role="button" tabindex="0" aria-pressed="false"
+                        data-vaga="Estágio em Educação Física"
+                        onclick="selecionarVaga('Estágio em Educação Física', this)">
+                        <div class="job-top">
+                            <span class="job-badge">Bolsa + Auxílio</span>
+                            <span class="job-select-hint"><i class="fa fa-hand-pointer-o"></i> Clique para aplicar</span>
+                        </div>
+                        <h4>Estágio em Educação Física</h4>
+                        <p>Auxílio aos treinadores na montagem de rounds, preparação física e avaliação funcional.</p>
+                        <div class="job-tags">
+                            <span>Cursando Ed. Física</span>
+                            <span>4h a 6h/dia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUNA DIREITA: FORMULÁRIO COM 15 CAMPOS -->
+                <div class="col-lg-8" id="formulario-candidatura">
+                    <div class="form-wrapper">
+                        <div class="form-header">
+                            <div>
+                                <h3>Ficha de Candidatura</h3>
+                                <small>Preencha todos os dados para análise do RH no painel Admin</small>
+                            </div>
+                            <div class="fields-counter">
+                                Preenchidos: <strong id="progresso-campos">0 / 15</strong>
+                            </div>
+                        </div>
+
+                        <div class="form-progress-track" aria-hidden="true">
+                            <div class="form-progress-fill" id="progresso-barra"></div>
+                        </div>
+
+                        <form id="form-trabalhe-conosco" novalidate>
+
+                            <!-- ETAPA 1: DADOS PESSOAIS -->
+                            <div class="form-step-title">
+                                <span class="step-num">1</span> Dados Pessoais &amp; Contato
+                            </div>
+
+                            <div class="row">
+                                <!-- CAMPO 1: NOME -->
+                                <div class="col-md-12 hb-group" id="grp-nome">
+                                    <label for="cand-nome"><span>1. Nome Completo <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-user field-ico"></i>
+                                        <input type="text" id="cand-nome" class="hb-input" placeholder="Ex: Carlos Eduardo Mendes" required>
+                                        <i class="fa fa-check-circle status-ico ok"></i>
+                                        <i class="fa fa-times-circle status-ico err"></i>
+                                    </div>
+                                    <div class="error-text">Digite seu nome e sobrenome completos.</div>
+                                </div>
+
+                                <!-- CAMPO 2: CPF COM MÁSCARA E VALIDAÇÃO EM TEMPO REAL -->
+                                <div class="col-md-6 hb-group" id="grp-cpf">
+                                    <label for="cand-cpf"><span>2. CPF <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-id-card field-ico"></i>
+                                        <input type="text" id="cand-cpf" class="hb-input" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+                                        <i class="fa fa-check-circle status-ico ok"></i>
+                                        <i class="fa fa-times-circle status-ico err"></i>
+                                    </div>
+                                    <div class="valid-text">CPF válido!</div>
+                                    <div class="error-text" id="cpf-error-msg">CPF inválido — verifique os 11 dígitos.</div>
+                                </div>
+
+                                <!-- CAMPO 3: DATA DE NASCIMENTO -->
+                                <div class="col-md-6 hb-group" id="grp-nascimento">
+                                    <label for="cand-nascimento"><span>3. Data de Nascimento <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-calendar field-ico"></i>
+                                        <input type="date" id="cand-nascimento" class="hb-input" required>
+                                    </div>
+                                    <div class="error-text">É necessário ter pelo menos 18 anos completos.</div>
+                                </div>
+
+                                <!-- CAMPO 4: E-MAIL -->
+                                <div class="col-md-6 hb-group" id="grp-email">
+                                    <label for="cand-email"><span>4. E-mail Principal <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-envelope field-ico"></i>
+                                        <input type="email" id="cand-email" class="hb-input" placeholder="seuemail@dominio.com" required>
+                                        <i class="fa fa-check-circle status-ico ok"></i>
+                                        <i class="fa fa-times-circle status-ico err"></i>
+                                    </div>
+                                    <div class="error-text">Digite um endereço de e-mail válido.</div>
+                                </div>
+
+                                <!-- CAMPO 5: WHATSAPP -->
+                                <div class="col-md-6 hb-group" id="grp-telefone">
+                                    <label for="cand-telefone"><span>5. WhatsApp / Celular <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-whatsapp field-ico"></i>
+                                        <input type="tel" id="cand-telefone" class="hb-input" inputmode="numeric" maxlength="15" placeholder="(18) 99999-9999" required>
+                                        <i class="fa fa-check-circle status-ico ok"></i>
+                                        <i class="fa fa-times-circle status-ico err"></i>
+                                    </div>
+                                    <div class="error-text">Informe DDD + 9 dígitos do celular.</div>
+                                </div>
+                            </div>
+
+                            <!-- ETAPA 2: ENDEREÇO COM VIACEP -->
+                            <div class="form-step-title">
+                                <span class="step-num">2</span> Endereço (Busca Automática ViaCEP)
+                            </div>
+
+                            <div class="row">
+                                <!-- CAMPO 6: CEP -->
+                                <div class="col-md-4 hb-group" id="grp-cep">
+                                    <label for="cand-cep">
+                                        <span>6. CEP <span class="req">*</span></span>
+                                        <span id="cep-status" class="cep-status"></span>
+                                    </label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-map-pin field-ico"></i>
+                                        <input type="text" id="cand-cep" class="hb-input" inputmode="numeric" maxlength="9" placeholder="19050-920" required>
+                                    </div>
+                                    <div class="error-text">CEP inválido ou não encontrado.</div>
+                                </div>
+
+                                <!-- CAMPO 7: RUA -->
+                                <div class="col-md-8 hb-group" id="grp-rua">
+                                    <label for="cand-rua"><span>7. Logradouro / Rua <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-road field-ico"></i>
+                                        <input type="text" id="cand-rua" class="hb-input" placeholder="Preenchido automaticamente pelo CEP" required>
+                                    </div>
+                                    <div class="error-text">Informe o nome da rua/avenida.</div>
+                                </div>
+
+                                <!-- CAMPO 8: NÚMERO -->
+                                <div class="col-md-3 hb-group" id="grp-numero">
+                                    <label for="cand-numero"><span>8. Número <span class="req">*</span></span></label>
+                                    <input type="text" id="cand-numero" class="hb-input no-icon" placeholder="Ex: 700" required>
+                                    <div class="error-text">Obrigatório.</div>
+                                </div>
+
+                                <!-- CAMPO 9: BAIRRO -->
+                                <div class="col-md-4 hb-group" id="grp-bairro">
+                                    <label for="cand-bairro"><span>9. Bairro <span class="req">*</span></span></label>
+                                    <input type="text" id="cand-bairro" class="hb-input no-icon" placeholder="Bairro" required>
+                                    <div class="error-text">Informe o bairro.</div>
+                                </div>
+
+                                <!-- CAMPO 10: CIDADE / UF -->
+                                <div class="col-md-5 hb-group" id="grp-cidade">
+                                    <label for="cand-cidade"><span>10. Cidade / UF <span class="req">*</span></span></label>
+                                    <input type="text" id="cand-cidade" class="hb-input no-icon" placeholder="Presidente Prudente - SP" required>
+                                    <div class="error-text">Informe a cidade e estado.</div>
+                                </div>
+                            </div>
+
+                            <!-- ETAPA 3: PERFIL PROFISSIONAL -->
+                            <div class="form-step-title">
+                                <span class="step-num">3</span> Vaga &amp; Qualificações
+                            </div>
+
+                            <div class="row">
+                                <!-- CAMPO 11: VAGA -->
+                                <div class="col-md-6 hb-group" id="grp-vaga">
+                                    <label for="cand-vaga"><span>11. Vaga Pretendida <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-briefcase field-ico"></i>
+                                        <select id="cand-vaga" class="hb-input" required>
+                                            <option value="">Selecione a vaga...</option>
+                                            <option value="Instrutor(a) de Boxe">Instrutor(a) de Boxe</option>
+                                            <option value="Recepcionista / Atendimento">Recepcionista / Atendimento</option>
+                                            <option value="Consultor(a) de Vendas">Consultor(a) de Vendas</option>
+                                            <option value="Estágio em Educação Física">Estágio em Educação Física</option>
+                                            <option value="Banco de Talentos">Banco de Talentos</option>
+                                        </select>
+                                    </div>
+                                    <div class="error-text">Selecione uma vaga.</div>
+                                </div>
+
+                                <!-- CAMPO 12: TURNO -->
+                                <div class="col-md-6 hb-group" id="grp-turno">
+                                    <label for="cand-turno"><span>12. Disponibilidade de Turno <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-clock-o field-ico"></i>
+                                        <select id="cand-turno" class="hb-input" required>
+                                            <option value="">Selecione o turno...</option>
+                                            <option value="Manhã (06h às 12h)">Manhã (06h às 12h)</option>
+                                            <option value="Tarde (12h às 18h)">Tarde (12h às 18h)</option>
+                                            <option value="Noite (18h às 22h)">Noite (18h às 22h)</option>
+                                            <option value="Integral / Flexível">Integral / Flexível</option>
+                                        </select>
+                                    </div>
+                                    <div class="error-text">Escolha sua disponibilidade.</div>
+                                </div>
+
+                                <!-- CAMPO 13: PRETENSÃO SALARIAL -->
+                                <div class="col-md-6 hb-group" id="grp-salario">
+                                    <label for="cand-salario"><span>13. Pretensão Salarial <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-money field-ico"></i>
+                                        <input type="text" id="cand-salario" class="hb-input" inputmode="numeric" placeholder="R$ 0.000,00" required>
+                                    </div>
+                                    <div class="error-text">Informe um valor válido (mínimo R$ 500,00).</div>
+                                </div>
+
+                                <!-- CAMPO 14: CREF / LINKEDIN -->
+                                <div class="col-md-6 hb-group" id="grp-link">
+                                    <label for="cand-link"><span>14. CREF ou Link do LinkedIn/Currículo <span class="req">*</span></span></label>
+                                    <div class="input-icon-wrap">
+                                        <i class="fa fa-link field-ico"></i>
+                                        <input type="text" id="cand-link" class="hb-input" placeholder="CREF 000000-G/SP ou https://linkedin.com/..." required>
+                                    </div>
+                                    <div class="error-text">Informe seu registro CREF ou link válido.</div>
+                                </div>
+
+                                <!-- CAMPO 15: RESUMO PROFISSIONAL -->
+                                <div class="col-md-12 hb-group" id="grp-mensagem">
+                                    <label for="cand-mensagem"><span>15. Experiência Profissional &amp; Diferenciais <span class="req">*</span></span></label>
+                                    <textarea id="cand-mensagem" class="hb-input" maxlength="500"
+                                        placeholder="Conte sobre sua experiência anterior, cursos, vivência em lutas/academias e por que deseja fazer parte da HitBoxe (mínimo 30 caracteres)..."
+                                        required></textarea>
+                                    <div class="textarea-footer">
+                                        <div class="error-text">Escreva pelo menos 30 caracteres sobre sua experiência.</div>
+                                        <div class="char-counter"><span id="char-count">0</span>/500</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-hb-submit">
+                                <i class="fa fa-paper-plane"></i> Finalizar &amp; Enviar Candidatura
+                            </button>
+
+                            <div id="feedback-msg" role="status" aria-live="polite">
+                                <i class="fa fa-check-circle" style="font-size: 18px; margin-right: 6px;"></i>
+                                Candidatura registrada com sucesso! Seus dados já estão disponíveis no painel Admin.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placeholders dos Componentes Globais -->
+    <div id="phfooter"></div>
+    <div id="authModal" class="auth-modal"></div>
+    <div id="phacessibilidade"></div>
+
+    <!-- Toast de Confirmação -->
+    <div id="careersToast" role="status" aria-live="polite">
+        <i class="fa fa-check-circle" style="color: var(--hb-green, #10b981); font-size: 18px;"></i>
+        <span id="careersToastText">Candidatura enviada com sucesso!</span>
+    </div>
+
+    <!-- Scripts (Caminhos absolutos padronizados) -->
+    <script src="/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/jquery.barfiller.js"></script>
+    <script src="/assets/js/jquery.slicknav.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/acesso.js"></script>
+    <script src="/assets/js/comploader.js"></script>
+    <script src="/assets/js/acessibilidade.js"></script>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const jobCards = document.querySelectorAll('.job-card');
+            const selectVaga = document.getElementById('cand-vaga');
+
+            // 1. SINCRONIZAÇÃO DOS CARDS DE VAGAS COM O SELECT
+            function atualizarVisualCards(nomeVaga) {
+                jobCards.forEach(card => {
+                    const ativo = card.dataset.vaga === nomeVaga;
+                    card.classList.toggle('selected', ativo);
+                    card.setAttribute('aria-pressed', String(ativo));
+                    const hint = card.querySelector('.job-select-hint');
+                    if (hint) {
+                        hint.innerHTML = ativo
+                            ? '<i class="fa fa-check-circle"></i> Vaga selecionada'
+                            : '<i class="fa fa-hand-pointer-o"></i> Clique para aplicar';
+                    }
+                });
+            }
+
+            window.selecionarVaga = function (nomeVaga) {
+                selectVaga.value = nomeVaga;
+                atualizarVisualCards(nomeVaga);
+                validarCampo('cand-vaga');
+                atualizarProgresso();
+                document.getElementById('formulario-candidatura').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            };
+
+            jobCards.forEach(card => {
+                card.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.selecionarVaga(card.dataset.vaga, card);
+                    }
+                });
+            });
+
+            selectVaga.addEventListener('change', () => {
+                atualizarVisualCards(selectVaga.value);
+            });
+
+            // 2. ALGORITMO DE VALIDAÇÃO REAL DE CPF
+            function testarCPF(cpf) {
+                cpf = cpf.replace(/\D/g, '');
+                if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+
+                let soma = 0, resto;
+                for (let i = 1; i <= 9; i++) {
+                    soma += parseInt(cpf.substring(i - 1, i), 10) * (11 - i);
+                }
+                resto = (soma * 10) % 11;
+                if (resto === 10 || resto === 11) resto = 0;
+                if (resto !== parseInt(cpf.substring(9, 10), 10)) return false;
+
+                soma = 0;
+                for (let i = 1; i <= 10; i++) {
+                    soma += parseInt(cpf.substring(i - 1, i), 10) * (12 - i);
+                }
+                resto = (soma * 10) % 11;
+                if (resto === 10 || resto === 11) resto = 0;
+
+                return resto === parseInt(cpf.substring(10, 11), 10);
+            }
+
+            // 3. MÁSCARA + VALIDAÇÃO EM TEMPO REAL DO CPF
+            const elCpf = document.getElementById('cand-cpf');
+            elCpf.addEventListener('input', e => {
+                const digitos = e.target.value.replace(/\D/g, '').slice(0, 11);
+
+                let formatado = digitos;
+                if (digitos.length > 9) {
+                    formatado = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
+                } else if (digitos.length > 6) {
+                    formatado = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6)}`;
+                } else if (digitos.length > 3) {
+                    formatado = `${digitos.slice(0, 3)}.${digitos.slice(3)}`;
+                }
+                e.target.value = formatado;
+
+                const grpCpf = document.getElementById('grp-cpf');
+                const msgErro = document.getElementById('cpf-error-msg');
+
+                if (digitos.length === 11) {
+                    const valido = testarCPF(digitos);
+                    if (!valido) {
+                        msgErro.textContent = /^(\d)\1+$/.test(digitos)
+                            ? 'CPF inválido (números repetidos não são aceitos).'
+                            : 'CPF inválido — dígito verificador incorreto.';
+                    }
+                    setEstadoCampo('grp-cpf', valido);
+                } else {
+                    grpCpf.classList.remove('is-valid', 'is-invalid');
+                }
+
+                atualizarProgresso();
+            });
+
+            // 4. DEMAIS MÁSCARAS DE INPUT
+            const elTel = document.getElementById('cand-telefone');
+            elTel.addEventListener('input', e => {
+                let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+                if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+                if (v.length > 10) v = `${v.slice(0, 10)}-${v.slice(10)}`;
+                e.target.value = v;
+                if (v.replace(/\D/g, '').length === 11) validarCampo('cand-telefone');
+            });
+
+            let cepValidoApi = false;
+            let cepErroApi = false;
+
+            const elCep = document.getElementById('cand-cep');
+            elCep.addEventListener('input', e => {
+                let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+                if (v.length > 5) v = `${v.slice(0, 5)}-${v.slice(5)}`;
+                e.target.value = v;
+
+                const cepLimpo = v.replace(/\D/g, '');
+                if (cepLimpo.length < 8) {
+                    cepValidoApi = false;
+                    cepErroApi = false;
+                    document.getElementById('cep-status').textContent = '';
+                    document.getElementById('grp-cep').classList.remove('is-valid', 'is-invalid');
+                } else {
+                    buscarViaCEP(cepLimpo);
+                }
+            });
+
+            const elSalario = document.getElementById('cand-salario');
+            elSalario.addEventListener('input', e => {
+                let v = e.target.value.replace(/\D/g, '');
+                if (!v) { e.target.value = ''; return; }
+                v = (parseInt(v, 10) / 100).toFixed(2);
+                v = v.replace('.', ',').replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+                e.target.value = 'R$ ' + v;
+            });
+
+            // 5. INTEGRAÇÃO VIACEP
+            async function buscarViaCEP(cepLimpo) {
+                const statusEl = document.getElementById('cep-status');
+                statusEl.textContent = 'Buscando...';
+                statusEl.style.color = '#60a5fa';
+
+                try {
+                    const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+                    if (!res.ok) throw new Error('Falha HTTP');
+                    const data = await res.json();
+
+                    if (data.erro) {
+                        cepValidoApi = false;
+                        cepErroApi = true;
+                        statusEl.textContent = 'CEP não encontrado';
+                        statusEl.style.color = '#ff4d57';
+                        setEstadoCampo('grp-cep', false);
+                        atualizarProgresso();
+                        return;
+                    }
+
+                    cepValidoApi = true;
+                    cepErroApi = false;
+                    statusEl.textContent = '✓ Localizado';
+                    statusEl.style.color = '#10b981';
+
+                    document.getElementById('cand-rua').value = data.logradouro || '';
+                    document.getElementById('cand-bairro').value = data.bairro || '';
+                    document.getElementById('cand-cidade').value = `${data.localidade} - ${data.uf}`;
+
+                    ['cand-cep', 'cand-rua', 'cand-bairro', 'cand-cidade'].forEach(id => validarCampo(id));
+                    atualizarProgresso();
+                    document.getElementById('cand-numero').focus();
+                } catch (err) {
+                    cepValidoApi = true;
+                    cepErroApi = false;
+                    statusEl.textContent = 'Preencha manualmente';
+                    statusEl.style.color = '#fbbf24';
+                    validarCampo('cand-cep');
+                    atualizarProgresso();
+                }
+            }
+
+            // 6. REGRAS DE VALIDAÇÃO DOS 15 CAMPOS
+            const validadores = {
+                'cand-nome': v => v.trim().split(/\s+/).length >= 2 && v.trim().length >= 5,
+                'cand-cpf': v => testarCPF(v),
+                'cand-nascimento': v => {
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+                    const [ano, mes, dia] = v.split('-').map(Number);
+                    const nasc = new Date(ano, mes - 1, dia);
+                    const hoje = new Date();
+                    let idade = hoje.getFullYear() - nasc.getFullYear();
+                    const m = hoje.getMonth() - nasc.getMonth();
+                    if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) idade--;
+                    return idade >= 18 && idade <= 90;
+                },
+                'cand-email': v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+                'cand-telefone': v => v.replace(/\D/g, '').length === 11,
+                'cand-cep': v => v.replace(/\D/g, '').length === 8 && cepValidoApi && !cepErroApi,
+                'cand-rua': v => v.trim().length >= 3,
+                'cand-numero': v => v.trim().length >= 1,
+                'cand-bairro': v => v.trim().length >= 2,
+                'cand-cidade': v => v.trim().length >= 4,
+                'cand-vaga': v => v !== '',
+                'cand-turno': v => v !== '',
+                'cand-salario': v => {
+                    const num = parseFloat(v.replace(/[R$\s.]/g, '').replace(',', '.'));
+                    return !isNaN(num) && num >= 500;
+                },
+                'cand-link': v => v.trim().length >= 5,
+                'cand-mensagem': v => v.trim().length >= 30
+            };
+
+            function setEstadoCampo(grpId, valido) {
+                const grp = document.getElementById(grpId);
+                if (!grp) return;
+                grp.classList.remove('is-valid', 'is-invalid');
+                grp.classList.add(valido ? 'is-valid' : 'is-invalid');
+            }
+
+            function validarCampo(id) {
+                const el = document.getElementById(id);
+                const grpId = id.replace('cand-', 'grp-');
+                const ok = validadores[id](el.value);
+                if (id === 'cand-cpf' && !ok) {
+                    const digitos = el.value.replace(/\D/g, '');
+                    document.getElementById('cpf-error-msg').textContent = digitos.length < 11
+                        ? 'CPF incompleto — digite todos os 11 dígitos.'
+                        : 'CPF inválido — dígito verificador incorreto.';
+                }
+                setEstadoCampo(grpId, ok);
+                return ok;
+            }
+
+            function atualizarProgresso() {
+                const ids = Object.keys(validadores);
+                let validos = 0;
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (validadores[id](el.value)) validos++;
+                });
+                document.getElementById('progresso-campos').textContent = `${validos} / ${ids.length}`;
+                document.getElementById('progresso-barra').style.width = `${Math.round((validos / ids.length) * 100)}%`;
+            }
+
+            function mostrarToast(mensagem) {
+                const toast = document.getElementById('careersToast');
+                const toastText = document.getElementById('careersToastText');
+                if (!toast || !toastText) return;
+                toastText.textContent = mensagem;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 4500);
+            }
+
+            Object.keys(validadores).forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('blur', () => {
+                    validarCampo(id);
+                    atualizarProgresso();
+                });
+                el.addEventListener('input', () => {
+                    if (id === 'cand-mensagem') {
+                        document.getElementById('char-count').textContent = el.value.length;
+                    }
+                    if (id !== 'cand-cpf' && document.getElementById(id.replace('cand-', 'grp-')).classList.contains('is-invalid')) {
+                        validarCampo(id);
+                    }
+                    atualizarProgresso();
+                });
+            });
+
+            // 7. ENVIO FINAL PARA O ADMIN
+            document.getElementById('form-trabalhe-conosco').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                let tudoValido = true;
+                let primeiroInvalido = null;
+
+                Object.keys(validadores).forEach(id => {
+                    const ok = validarCampo(id);
+                    if (!ok) {
+                        tudoValido = false;
+                        if (!primeiroInvalido) primeiroInvalido = document.getElementById(id);
+                    }
+                });
+
+                if (!tudoValido) {
+                    primeiroInvalido.focus();
+                    return;
+                }
+
+                const candidatura = {
+                    id: Date.now(),
+                    nome: document.getElementById('cand-nome').value.trim(),
+                    cpf: document.getElementById('cand-cpf').value.trim(),
+                    nascimento: document.getElementById('cand-nascimento').value,
+                    email: document.getElementById('cand-email').value.trim(),
+                    telefone: document.getElementById('cand-telefone').value.trim(),
+                    cep: document.getElementById('cand-cep').value.trim(),
+                    endereco: `${document.getElementById('cand-rua').value.trim()}, ${document.getElementById('cand-numero').value.trim()} - ${document.getElementById('cand-bairro').value.trim()} (${document.getElementById('cand-cidade').value.trim()})`,
+                    vaga: document.getElementById('cand-vaga').value,
+                    turno: document.getElementById('cand-turno').value,
+                    salario: document.getElementById('cand-salario').value.trim(),
+                    link: document.getElementById('cand-link').value.trim(),
+                    mensagem: document.getElementById('cand-mensagem').value.trim(),
+                    data: new Date().toLocaleDateString('pt-BR'),
+                    status: 'Pendente'
+                };
+
+                const lista = JSON.parse(localStorage.getItem('hitboxe_candidaturas') || '[]');
+                lista.unshift(candidatura);
+                localStorage.setItem('hitboxe_candidaturas', JSON.stringify(lista));
+
+                this.reset();
+                cepValidoApi = false;
+                cepErroApi = false;
+                document.getElementById('cep-status').textContent = '';
+                document.getElementById('char-count').textContent = '0';
+                document.querySelectorAll('.hb-group').forEach(g => g.classList.remove('is-valid', 'is-invalid'));
+                atualizarVisualCards('');
+                atualizarProgresso();
+
+                const feedback = document.getElementById('feedback-msg');
+                feedback.style.display = 'block';
+                mostrarToast('Candidatura enviada com sucesso para o RH da HitBoxe!');
+                setTimeout(() => {
+                    feedback.style.display = 'none';
+                }, 6000);
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="HitBoxe - Contato e Perguntas Frequentes (FAQ)">
+    <meta name="keywords" content="HitBoxe, boxe, academia, contato, faq, Presidente Prudente">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HitBoxe | Contato & FAQ</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Flaticons -->
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/flaticon.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/barfiller.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--hb-bg);
+            color: var(--hb-white);
+        }
+
+        /* =====================================================
+           BANNER / BREADCRUMB (PADRÃO HITBOXE)
+        ===================================================== */
+        .contact-banner {
+            position: relative;
+            min-height: 390px;
+            padding: 150px 0 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--hb-bg);
+            background-image:
+                linear-gradient(180deg, rgba(8, 8, 10, 0.58) 0%, rgba(8, 8, 10, 0.84) 72%, #08080a 100%),
+                radial-gradient(circle at 25% 40%, rgba(227, 6, 19, 0.25), transparent 55%),
+                url("https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1920&q=85"),
+                url("/assets/img/breadcrumb-bg.jpg");
+            background-size: cover;
+            background-position: center 35%;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .contact-banner .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-banner .breadcrumb-text {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .contact-banner .contact-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(227, 6, 19, 0.18);
+            backdrop-filter: blur(6px);
+            color: #ff4d57;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-family: "Muli", sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .contact-banner .breadcrumb-text h2 {
+            font-family: "Oswald", sans-serif;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--hb-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+        }
+
+        .contact-banner .breadcrumb-text h2 strong {
+            color: var(--hb-red);
+            font-weight: 700;
+        }
+
+        .contact-banner .bt-option {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: "Muli", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contact-banner .bt-option a {
+            color: #e5e7eb;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .contact-banner .bt-option a::after {
+            content: "\f105";
+            font-family: "FontAwesome";
+            margin-left: 10px;
+            color: var(--hb-muted);
+        }
+
+        .contact-banner .bt-option a:hover {
+            color: var(--hb-red);
+        }
+
+        .contact-banner .bt-option span {
+            color: var(--hb-red);
+        }
+
+        /* =====================================================
+           SEÇÃO DE CONTATO & FORMULÁRIO
+        ===================================================== */
+        .contact-section {
+            background: var(--hb-bg);
+            padding-top: 85px;
+            padding-bottom: 85px;
+        }
+
+        .contact-info-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            border-radius: 16px;
+            padding: 34px 28px;
+            height: 100%;
+            transition: border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .contact-info-card:hover {
+            border-color: rgba(227, 6, 19, 0.45);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+        }
+
+        .section-title.contact-title {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .section-title.contact-title span {
+            font-size: 13px;
+            letter-spacing: 1.5px;
+        }
+
+        .section-title.contact-title h2 {
+            font-size: 28px;
+            margin-top: 6px;
+        }
+
+        .cw-text {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #1f222c;
+            margin-bottom: 0;
+        }
+
+        .cw-text:last-of-type {
+            border-bottom: none;
+        }
+
+        .cw-text i {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            line-height: 46px;
+            border-radius: 12px;
+            background: rgba(227, 6, 19, 0.14);
+            border: 1px solid rgba(227, 6, 19, 0.35);
+            color: var(--hb-red);
+            font-size: 20px;
+            text-align: center;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .cw-text:hover i {
+            background: var(--hb-red);
+            color: var(--hb-white);
+            transform: scale(1.05);
+        }
+
+        .cw-text-content h5 {
+            color: var(--hb-white);
+            font-family: "Oswald", sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+
+        .cw-text-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .cw-text-content ul li {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .cw-text-content p,
+        .cw-text-content ul li,
+        .cw-text-content a {
+            color: #c4c4c4;
+            font-size: 14px;
+            line-height: 1.65;
+            margin: 0;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .cw-text-content a:hover {
+            color: var(--hb-red);
+        }
+
+        .quick-whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: auto;
+            padding: 15px 20px;
+            border-radius: 50px;
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: #4ade80;
+            font-family: "Oswald", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .quick-whatsapp-btn i {
+            font-size: 18px;
+        }
+
+        .quick-whatsapp-btn:hover,
+        .quick-whatsapp-btn:focus {
+            background: var(--hb-green);
+            border-color: var(--hb-green);
+            color: var(--hb-white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
+        }
+
+        /* FORMULÁRIO */
+        .leave-comment-card {
+            background: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            border-top: 4px solid var(--hb-red);
+            border-radius: 16px;
+            padding: 34px 30px;
+            height: 100%;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .leave-comment-card h3 {
+            color: var(--hb-white);
+            font-family: "Oswald", sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .leave-comment-card > p {
+            color: var(--hb-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .hb-form-group {
+            margin-bottom: 16px;
+        }
+
+        .hb-form-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #e5e7eb;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hb-form-control {
+            width: 100%;
+            background-color: #0e1015;
+            border: 1px solid #2e3240;
+            border-radius: 10px;
+            color: var(--hb-white);
+            padding: 12px 14px;
+            font-family: "Muli", sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .hb-form-control::placeholder {
+            color: #6b7280;
+        }
+
+        .hb-form-control:focus {
+            border-color: var(--hb-red);
+            box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.18);
+        }
+
+        .hb-form-control.erro {
+            border-color: var(--hb-red);
+        }
+
+        .hb-form-control.valido {
+            border-color: var(--hb-green);
+        }
+
+        select.hb-form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding-right: 40px;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        select.hb-form-control option {
+            background-color: #121318;
+            color: #ffffff;
+        }
+
+        textarea.hb-form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .hb-error-text {
+            display: block;
+            min-height: 16px;
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ff4d57;
+        }
+
+        .hb-submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 52px;
+            border: 2px solid var(--hb-red);
+            border-radius: 50px;
+            padding: 14px 28px;
+            background: var(--hb-red);
+            color: var(--hb-white);
+            font-family: "Oswald", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.4);
+        }
+
+        .hb-submit-btn:hover,
+        .hb-submit-btn:focus {
+            background: var(--hb-red-bright);
+            border-color: var(--hb-red-bright);
+            color: var(--hb-white);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.6);
+        }
+
+        /* =====================================================
+           MAPA ESTILIZADO
+        ===================================================== */
+        .map-wrapper {
+            margin-top: 55px;
+            background: var(--hb-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--hb-border);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .map-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 420px;
+            border: 0;
+        }
+
+        /* =====================================================
+           FAQ INTERATIVO (PERGUNTAS FREQUENTES)
+        ===================================================== */
+        .faq-section {
+            background: #0a0b0e;
+            padding: 85px 0;
+        }
+
+        .faq-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .faq-filter-btn {
+            background: var(--hb-card);
+            border: 1px solid #2a2e3b;
+            color: #d1d5db;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: "Muli", sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .faq-filter-btn:hover,
+        .faq-filter-btn.active {
+            background: var(--hb-red);
+            border-color: var(--hb-red);
+            color: var(--hb-white);
+            box-shadow: 0 6px 18px rgba(227, 6, 19, 0.35);
+        }
+
+        .faq-list {
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(227, 6, 19, 0.45);
+        }
+
+        .faq-item.open {
+            border-color: rgba(227, 6, 19, 0.75);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            text-align: left;
+            color: var(--hb-white);
+            font-family: "Muli", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: #ff4d57;
+        }
+
+        .faq-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #1b1e28;
+            color: var(--hb-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: var(--hb-red);
+            color: var(--hb-white);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 16px 24px 22px;
+            color: #b5b9c4;
+            font-size: 14px;
+            line-height: 1.75;
+            border-top: 1px solid #1e212b;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* =====================================================
+           TOAST (PADRÃO HOME)
+        ===================================================== */
+        #contactToast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 10100;
+            background: #161922;
+            border: 1px solid #2c303d;
+            border-left: 4px solid var(--hb-green);
+            color: var(--hb-white);
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        #contactToast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* =====================================================
+           RESPONSIVIDADE
+        ===================================================== */
+        @media (max-width: 991px) {
+            .contact-info-card {
+                height: auto;
+            }
+
+            .quick-whatsapp-btn {
+                margin-top: 22px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .contact-banner {
+                min-height: 310px;
+                padding: 125px 0 65px;
+            }
+
+            .contact-section,
+            .faq-section {
+                padding: 65px 0;
+            }
+
+            .contact-info-card,
+            .leave-comment-card {
+                padding: 26px 20px;
+            }
+
+            .faq-question {
+                padding: 18px 18px;
+                font-size: 14px;
+            }
+
+            .faq-answer {
+                padding: 14px 18px 18px;
+            }
+
+            .map-wrapper {
+                margin-top: 38px;
+            }
+
+            .map-wrapper iframe {
+                height: 320px;
+            }
+
+            #contactToast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page Preloader Placeholder -->
+    <div id="phloader"></div>
+
+    <!-- Header Placeholder -->
+    <div id="phheader"></div>
+
+    <!-- =====================================================
+         BANNER DE CONTATO
+    ===================================================== -->
+    <section class="breadcrumb-section contact-banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="breadcrumb-text">
+                        <div class="contact-badge">Atendimento • Presidente Prudente</div>
+                        <h2>Entre em <strong>contato</strong> conosco</h2>
+                        <div class="bt-option">
+                            <a href="/index.html">Início</a>
+                            <span>Contato & FAQ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CONTATO & FORMULÁRIO
+    ===================================================== -->
+    <section class="contact-section spad">
+        <div class="container">
+            <div class="row align-items-stretch">
+                <!-- INFORMAÇÕES DE CONTATO -->
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="contact-info-card">
+                        <div class="section-title contact-title">
+                            <span>Nosso Contato</span>
+                            <h2>Nossas informações</h2>
+                        </div>
+
+                        <div class="cw-text">
+                            <i class="fa fa-map-marker"></i>
+                            <div class="cw-text-content">
+                                <h5>Endereço</h5>
+                                <p>
+                                    R. José Bongiovani, 700 - Cidade Universitária,<br>
+                                    Pres. Prudente - SP, 19050-920
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="cw-text">
+                            <i class="fa fa-mobile"></i>
+                            <div class="cw-text-content">
+                                <h5>Telefones & WhatsApp</h5>
+                                <ul>
+                                    <li><a href="tel:+5518123456789">(18) 12345-6789</a></li>
+                                    <li><a href="tel:+5518987654321">(18) 98765-4321</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cw-text">
+                            <i class="fa fa-envelope"></i>
+                            <div class="cw-text-content">
+                                <h5>E-mail Oficial</h5>
+                                <p><a href="mailto:suportehitboxe@gmail.com.br">suportehitboxe@gmail.com.br</a></p>
+                            </div>
+                        </div>
+
+                        <div class="cw-text">
+                            <i class="fa fa-clock-o"></i>
+                            <div class="cw-text-content">
+                                <h5>Horário de Funcionamento</h5>
+                                <p>Seg a Sex: 06h às 22h • Sábado: 08h às 14h</p>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/5518987654321?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20HitBoxe."
+                            target="_blank" rel="noopener noreferrer" class="quick-whatsapp-btn">
+                            <i class="fa fa-whatsapp"></i> Falar agora pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FORMULÁRIO DE MENSAGEM -->
+                <div class="col-lg-7">
+                    <div class="leave-comment-card">
+                        <h3>Envie sua mensagem</h3>
+                        <p>Tem alguma dúvida sobre treinos, planos ou loja? Nossa equipe responde rapidamente.</p>
+
+                        <form id="hbContactForm" novalidate>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="hb-form-group">
+                                        <label class="hb-form-label" for="contatoNome">Nome completo *</label>
+                                        <input type="text" id="contatoNome" class="hb-form-control"
+                                            placeholder="Digite seu nome">
+                                        <small class="hb-error-text" id="errContatoNome"></small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="hb-form-group">
+                                        <label class="hb-form-label" for="contatoEmail">E-mail *</label>
+                                        <input type="email" id="contatoEmail" class="hb-form-control"
+                                            placeholder="seuemail@exemplo.com">
+                                        <small class="hb-error-text" id="errContatoEmail"></small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hb-form-group">
+                                <label class="hb-form-label" for="contatoAssunto">Assunto *</label>
+                                <select id="contatoAssunto" class="hb-form-control">
+                                    <option value="">Selecione o motivo do contato</option>
+                                    <option value="Aula Experimental / Avaliação">Aula Experimental / Avaliação</option>
+                                    <option value="Dúvidas sobre Planos">Dúvidas sobre Planos</option>
+                                    <option value="Loja Oficial e Produtos">Loja Oficial e Produtos</option>
+                                    <option value="Suporte ao Aluno">Suporte ao Aluno</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                                <small class="hb-error-text" id="errContatoAssunto"></small>
+                            </div>
+
+                            <div class="hb-form-group">
+                                <label class="hb-form-label" for="contatoMensagem">
+                                    <span>Mensagem *</span>
+                                    <span id="msgCharCount" style="color: var(--hb-muted); font-weight: 600;">0 / 500</span>
+                                </label>
+                                <textarea id="contatoMensagem" maxlength="500" class="hb-form-control"
+                                    placeholder="Escreva sua dúvida ou comentário aqui..."></textarea>
+                                <small class="hb-error-text" id="errContatoMensagem"></small>
+                            </div>
+
+                            <button type="submit" class="hb-submit-btn">
+                                <i class="fa fa-paper-plane"></i> Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAPA -->
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3695.8218297380386!2d-51.4027149!3d-22.132767899999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9493f45b18f82b4f%3A0xc61c929c186b7d81!2sFIPP!5e0!3m2!1spt-BR!2sbr!4v1787965420365!5m2!1spt-BR!2sbr"
+                    allowfullscreen="" loading="lazy" title="Localização HitBoxe">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SEÇÃO FAQ (PERGUNTAS FREQUENTES)
+    ===================================================== -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <span>Tire suas dúvidas</span>
+                        <h2>Perguntas Frequentes (FAQ)</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-filters" id="faqFilters">
+                <button type="button" class="faq-filter-btn active" data-faq-cat="todos">Todas</button>
+                <button type="button" class="faq-filter-btn" data-faq-cat="treinos">Treinos & Iniciantes</button>
+                <button type="button" class="faq-filter-btn" data-faq-cat="planos">Planos & Matrícula</button>
+                <button type="button" class="faq-filter-btn" data-faq-cat="equipamentos">Equipamentos & Loja</button>
+            </div>
+
+            <div class="faq-list" id="faqList">
+                <div class="faq-item open" data-faq-cat="treinos">
+                    <button type="button" class="faq-question" aria-expanded="true">
+                        <span>Nunca lutei boxe antes. Posso começar do zero na HitBoxe?</span>
+                        <span class="faq-icon"><i class="fa fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        Com certeza! Nossos treinos são divididos por nível e acompanhados por treinadores certificados. Você aprende desde a postura básica, movimentação e golpes fundamentais até o condicionamento físico no seu ritmo.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq-cat="equipamentos">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Preciso comprar luvas e bandagens logo na primeira aula?</span>
+                        <span class="faq-icon"><i class="fa fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        Não para a aula experimental! Disponibilizamos luvas higienizadas para sua primeira experiência. Após a matrícula, recomendamos ter sua própria bandagem e luva, que você pode adquirir diretamente na nossa Loja Oficial.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq-cat="planos">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Como funciona a avaliação física e técnica inicial?</span>
+                        <span class="faq-icon"><i class="fa fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        Antes de iniciar sua rotina de rounds, realizamos uma avaliação completa de mobilidade, resistência cardiorrespiratória e objetivos pessoais para montar seu plano de treino personalizado.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq-cat="planos">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Posso alterar meu plano ou remarcar horários pela plataforma?</span>
+                        <span class="faq-icon"><i class="fa fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        Sim! Todos os planos incluem acesso à Plataforma Digital HitBoxe, onde você acompanha suas avaliações, consultas e gerencia seus dias de treino com total flexibilidade.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq-cat="equipamentos">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>Qual o prazo de entrega dos produtos comprados na Loja Oficial?</span>
+                        <span class="faq-icon"><i class="fa fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        Para Presidente Prudente e região, a entrega ocorre em até 2 dias úteis (com opção de retirada rápida na recepção da academia). Pedidos acima de R$ 200,00 têm Frete Grátis.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="contactToast" role="status" aria-live="polite"></div>
+
+    <!-- Footer Placeholder (já inclui a seção Get Touch) -->
+    <div id="phfooter"></div>
+
+    <!-- Auth Modal Placeholder -->
+    <div id="phauth"></div>
+
+    <!-- Acessibilidade Placeholder -->
+    <div id="phacess"></div>
+
+    <!-- Js Plugins -->
+    <script src="/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/jquery.barfiller.js"></script>
+    <script src="/assets/js/jquery.slicknav.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="/assets/js/acesso.js"></script>
+    <script src="/assets/js/acessibilidade.js"></script>
+    <script src="/assets/js/comploader.js"></script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            function mostrarToast(mensagem, tipo = "success") {
+                const toast = document.getElementById("contactToast");
+                if (!toast) return;
+                const icone = tipo === "error"
+                    ? '<i class="fa fa-exclamation-circle" style="color:#ff4d57;font-size:16px;"></i>'
+                    : '<i class="fa fa-check-circle" style="color:#22c55e;font-size:16px;"></i>';
+                toast.innerHTML = icone + "<span>" + mensagem + "</span>";
+                toast.style.borderLeftColor = tipo === "error" ? "#e30613" : "#22c55e";
+                toast.classList.add("show");
+                clearTimeout(toast._timer);
+                toast._timer = setTimeout(() => toast.classList.remove("show"), 3500);
+            }
+
+            /* =====================================================
+               FAQ ACORDEÃO & FILTRO
+            ===================================================== */
+            document.querySelectorAll(".faq-question").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const item = this.closest(".faq-item");
+                    const estavaAberto = item.classList.contains("open");
+
+                    document.querySelectorAll(".faq-item").forEach((el) => {
+                        el.classList.remove("open");
+                        const qBtn = el.querySelector(".faq-question");
+                        if (qBtn) qBtn.setAttribute("aria-expanded", "false");
+                    });
+
+                    if (!estavaAberto) {
+                        item.classList.add("open");
+                        this.setAttribute("aria-expanded", "true");
+                    }
+                });
+            });
+
+            document.querySelectorAll(".faq-filter-btn").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".faq-filter-btn").forEach((b) => b.classList.remove("active"));
+                    this.classList.add("active");
+                    const cat = this.dataset.faqCat;
+
+                    document.querySelectorAll(".faq-item").forEach((item) => {
+                        item.style.display = (cat === "todos" || item.dataset.faqCat === cat) ? "block" : "none";
+                    });
+                });
+            });
+
+            /* =====================================================
+               FORMULÁRIO DE CONTATO COM VALIDAÇÃO INLINE
+            ===================================================== */
+            const form = document.getElementById("hbContactForm");
+            const msgInput = document.getElementById("contatoMensagem");
+            const charCount = document.getElementById("msgCharCount");
+
+            msgInput.addEventListener("input", function () {
+                charCount.textContent = `${this.value.length} / 500`;
+            });
+
+            function validarCampo(inputEl, errEl, condicao, msgErro) {
+                inputEl.classList.remove("erro", "valido");
+                if (condicao) {
+                    inputEl.classList.add("valido");
+                    errEl.textContent = "";
+                    return true;
+                }
+                inputEl.classList.add("erro");
+                errEl.textContent = msgErro;
+                return false;
+            }
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const nomeEl = document.getElementById("contatoNome");
+                const emailEl = document.getElementById("contatoEmail");
+                const assuntoEl = document.getElementById("contatoAssunto");
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+                const okNome = validarCampo(
+                    nomeEl,
+                    document.getElementById("errContatoNome"),
+                    nomeEl.value.trim().length >= 3,
+                    "Informe seu nome completo (mínimo 3 letras)."
+                );
+
+                const okEmail = validarCampo(
+                    emailEl,
+                    document.getElementById("errContatoEmail"),
+                    emailRegex.test(emailEl.value.trim()),
+                    "Informe um endereço de e-mail válido."
+                );
+
+                const okAssunto = validarCampo(
+                    assuntoEl,
+                    document.getElementById("errContatoAssunto"),
+                    assuntoEl.value !== "",
+                    "Selecione o assunto do contato."
+                );
+
+                const okMsg = validarCampo(
+                    msgInput,
+                    document.getElementById("errContatoMensagem"),
+                    msgInput.value.trim().length >= 10,
+                    "Escreva uma mensagem com pelo menos 10 caracteres."
+                );
+
+                if (!okNome || !okEmail || !okAssunto || !okMsg) {
+                    mostrarToast("Verifique os campos destacados em vermelho.", "error");
+                    const primeiroErro = form.querySelector(".erro");
+                    if (primeiroErro) primeiroErro.focus();
+                    return;
+                }
+
+                try {
+                    const mensagens = JSON.parse(localStorage.getItem("hitboxeMensagens") || "[]");
+                    mensagens.push({
+                        nome: nomeEl.value.trim(),
+                        email: emailEl.value.trim(),
+                        assunto: assuntoEl.value,
+                        mensagem: msgInput.value.trim(),
+                        data: new Date().toLocaleDateString("pt-BR")
+                    });
+                    localStorage.setItem("hitboxeMensagens", JSON.stringify(mensagens));
+                } catch (err) { }
+
+                form.reset();
+                charCount.textContent = "0 / 500";
+                form.querySelectorAll(".hb-form-control").forEach((el) => el.classList.remove("valido", "erro"));
+                mostrarToast("Mensagem enviada com sucesso! Retornaremos em breve.", "success");
+            });
+        })();
+    </script>
+</body>
+
+</html>

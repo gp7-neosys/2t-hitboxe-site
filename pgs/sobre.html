@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="HitBoxe | Sobre Nós - Treinamento Personalizado de Boxe em Presidente Prudente">
+    <meta name="keywords" content="HitBoxe, boxe, academia, Presidente Prudente, artes marciais, treino">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HitBoxe | Sobre Nós</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Flaticons -->
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/flaticon.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/barfiller.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
+
+    <style>
+        /* --- Base da página alinhada à identidade HitBoxe --- */
+        body {
+            background-color: var(--hb-bg);
+            color: var(--hb-white);
+            overflow-x: hidden;
+        }
+
+        /* --- Breadcrumb com overlay escuro para contraste com o header e título --- */
+        .breadcrumb-section {
+            position: relative;
+            background-color: var(--hb-bg);
+            overflow: hidden;
+        }
+
+        .breadcrumb-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(8, 8, 10, 0.72) 0%,
+                rgba(8, 8, 10, 0.62) 55%,
+                rgba(8, 8, 10, 1) 100%
+            );
+            z-index: 1;
+        }
+
+        .breadcrumb-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb-text h2 {
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb-text .bt-option a {
+            transition: color 0.25s ease;
+        }
+
+        .breadcrumb-text .bt-option a:hover {
+            color: var(--hb-red);
+        }
+
+        .breadcrumb-text .bt-option span {
+            color: var(--hb-red);
+        }
+
+        /* --- Seção Sobre Nós: Intro curta --- */
+        .aboutus-section {
+            background-color: var(--hb-bg);
+        }
+
+        .about-intro-section {
+            padding: 80px 0 60px;
+        }
+
+        .about-text-center {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .about-text-center .section-title {
+            margin-bottom: 24px;
+        }
+
+        .about-text-center .section-title span {
+            color: var(--hb-red);
+            letter-spacing: 1.5px;
+        }
+
+        .about-text-center .section-title h2 {
+            position: relative;
+            padding-bottom: 18px;
+        }
+
+        .about-text-center .section-title h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--hb-red);
+        }
+
+        .about-intro-lead {
+            color: var(--hb-muted);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* --- Seção Nossa História (foto quadrada + texto) --- */
+        .history-section {
+            position: relative;
+            padding: 85px 0;
+            background-color: var(--hb-card);
+            background-image: url(/assets/img/history-bg.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .history-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(8, 8, 10, 0.94) 0%,
+                rgba(18, 19, 24, 0.88) 50%,
+                rgba(8, 8, 10, 0.96) 100%
+            );
+            z-index: 1;
+        }
+
+        .history-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .history-photo-wrap {
+            position: relative;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .history-photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: var(--hb-card);
+            border: 1px solid var(--hb-border);
+            border-radius: 12px;
+        }
+
+        .history-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(30%) contrast(1.06);
+            transform: scale(1.04);
+            transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.8s ease;
+        }
+
+        .history-photo-wrap:hover .history-photo-frame img {
+            transform: scale(1.1);
+            filter: grayscale(0%) contrast(1.08);
+        }
+
+        .history-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background-color: var(--hb-red);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(227, 6, 19, 0.38);
+            z-index: 3;
+        }
+
+        .history-badge .hb-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--hb-white);
+            line-height: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .history-badge .hb-label {
+            font-family: 'Muli', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 4px;
+        }
+
+        .history-text {
+            padding-left: 20px;
+        }
+
+        .history-text .section-title {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .history-text .section-title span {
+            color: var(--hb-red);
+            letter-spacing: 1.5px;
+        }
+
+        .history-text .section-title h2 {
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .history-text .section-title h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 44px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--hb-red);
+        }
+
+        .history-text p {
+            color: var(--hb-muted);
+            font-size: 15.5px;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .history-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px 44px;
+            margin-top: 28px;
+            padding-top: 24px;
+        }
+
+        .history-stats .hs-item h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--hb-white);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .history-stats .hs-item h3 span {
+            color: var(--hb-red);
+        }
+
+        .history-stats .hs-item p {
+            color: var(--hb-muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        /* --- Reveal ao rolar a página --- */
+        .reveal-left,
+        .reveal-right,
+        .reveal-up {
+            opacity: 0;
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal-left {
+            transform: translateX(-36px);
+        }
+
+        .reveal-right {
+            transform: translateX(36px);
+        }
+
+        .reveal-up {
+            transform: translateY(28px);
+        }
+
+        .reveal-left.in-view,
+        .reveal-right.in-view,
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* --- Cards Missão / Visão / Valores --- */
+        .about-values-section {
+            background-color: var(--hb-bg);
+            padding: 85px 0 65px;
+        }
+
+        .about-card {
+            background-color: var(--hb-card);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            height: 100%;
+            border: 1px solid var(--hb-border);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(227, 6, 19, 0.35);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-card i {
+            width: 72px;
+            height: 72px;
+            line-height: 72px;
+            border-radius: 16px;
+            background: rgba(227, 6, 19, 0.14);
+            color: var(--hb-red);
+            font-size: 30px;
+            margin-bottom: 24px;
+            display: inline-block;
+            transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+        }
+
+        .about-card:hover i {
+            background: var(--hb-red);
+            color: var(--hb-white);
+            transform: translateY(-2px) scale(1.06);
+        }
+
+        .about-card h4 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--hb-white);
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .about-card p {
+            color: var(--hb-muted);
+            font-size: 14.5px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* --- Sessão de Vídeo Tour --- */
+        .gym-tour-section {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 68vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--hb-bg);
+        }
+
+        .tour-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .gym-tour-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(8, 8, 10, 0.72) 0%,
+                rgba(8, 8, 10, 0.58) 50%,
+                rgba(8, 8, 10, 0.82) 100%
+            );
+            z-index: 2;
+        }
+
+        .tour-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .tour-content .tour-badge {
+            display: inline-block;
+            background: rgba(227, 6, 19, 0.18);
+            color: #ff4d57;
+            font-family: 'Muli', sans-serif;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .tour-content h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 48px;
+            color: var(--hb-white);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .tour-content p {
+            color: #d1d5db;
+            font-size: 16.5px;
+            line-height: 1.75;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* --- Depoimentos (coerente com a paleta HitBoxe e transição para o footer) --- */
+        .testimonial-section {
+            background-color: var(--hb-bg);
+        }
+
+        .testimonial-section .section-title span {
+            color: var(--hb-red);
+            letter-spacing: 1.5px;
+        }
+
+        .testimonial-section .ts_slider .ts_item .ti_pic img {
+            object-fit: cover;
+        }
+
+        .testimonial-section .ts_slider .ts_item .ti_text p {
+            color: #e5e7eb;
+            font-size: 15.5px;
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+            max-width: 720px;
+            margin: 0 auto 22px;
+        }
+
+        .testimonial-section .ts_slider .ts_item .ti_text h5 {
+            color: var(--hb-white);
+            letter-spacing: 1px;
+        }
+
+        .testimonial-section .ts_slider .ts_item .ti_text .tt-rating i {
+            font-size: 14px;
+            color: var(--hb-red);
+            margin: 0 2px;
+        }
+
+        /* Setas do carrossel de depoimentos: limpas e no vermelho HitBoxe no hover */
+        .testimonial-section .owl-nav,
+        .testimonial-section .owl-nav button,
+        .testimonial-section .owl-nav button.owl-prev,
+        .testimonial-section .owl-nav button.owl-next,
+        .ts_slider .owl-nav button,
+        .ts_slider .owl-nav button.owl-prev,
+        .ts_slider .owl-nav button.owl-next {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+            padding: 0 !important;
+            color: var(--hb-muted) !important;
+            font-size: 26px !important;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .testimonial-section .owl-nav button:hover,
+        .ts_slider .owl-nav button:hover {
+            background: transparent !important;
+            color: var(--hb-red) !important;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 991px) {
+            .history-text {
+                padding-left: 0;
+                margin-top: 48px;
+            }
+
+            .history-photo-wrap {
+                max-width: 340px;
+            }
+
+            .history-section {
+                background-attachment: scroll;
+                padding: 70px 0;
+            }
+
+            .tour-content h2 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .about-intro-section {
+                padding: 60px 0 44px;
+            }
+
+            .about-values-section {
+                padding: 64px 0 44px;
+            }
+
+            .gym-tour-section {
+                height: auto;
+                min-height: 420px;
+                padding: 70px 0;
+            }
+
+            .tour-content h2 {
+                font-size: 30px;
+            }
+
+            .tour-content p {
+                font-size: 15px;
+            }
+
+            .testimonial-section .ts_slider .ts_item .ti_text p br {
+                display: none;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .history-badge {
+                right: 12px;
+                bottom: -18px;
+                width: 82px;
+                height: 82px;
+            }
+
+            .history-badge .hb-number {
+                font-size: 20px;
+            }
+
+            .history-stats {
+                gap: 20px 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-left,
+            .reveal-right,
+            .reveal-up {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+
+            .history-photo-frame img,
+            .about-card,
+            .about-card i {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page Preloder Placeholder -->
+    <div id="phloader"></div>
+
+    <!-- Header Placeholder -->
+    <div id="phheader"></div>
+
+    <!-- Breadcrumb Section Begin -->
+    <section class="breadcrumb-section set-bg" data-setbg="/assets/img/Teste.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="breadcrumb-text">
+                        <h2>Nossa História</h2>
+                        <div class="bt-option">
+                            <a href="/index.html">Início</a>
+                            <span>Sobre Nós</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Breadcrumb Section End -->
+
+    <!-- SEÇÃO SOBRE NÓS: Intro curta -->
+    <section class="aboutus-section about-intro-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="about-text-center reveal-up">
+                        <div class="section-title">
+                            <span>A HitBoxe</span>
+                            <h2>Nascemos para forjar campeões</h2>
+                        </div>
+                        <p class="about-intro-lead">Localizada no coração de Presidente Prudente, a HitBoxe não é apenas
+                            uma academia, é uma família construída sobre disciplina, suor e superação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: Nossa História (foto + texto) -->
+    <section class="history-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 col-md-6">
+                    <div class="history-photo-wrap reveal-left">
+                        <div class="history-photo-frame">
+                            <img src="/assets/img/Academia.png" alt="Fundação da academia HitBoxe">
+                            <div class="history-frame-corner tl"></div>
+                            <div class="history-frame-corner br"></div>
+                        </div>
+                        <div class="history-badge">
+                            <span class="hb-number">2016</span>
+                            <span class="hb-label">desde</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 col-md-6">
+                    <div class="history-text reveal-right">
+                        <div class="section-title">
+                            <span>Nosso Começo</span>
+                            <h2>Do primeiro saco de pancadas ao maior time da região</h2>
+                        </div>
+                        <p>Tudo começou em uma garagem adaptada, com um único saco de pancadas e a vontade de fazer
+                            diferente. O fundador da HitBoxe queria um lugar onde qualquer pessoa pudesse aprender boxe
+                            de verdade, sem intimidação e sem fórmulas prontas — só técnica, suor e respeito.</p>
+                        <p>Com o boca a boca de Presidente Prudente, a garagem virou galpão, o galpão virou ringue
+                            oficial, e os primeiros alunos se tornaram professores. Hoje seguimos com a mesma essência
+                            do primeiro dia: cada faixa, cada luta e cada treino é conquistado, nunca dado.</p>
+                        <div class="history-stats">
+                            <div class="hs-item">
+                                <h3>9<span>+</span></h3>
+                                <p>anos de estrada</p>
+                            </div>
+                            <div class="hs-item">
+                                <h3>1200<span>+</span></h3>
+                                <p>alunos formados</p>
+                            </div>
+                            <div class="hs-item">
+                                <h3>15</h3>
+                                <p>profissionais no time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: Cards Missão / Visão / Valores -->
+    <section class="aboutus-section about-values-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="about-card reveal-up">
+                        <i class="fa fa-bullseye"></i>
+                        <h4>Nossa Missão</h4>
+                        <p>Transformar vidas através do boxe, promovendo saúde física, disciplina mental e autoconfiança
+                            em cada aluno que pisa no nosso tatame.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="about-card reveal-up" style="transition-delay: 0.12s;">
+                        <i class="fa fa-eye"></i>
+                        <h4>Nossa Visão</h4>
+                        <p>Ser o maior e mais respeitado centro de treinamento de artes marciais de Presidente Prudente
+                            e região, reconhecido pela excelência dos nossos profissionais.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="about-card reveal-up" style="transition-delay: 0.24s;">
+                        <i class="fa fa-diamond"></i>
+                        <h4>Nossos Valores</h4>
+                        <p>Respeito, lealdade, superação e foco. Acreditamos que o verdadeiro campeão é aquele que vence
+                            a si mesmo e seus próprios limites todos os dias.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SESSÃO: TOUR DA ACADEMIA EM VÍDEO -->
+    <section class="gym-tour-section">
+        <video class="tour-video-bg" autoplay loop muted playsinline>
+            <source src="/assets/video/VideoSobre.mp4" type="video/mp4">
+        </video>
+        <div class="gym-tour-overlay"></div>
+        <div class="tour-content container">
+            <span class="tour-badge">Infraestrutura de Primeiro Mundo</span>
+            <h2>O Verdadeiro Ringue dos Campeões</h2>
+            <p>Equipamentos modernos, tatame de alta absorção, ringue oficial e o ambiente perfeito para você focar
+                apenas em bater suas próprias metas.</p>
+        </div>
+    </section>
+
+    <!-- Testimonial Section Begin -->
+    <section class="testimonial-section spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <span>Depoimentos</span>
+                        <h2>O que nossos alunos dizem</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="ts_slider owl-carousel">
+                <div class="ts_item">
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <div class="ti_pic">
+                                <img src="/assets/img/Marcos.png" alt="Foto do aluno Marcos Silva">
+                            </div>
+                            <div class="ti_text">
+                                <p>"A energia da HitBoxe é surreal. Os professores são muito atenciosos<br /> e a
+                                    estrutura da academia faz você querer treinar todos os dias.<br /> Mudou
+                                    completamente a minha disposição!"</p>
+                                <h5>Marcos Silva</h5>
+                                <div class="tt-rating">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ts_item">
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <div class="ti_pic">
+                                <img src="/assets/img/testimonial/testimonial-2.jpg" alt="Foto da aluna Ana Carolina">
+                            </div>
+                            <div class="ti_text">
+                                <p>"Entrei para perder peso e acabei me apaixonando pelo esporte.<br /> A metodologia de
+                                    ensino é progressiva e respeita os seus limites,<br /> ao mesmo tempo que te puxa
+                                    para ser melhor."</p>
+                                <h5>Ana Carolina</h5>
+                                <div class="tt-rating">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonial Section End -->
+
+    <!-- Footer placeholder -->
+    <div id="phfooter"></div>
+
+    <div id="phauth"></div>
+
+    <!-- Acessibilidade placeholder -->
+    <div id="phacess"></div>
+
+    <script>
+        (function () {
+            var revealEls = document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up');
+
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                revealEls.forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                revealEls.forEach(function (el) {
+                    el.classList.add('in-view');
+                });
+            }
+        })();
+    </script>
+
+    <!-- Js Plugins -->
+    <script src="/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/jquery.barfiller.js"></script>
+    <script src="/assets/js/jquery.slicknav.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="/assets/js/acesso.js"></script>
+    <script src="/assets/js/acessibilidade.js"></script>
+    <script src="/assets/js/comploader.js"></script>
+</body>
+
+</html>

@@ -1,507 +1,845 @@
-<!doctype html>
-<html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="description" content="HitBoxe - Treinamento personalizado de boxe" />
-        <meta name="keywords" content="HitBoxe, boxe, academia, treinamento, Presidente Prudente" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <title>HitBoxe - Treinamento personalizado de boxe</title>
-        <!-- =====================================================
-             GOOGLE FONTS
-        ====================================================== -->
-        <link
-            href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap"
-            rel="stylesheet"
-        />
-        <!-- =====================================================
-             CSS
-        ====================================================== -->
-        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" />
-        <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css" />
-        <link rel="stylesheet" href="css/flaticon.css" type="text/css" />
-        <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css" />
-        <link rel="stylesheet" href="css/barfiller.css" type="text/css" />
-        <link rel="stylesheet" href="css/magnific-popup.css" type="text/css" />
-        <link rel="stylesheet" href="css/slicknav.min.css" type="text/css" />
-        <link rel="stylesheet" href="css/style.css" type="text/css" />
-        <!-- =====================================================
-             ESTILOS PERSONALIZADOS
-        ====================================================== -->
-        <style>
-            /* =================================================
-               HITBOXE - LOADER
-            ================================================= */
-            #hitboxe-loader {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100vh;
-                background: #050505;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 999999;
-                opacity: 1;
-                visibility: visible;
-                transition:
-                    opacity 1s ease,
-                    visibility 1s ease;
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="HitBoxe - Treinamento personalizado de boxe">
+    <meta name="keywords" content="Gym, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>HitBoxe | Treinamento personalizado de boxe</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Flaticons -->
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/flaticon.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/barfiller.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/style.css" type="text/css">
+    <link rel="stylesheet" href="/assets/css/custom.css" type="text/css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--hb-bg);
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero-section {
+            position: relative;
+            background-color: var(--hb-bg);
+        }
+
+        .hero-section .hs-slider .hs-item {
+            position: relative;
+            overflow: hidden;
+            height: auto;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 120px 0 90px;
+            /* compensa header e reserva espaço para os dots */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-section .hs-video-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-section .hs-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center,
+                    rgba(8, 8, 10, 0.42) 0%,
+                    rgba(8, 8, 10, 0.88) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section .hs-item .hi-text {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        /* Badge superior */
+        .hero-section .hs-item .hi-text .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(227, 6, 19, 0.18);
+            backdrop-filter: blur(6px);
+            color: #ff4d57;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-family: "Muli", sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        /* Subtítulo ("Cada round") */
+        .hero-section .hs-item .hi-text span {
+            display: block;
+            position: relative;
+            top: 0 !important;
+            font-family: "Muli", sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f3f4f6;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Título principal ("um campeão.") */
+        .hero-section .hs-item .hi-text h1 {
+            position: relative;
+            top: 0 !important;
+            font-family: "Oswald", sans-serif;
+            font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+            font-weight: 700;
+            line-height: 1.08;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 32px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-section .hs-item .hi-text h1 strong {
+            color: var(--hb-red);
+            font-weight: 700;
+        }
+
+        /* Grupo de botões CTA */
+        .hero-section .hs-item .hi-text .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        /* Base compartilhada dos botões (mesma altura e alinhamento) */
+        .hero-section .hs-item .hi-text .hero-btn-primary,
+        .hero-section .hs-item .hi-text .hero-btn-outline {
+            position: relative;
+            top: 0 !important;
+            opacity: 1 !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 52px;
+            padding: 14px 32px !important;
+            border-radius: 50px !important;
+            font-family: "Oswald", sans-serif !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            letter-spacing: 1.2px !important;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
+
+        /* Botão Primário */
+        .hero-section .hs-item .hi-text .hero-btn-primary {
+            background: var(--hb-red) !important;
+            border: 2px solid var(--hb-red) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.45);
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-primary:hover,
+        .hero-section .hs-item .hi-text .hero-btn-primary:focus {
+            background: var(--hb-red-bright) !important;
+            border-color: var(--hb-red-bright) !important;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.65);
+        }
+
+        /* Botão Secundário (Outline) */
+        .hero-section .hs-item .hi-text .hero-btn-outline {
+            background: rgba(18, 19, 24, 0.65) !important;
+            border: 2px solid rgba(255, 255, 255, 0.4) !important;
+            backdrop-filter: blur(8px);
+            color: #ffffff !important;
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-outline i {
+            font-size: 15px;
+            color: #ffffff;
+            transition: color 0.25s ease;
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-outline:hover,
+        .hero-section .hs-item .hi-text .hero-btn-outline:focus {
+            background: rgba(227, 6, 19, 0.18) !important;
+            border-color: var(--hb-red) !important;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-section .hs-item .hi-text .hero-btn-outline:hover i {
+            color: #ffffff;
+        }
+
+        /* Animação sincronizada na troca de slides do Owl Carousel */
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text .hero-badge,
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text span,
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text h1,
+        .hero-section .hs-slider.owl-carousel .owl-item .hs-item .hi-text .hero-cta-group {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text .hero-badge {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text span {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text h1 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-item.active .hs-item .hi-text .hero-cta-group {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+
+        /* Remove as setas laterais */
+        .hero-section .hs-slider.owl-carousel .owl-nav {
+            display: none !important;
+        }
+
+        /* Dots centralizados na base do hero */
+        .hero-section .hs-slider.owl-carousel .owl-dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 30px;
+            z-index: 10;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot span {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot:hover span {
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .hero-section .hs-slider.owl-carousel .owl-dots button.owl-dot.active span {
+            width: 32px;
+            background: var(--hb-red);
+            box-shadow: 0 0 12px rgba(227, 6, 19, 0.75);
+        }
+
+        /* Responsividade do Hero */
+        @media (max-width: 767px) {
+            .hero-section .hs-slider .hs-item {
+                min-height: 580px;
+                padding: 110px 0 84px;
             }
-            /* Loader desaparecendo */
-            #hitboxe-loader.loader-hidden {
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
+
+            .hero-section .hs-item .hi-text .hero-badge {
+                font-size: 10px;
+                letter-spacing: 1.4px;
+                padding: 6px 14px;
             }
-            /* =================================================
-               CONTEÚDO DO LOADER
-            ================================================= */
-            .loader-content {
-                width: 100%;
-                max-width: 360px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-            }
-            /* =================================================
-               LOGO
-            ================================================= */
-            .loader-logo {
-                width: 240px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                animation: loaderLogoEntrada 1.3s ease forwards;
-            }
-            .loader-logo img {
-                width: 240px;
-                max-width: 100%;
-                height: auto;
-                display: block;
-            }
-            /* =================================================
-               BARRA DE CARREGAMENTO
-            ================================================= */
-            .loader-progress {
-                width: 260px;
-                height: 4px;
-                margin-top: 30px;
-                background: #242424;
-                border-radius: 10px;
-                overflow: hidden;
-            }
-            /* Parte vermelha da barra */
-            .loader-progress-bar {
-                width: 0%;
-                height: 100%;
-                background: #ff0000;
-                border-radius: 10px;
-                box-shadow: 0 0 8px rgba(255, 0, 0, 0.8);
-                transition: width 0.2s ease;
-            }
-            /* =================================================
-               ANIMAÇÃO DA LOGO
-            ================================================= */
-            @keyframes loaderLogoEntrada {
-                0% {
-                    opacity: 0;
-                    transform: scale(0.75);
-                }
-                60% {
-                    opacity: 1;
-                    transform: scale(1.05);
-                }
-                100% {
-                    opacity: 1;
-                    transform: scale(1);
-                }
-            }
-            /* =================================================
-               RESPONSIVIDADE DO LOADER
-            ================================================= */
-            @media (max-width: 576px) {
-                .loader-content {
-                    max-width: 280px;
-                }
-                .loader-logo {
-                    width: 190px;
-                }
-                .loader-logo img {
-                    width: 190px;
-                }
-                .loader-progress {
-                    width: 210px;
-                }
-            }
-            /* =================================================
-               VÍDEO DE FUNDO
-            ================================================= */
-            .hs-video-bg {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                z-index: -1;
-            }
-            /* =================================================
-               CARROSSEL
-            ================================================= */
-            .hs-slider .owl-nav {
-                display: none !important;
-            }
-            .hs-slider .owl-dots {
-                position: absolute;
-                bottom: 30px;
-                width: 100%;
-                text-align: center;
-            }
-            .hs-slider .owl-dots button.owl-dot {
-                width: 12px;
-                height: 12px;
-                background: rgba(255, 255, 255, 0.5) !important;
-                border-radius: 50%;
-                margin: 0 5px;
-                border: none;
-            }
-            .hs-slider .owl-dots button.owl-dot.active {
-                background: #ff0000 !important;
-            }
-            /* =================================================
-               SEÇÃO ESCOLHA HITBOXE
-            ================================================= */
-            .choseus-section {
-                background-color: #080808 !important;
-            }
-            .choseus-section .section-title {
-                text-align: center;
-                margin-bottom: 55px;
-            }
-            .choseus-section .section-title span {
-                color: #ff0000 !important;
-                font-weight: 700;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-            }
-            .choseus-section .section-title h2 {
-                color: #ffffff;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-            /* =================================================
-               CARDS
-            ================================================= */
-            .cs-item {
-                background-color: #111111 !important;
-                border-radius: 15px;
-                padding: 40px 20px;
-                text-align: center;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                transition: all 0.3s;
-            }
-            .cs-item:hover {
-                transform: translateY(-5px);
-            }
-            .cs-item span {
-                background-color: #222222 !important;
-                color: #ff0000 !important;
-                width: 80px;
-                height: 80px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-                font-size: 35px;
-                margin-bottom: 25px;
-            }
-            .cs-item h4 {
-                color: #ffffff !important;
-                font-weight: bold;
-                font-size: 20px;
-                margin-bottom: 15px;
-            }
-            .cs-item p {
-                color: #999999 !important;
+
+            .hero-section .hs-item .hi-text span {
                 font-size: 14px;
-                line-height: 1.6;
-                margin-bottom: 0;
+                letter-spacing: 4px;
             }
-            /* =================================================
-               HOVER DO RODAPÉ
-            ================================================= */
-            .footer-section .fs-widget ul li a {
-                transition: all 0.3s ease;
-                display: inline-block;
+
+            .hero-section .hs-item .hi-text h1 {
+                margin-bottom: 24px;
             }
-            .footer-section .fs-widget ul li a:hover {
-                color: #ff0000 !important;
-                padding-left: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .hero-section .hs-item .hi-text .hero-cta-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 24px auto 0;
             }
-            /* =================================================
-               REDES SOCIAIS DO RODAPÉ
-            ================================================= */
-            .footer-section .fa-social a {
-                transition: all 0.3s ease;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
+
+            .hero-section .hs-item .hi-text .hero-btn-primary,
+            .hero-section .hs-item .hi-text .hero-btn-outline {
+                width: 100%;
             }
-            .footer-section .fa-social a:hover {
-                background-color: #ff0000 !important;
-                color: #ffffff !important;
-                border-color: #ff0000 !important;
-                transform: translateY(-4px);
+        }
+
+        /* =====================================================
+           POR QUE ESCOLHER A HITBOXE
+        ===================================================== */
+        .choseus-section {
+            background: var(--hb-bg);
+            padding-top: 85px;
+            padding-bottom: 70px;
+        }
+
+        .cs-item {
+            height: 100%;
+            background: var(--hb-card);
+            border-radius: 16px;
+            padding: 34px 24px;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .cs-item:hover {
+            transform: translateY(-7px);
+            border-color: rgba(227, 6, 19, 0.65);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+        }
+
+        .cs-item span {
+            margin: 0 auto 22px;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cs-item:hover span {
+            background: var(--hb-red) !important;
+            color: #ffffff !important;
+            transform: scale(1.06);
+        }
+
+        .cs-item h4 {
+            margin-bottom: 14px;
+        }
+
+        /* =====================================================
+           BANNER AVALIAÇÃO
+        ===================================================== */
+        .banner-section {
+            position: relative;
+            height: auto;
+            min-height: 754px;
+            padding: 96px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            background-color: #08080a;
+        }
+
+        .banner-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(8, 8, 10, 0.88) 0%,
+                rgba(8, 8, 10, 0.68) 50%,
+                rgba(8, 8, 10, 0.88) 100%
+            );
+        }
+
+        .banner-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-section .bs-text {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        .banner-section .bs-text h2,
+        #tit {
+            font-family: "Oswald", sans-serif;
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin: 0 0 16px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        #subtit {
+            font-family: "Muli", sans-serif;
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            font-weight: 500;
+            line-height: 1.6;
+            color: #e5e7eb;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        #btnjunte-se {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            margin-top: 32px;
+            background: var(--hb-red) !important;
+            border: 2px solid var(--hb-red) !important;
+            color: #ffffff !important;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            font-family: "Oswald", sans-serif;
+            font-size: 14px;
+            line-height: 1;
+            border-radius: 50px !important;
+            padding: 15px 36px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1.2px;
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.45);
+            transition: transform 0.25s ease, background-color 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #btnjunte-se:hover,
+        #btnjunte-se:focus {
+            transform: translateY(-3px);
+            background: var(--hb-red-bright) !important;
+            border-color: var(--hb-red-bright) !important;
+            color: #ffffff !important;
+            box-shadow: 0 12px 30px rgba(227, 6, 19, 0.65);
+        }
+
+        @media (max-width: 767px) {
+            .banner-section {
+                min-height: 380px;
+                padding: 72px 0;
             }
-        </style>
-    </head>
-    <body>
-        <!-- =====================================================
-             HITBOXE - LOADER
-        ====================================================== -->
-        <div id="hitboxe-loader">
-            <div class="loader-content">
-                <!-- LOGO CENTRAL -->
-                <div class="loader-logo">
-                    <img src="img/logo.png" alt="HitBoxe" />
-                </div>
-                <!-- BARRA DE CARREGAMENTO -->
-                <div class="loader-progress">
-                    <div class="loader-progress-bar"></div>
-                </div>
-            </div>
-        </div>
-        <!-- =====================================================
-             OFFCANVAS MENU
-        ====================================================== -->
-        <div class="offcanvas-menu-overlay"></div>
-        <div class="offcanvas-menu-wrapper">
-            <div class="canvas-close">
-                <i class="fa fa-close"></i>
-            </div>
-            <div class="canvas-search search-switch">
-                <i class="fa fa-search"></i>
-            </div>
-            <nav class="canvas-menu mobile-menu">
-                <ul>
-                    <li>
-                        <a href="index.html"> Início </a>
-                    </li>
-                    <li>
-                        <a href="sobre.html"> Sobre </a>
-                    </li>
-                    <li>
-                        <a href="servico.html"> Serviços </a>
-                    </li>
-                    <li>
-                        <a href="Treinadores.html"> Nosso Time </a>
-                    </li>
-                    <li>
-                        <a href="Contato.html"> FAQ </a>
-                    </li>
-                    <li>
-                        <a href="produtos.html"> Produtos </a>
-                    </li>
-                </ul>
-            </nav>
-            <div id="mobile-menu-wrap"></div>
-            <div class="canvas-social">
-                <a href="#">
-                    <i class="fa fa-facebook"></i>
-                </a>
-                <a href="#">
-                    <i class="fa fa-twitter"></i>
-                </a>
-                <a href="#">
-                    <i class="fa fa-youtube-play"></i>
-                </a>
-                <a href="#">
-                    <i class="fa fa-instagram"></i>
-                </a>
-            </div>
-        </div>
-        <!-- =====================================================
-             HEADER
-        ====================================================== -->
-        <header class="header-section">
-            <div class="container-fluid">
-                <div class="row">
-                    <!-- LOGO -->
-                    <div class="col-lg-3">
-                        <div class="logo">
-                            <a href="index.html">
-                                <img src="img/logo.png" alt="HitBoxe" />
-                            </a>
-                        </div>
-                    </div>
-                    <!-- MENU -->
-                    <div class="col-lg-6">
-                        <nav class="nav-menu">
-                            <ul>
-                                <li>
-                                    <a href="index.html"> Início </a>
-                                </li>
-                                <li>
-                                    <a href="sobre.html"> Sobre </a>
-                                </li>
-                                <li>
-                                    <a href="servico.html"> Serviços </a>
-                                </li>
-                                <li>
-                                    <a href="Treinadores.html"> Nosso Time </a>
-                                </li>
-                                <li>
-                                    <a href="Contato.html"> FAQ </a>
-                                </li>
-                                <li>
-                                    <a href="produtos.html"> Produtos </a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                    <!-- REDES SOCIAIS -->
-                    <div class="col-lg-3">
-                        <div class="top-option">
-                            <div class="to-sesearch-switch">
-                                <i class="fa fa-search"></i>
-                            </div>
-                            <div class="to-social">
-                                <a href="#">
-                                    <i class="fa fa-facebook"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-twitter"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-youtube-play"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-instagram"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- MENU MOBILE -->
-                <div class="canvas-open">
-                    <i class="fa fa-bars"></i>
-                </div>
-            </div>
-        </header>
-        <!-- =====================================================
-             HERO
-        ====================================================== -->
-        <section class="hero-section">
-            <div class="hs-slider owl-carousel">
-                <!-- VÍDEO 1 -->
-                <div class="hs-item">
-                    <video class="hs-video-bg" autoplay loop muted playsinline>
-                        <source src="video/Video.mp4" type="video/mp4" />
-                    </video>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="hi-text" style="text-align: center">
-                                    <span> Cada round </span>
-                                    <h1>
-                                        um
-                                        <strong> campeão </strong>.
-                                    </h1>
-                                    <a
-                                        href="#"
-                                        class="primary-btn"
-                                        style="border-radius: 50px; display: inline-block"
-                                    >
-                                        Iniciar Evolução
+
+            #btnjunte-se {
+                width: 100%;
+                max-width: 300px;
+                margin-top: 26px;
+            }
+        }
+
+        /* =====================================================
+           PLANOS DE ASSINATURA (CORRIGIDO - SEM SKEW TORTO)
+        ===================================================== */
+        .pricing-section {
+            background: #0a0b0e;
+            padding-top: 85px;
+            padding-bottom: 85px;
+        }
+
+        .ps-item {
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100% !important;
+            transform: none !important;
+            background: var(--hb-card) !important;
+            border: 1px solid var(--hb-border) !important;
+            border-radius: 18px !important;
+            padding: 42px 30px 34px !important;
+            position: relative;
+            text-align: center !important;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+        }
+
+        .ps-item h3,
+        .ps-item .pi-price,
+        .ps-item ul,
+        .ps-item .pricing-btn {
+            transform: none !important;
+        }
+
+        .ps-item:hover {
+            transform: translateY(-8px) !important;
+            border-color: rgba(227, 6, 19, 0.7) !important;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+        }
+
+        .ps-item.featured {
+            border: 2px solid var(--hb-red) !important;
+            background: linear-gradient(180deg, #1b1318 0%, #121318 100%) !important;
+            box-shadow: 0 20px 50px rgba(227, 6, 19, 0.22);
+        }
+
+        .plan-popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%) !important;
+            background: var(--hb-red);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 5px 18px;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(227, 6, 19, 0.5);
+            white-space: nowrap;
+        }
+
+        .ps-item h3 {
+            font-size: 26px !important;
+            color: #ffffff !important;
+            margin-bottom: 14px !important;
+        }
+
+        .ps-item .pi-price {
+            margin-bottom: 24px !important;
+            padding-bottom: 20px;
+        }
+
+        .ps-item .pi-price h2 {
+            font-size: 48px !important;
+            color: var(--hb-red) !important;
+            font-weight: 700 !important;
+            margin-bottom: 4px !important;
+        }
+
+        .ps-item .pi-price span {
+            color: var(--hb-muted) !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .ps-item ul {
+            flex: 1;
+            margin-bottom: 28px !important;
+            padding: 0 !important;
+        }
+
+        .ps-item ul li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #d1d5db !important;
+            font-size: 14px !important;
+            line-height: 2.2 !important;
+        }
+
+        .ps-item ul li::before {
+            content: "\f00c";
+            font-family: "FontAwesome";
+            color: var(--hb-red);
+            font-size: 12px;
+        }
+
+        .ps-item .pricing-btn {
+            display: block !important;
+            width: 100% !important;
+            margin-top: auto !important;
+            padding: 15px 20px !important;
+            background: #232631 !important;
+            border: 1px solid #353948 !important;
+            border-radius: 10px !important;
+            color: #ffffff !important;
+            font-weight: 800 !important;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s !important;
+        }
+
+        .ps-item.featured .pricing-btn,
+        .ps-item .pricing-btn:hover {
+            background: var(--hb-red) !important;
+            border-color: var(--hb-red) !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 20px rgba(227, 6, 19, 0.35);
+        }
+
+        /* =====================================================
+           MODAL INTERATIVO (AVALIAÇÃO & CONTRATAÇÃO)
+        ===================================================== */
+        .hb-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hb-modal-overlay.show {
+            display: flex;
+            animation: hbFadeScale 0.22s ease;
+        }
+
+        @keyframes hbFadeScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hb-modal-card {
+            width: 100%;
+            max-width: 460px;
+            background: #14161d;
+            border: 1px solid #2b2f3c;
+            border-top: 4px solid var(--hb-red);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+        }
+
+        .hb-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #2e3240;
+            background: #1b1e27;
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .hb-modal-close:hover {
+            background: var(--hb-red);
+            border-color: var(--hb-red);
+        }
+
+        .hb-modal-card h3 {
+            font-family: "Oswald", sans-serif;
+            font-size: 25px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .hb-modal-card p {
+            color: var(--hb-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hb-field-group {
+            margin-bottom: 14px;
+        }
+
+        .hb-field-group label {
+            display: block;
+            color: #e5e7eb;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .hb-field-group input,
+        .hb-field-group select {
+            width: 100%;
+            height: 44px;
+            background: #0e1015;
+            border: 1px solid #2e3240;
+            border-radius: 8px;
+            padding: 0 13px;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .hb-field-group input:focus,
+        .hb-field-group select:focus {
+            border-color: var(--hb-red);
+        }
+
+        .hb-field-error {
+            display: block;
+            min-height: 15px;
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ff4d57;
+        }
+
+        .hb-modal-submit {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        /* TOAST */
+        #homeToast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 10100;
+            background: #161922;
+            border: 1px solid #2c303d;
+            border-left: 4px solid var(--hb-green);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        #homeToast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 991px) {
+            .ps-item.featured {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page Preloder Placeholder -->
+    <div id="phloader"></div>
+
+    <!-- Header Placeholder -->
+    <div id="phheader"></div>
+
+    <!-- =====================================================
+         HERO SLIDER
+    ===================================================== -->
+    <section class="hero-section">
+        <div class="hs-slider owl-carousel">
+
+            <div class="hs-item">
+                <video class="hs-video-bg" autoplay loop muted playsinline>
+                    <source src="/assets/video/Video.mp4" type="video/mp4">
+                </video>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="hi-text" style="text-align:center">
+                                <div class="hero-badge">Centro de Treinamento • Presidente Prudente</div>
+                                <span>Cada round</span>
+                                <h1>um <strong>campeão</strong>.</h1>
+                                <div class="hero-cta-group">
+                                    <a href="#planos" class="primary-btn hero-btn-primary">Iniciar Evolução</a>
+                                    <a href="#" class="hero-btn-outline js-open-avaliacao">
+                                        <i class="fa fa-calendar-check-o"></i> Aula Experimental
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- VÍDEO 2 -->
-                <div class="hs-item">
-                    <video class="hs-video-bg" autoplay loop muted playsinline>
-                        <source src="video/videohitboxe.mp4" type="video/mp4" />
-                    </video>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="hi-text" style="text-align: center">
-                                    <span> Cada round </span>
-                                    <h1>
-                                        um
-                                        <strong> campeão </strong>.
-                                    </h1>
-                                    <a
-                                        href="#"
-                                        class="primary-btn"
-                                        style="border-radius: 50px; display: inline-block"
-                                    >
-                                        Iniciar Evolução
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- VÍDEO 3 -->
-                <div class="hs-item">
-                    <video class="hs-video-bg" autoplay loop muted playsinline>
-                        <source src="video/Video2.mp4" type="video/mp4" />
-                    </video>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="hi-text" style="text-align: center">
-                                    <span> Cada Round </span>
-                                    <h1>
-                                        um
-                                        <strong> campeão </strong>.
-                                    </h1>
-                                    <a
-                                        href="#"
-                                        class="primary-btn"
-                                        style="border-radius: 50px; display: inline-block"
-                                    >
-                                        Iniciar Evolução
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- VÍDEO 4 -->
-                <div class="hs-item">
-                    <video class="hs-video-bg" autoplay loop muted playsinline>
-                        <source src="video/Video4.mp4" type="video/mp4" />
-                    </video>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="hi-text" style="text-align: center">
-                                    <span> Cada Round </span>
-                                    <h1>
-                                        um
-                                        <strong> campeão </strong>.
-                                    </h1>
-                                    <a
-                                        href="#"
-                                        class="primary-btn"
-                                        style="border-radius: 50px; display: inline-block"
-                                    >
-                                        Iniciar Evolução
+            </div>
+
+            <div class="hs-item">
+                <video class="hs-video-bg" autoplay loop muted playsinline>
+                    <source src="/assets/video/videohitboxe.mp4" type="video/mp4">
+                </video>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="hi-text" style="text-align:center">
+                                <div class="hero-badge">Alta Performance & Técnica</div>
+                                <span>Cada round</span>
+                                <h1>um <strong>campeão</strong>.</h1>
+                                <div class="hero-cta-group">
+                                    <a href="#planos" class="primary-btn hero-btn-primary">Iniciar Evolução</a>
+                                    <a href="/pgs/produtos.html" class="hero-btn-outline">
+                                        <i class="fa fa-shopping-bag"></i> Loja Oficial
                                     </a>
                                 </div>
                             </div>
@@ -509,462 +847,431 @@
                     </div>
                 </div>
             </div>
-        </section>
-        <!-- =====================================================
-             CHOOSE US
-        ====================================================== -->
-        <section class="choseus-section spad">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="section-title">
-                            <span> Por que escolher a hitboxe? </span>
-                            <h2>Eleve seu potencial. Cada round, um campeão</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <!-- CARD 1 -->
-                    <div class="col-lg-3 col-sm-6 mb-4">
-                        <div class="cs-item">
-                            <span class="flaticon-034-stationary-bike"></span>
-                            <h4>
-                                Equipamento<br />
-                                Moderno
-                            </h4>
-                            <p>
-                                Somos a academia de boxe com os melhores equipamentos e produtos de
-                                qualidade de Presidente Prudente e região.
-                            </p>
-                        </div>
-                    </div>
-                    <!-- CARD 2 -->
-                    <div class="col-lg-3 col-sm-6 mb-4">
-                        <div class="cs-item">
-                            <span class="flaticon-033-juice"></span>
-                            <h4>Suplementos</h4>
-                            <p>
-                                Temos uma linha completa de Whey Protein, Creatina e pré-treino,
-                                visando garantir aos nossos clientes os melhores produtos.
-                            </p>
-                        </div>
-                    </div>
-                    <!-- CARD 3 -->
-                    <div class="col-lg-3 col-sm-6 mb-4">
-                        <div class="cs-item">
-                            <span class="flaticon-002-dumbell"></span>
-                            <h4>
-                                Profissionais<br />
-                                especializados
-                            </h4>
-                            <p>
-                                Temos profissionais especializados, buscando sempre garantir um
-                                treino excelente e com nível de qualidade de um verdadeiro campeão.
-                            </p>
-                        </div>
-                    </div>
-                    <!-- CARD 4 -->
-                    <div class="col-lg-3 col-sm-6 mb-4">
-                        <div class="cs-item">
-                            <span class="flaticon-014-heart-beat"></span>
-                            <h4>Sua saúde é o foco</h4>
-                            <p>
-                                Nosso foco é garantir aos nossos alunos a melhor qualidade de vida e
-                                saúde possível, buscando sempre seu potencial máximo.
-                            </p>
+
+            <div class="hs-item">
+                <video class="hs-video-bg" autoplay loop muted playsinline>
+                    <source src="/assets/video/Video2.mp4" type="video/mp4">
+                </video>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="hi-text" style="text-align:center">
+                                <div class="hero-badge">Treinamento Personalizado</div>
+                                <span>Cada Round</span>
+                                <h1>um <strong>campeão</strong>.</h1>
+                                <div class="hero-cta-group">
+                                    <a href="#planos" class="primary-btn hero-btn-primary">Iniciar Evolução</a>
+                                    <a href="#" class="hero-btn-outline js-open-avaliacao">
+                                        <i class="fa fa-calendar-check-o"></i> Aula Experimental
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-        <!-- =====================================================
-             BANNER
-        ====================================================== -->
-        <section class="banner-section set-bg" data-setbg="img/faixahitboxe.png">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12 text-center">
-                        <div class="bs-text">
-                            <h2 id="tit">Faça uma avaliação Conosco</h2>
-                            <div id="subtit">
-                                Onde os campeões são forjados com excelência um por um.
+
+            <div class="hs-item">
+                <video class="hs-video-bg" autoplay loop muted playsinline>
+                    <source src="/assets/video/Video4.mp4" type="video/mp4">
+                </video>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="hi-text" style="text-align:center">
+                                <div class="hero-badge">Forjando Atletas Reais</div>
+                                <span>Cada Round</span>
+                                <h1>um <strong>campeão</strong>.</h1>
+                                <div class="hero-cta-group">
+                                    <a href="#planos" class="primary-btn hero-btn-primary">Iniciar Evolução</a>
+                                    <a href="/pgs/Treinadores.html" class="hero-btn-outline">
+                                        <i class="fa fa-users"></i> Conhecer Time
+                                    </a>
+                                </div>
                             </div>
-                            <a href="#" id="btnjunte-se"> Junte-se ao time Hitboxe </a>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-        <!-- =====================================================
-             PLANOS
-        ====================================================== -->
-        <section class="pricing-section spad">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="section-title">
-                            <span> Nossos Planos </span>
-                            <h2>Escolha o melhor plano para você</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row justify-content-center">
-                    <!-- PLANO ROUND -->
-                    <div class="col-lg-4 col-md-8">
-                        <div class="ps-item">
-                            <h3>Plano Round</h3>
-                            <div class="pi-price">
-                                <h2>R$149.00</h2>
-                                <span> Ponto de Entrada </span>
-                            </div>
-                            <ul>
-                                <li>2 Aulas por semana</li>
-                                <li>Plano Personalizado</li>
-                                <li>5 Consultas mensais</li>
-                                <li>2 Avaliações de habilidades</li>
-                                <li>Acesso à Plataforma Digital</li>
-                            </ul>
-                            <a href="#" class="primary-btn pricing-btn"> Contrate agora </a>
-                        </div>
-                    </div>
-                    <!-- PLANO PROFESSIONAL -->
-                    <div class="col-lg-4 col-md-8">
-                        <div class="ps-item">
-                            <h3>Plano Professional</h3>
-                            <div class="pi-price">
-                                <h2>R$250.00</h2>
-                                <span> Pra quem deseja desafios </span>
-                            </div>
-                            <ul>
-                                <li>3 Aulas por semana</li>
-                                <li>Plano Personalizado</li>
-                                <li>15 Consultas mensais</li>
-                                <li>6 Avaliações de habilidades</li>
-                                <li>Gestão via Plataforma Digital</li>
-                            </ul>
-                            <a href="#" class="primary-btn pricing-btn"> Contrate agora </a>
-                        </div>
-                    </div>
-                    <!-- PLANO NOCAUTE -->
-                    <div class="col-lg-4 col-md-8">
-                        <div class="ps-item">
-                            <h3>Plano Nocaute</h3>
-                            <div class="pi-price">
-                                <h2>R$399.00</h2>
-                                <span> Para os verdadeiros campeões </span>
-                            </div>
-                            <ul>
-                                <li>6 Aulas por semana</li>
-                                <li>Plano Personalizado</li>
-                                <li>Consultas ilimitadas</li>
-                                <li>12 Avaliações de habilidades</li>
-                                <li>Gestão via Plataforma Digital</li>
-                            </ul>
-                            <a href="#" class="primary-btn pricing-btn"> Contrate agora </a>
-                        </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         POR QUE ESCOLHER A HITBOXE
+    ===================================================== -->
+    <section class="choseus-section spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <span>Por que escolher a HitBoxe?</span>
+                        <h2>Eleve seu potencial. Cada round, um campeão</h2>
                     </div>
                 </div>
             </div>
-        </section>
-        <!-- =====================================================
-             CONTATO
-        ====================================================== -->
-        <div class="gettouch-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="gt-text">
-                            <i class="fa fa-map-marker"></i>
-                            <p>
-                                R. José Bongiovani, 700 - Cidade Universitária, Pres. Prudente
-                                <br />
-                                SP, 19050-920
-                            </p>
-                        </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="cs-item">
+                        <span class="flaticon-034-stationary-bike"></span>
+                        <h4>Equipamento<br>Moderno</h4>
+                        <p>
+                            Somos a academia de boxe com os melhores equipamentos
+                            e produtos de qualidade de Presidente Prudente e região.
+                        </p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="gt-text">
-                            <i class="fa fa-mobile"></i>
-                            <ul>
-                                <li>(18) 12345-6789</li>
-                                <li>(18) 98765-4321</li>
-                            </ul>
-                        </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="cs-item">
+                        <span class="flaticon-033-juice"></span>
+                        <h4>Suplementos</h4>
+                        <p>
+                            Temos uma linha completa de Whey Protein, Creatina
+                            e pré-treino, visando garantir aos nossos clientes
+                            os melhores produtos.
+                        </p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="gt-text email">
-                            <i class="fa fa-envelope"></i>
-                            <p>suportehitboxe@gmail.com.br</p>
-                        </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="cs-item">
+                        <span class="flaticon-002-dumbell"></span>
+                        <h4>Profissionais<br>especializados</h4>
+                        <p>
+                            Temos profissionais especializados, buscando sempre
+                            garantir um treino excelente e com nível de
+                            qualidade de um verdadeiro campeão.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="cs-item">
+                        <span class="flaticon-014-heart-beat"></span>
+                        <h4>Sua saúde é o foco</h4>
+                        <p>
+                            Nosso foco é garantir aos nossos alunos a melhor
+                            qualidade de vida e saúde possível, buscando
+                            sempre seu potencial máximo.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- =====================================================
-             FOOTER
-        ====================================================== -->
-        <section class="footer-section">
-            <div class="container">
-                <div class="row">
-                    <!-- LOGO + REDES -->
-                    <div class="col-lg-4">
-                        <div class="fs-about">
-                            <div class="fa-logo">
-                                <a href="index.html">
-                                    <img src="img/logo.png" alt="HitBoxe" />
-                                </a>
-                            </div>
-                            <div class="fa-social">
-                                <a href="#">
-                                    <i class="fa fa-facebook"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-twitter"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-youtube-play"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-instagram"></i>
-                                </a>
-                                <a href="#">
-                                    <i class="fa fa-envelope-o"></i>
-                                </a>
-                            </div>
+    </section>
+
+    <!-- =====================================================
+         BANNER AVALIAÇÃO
+    ===================================================== -->
+    <section class="banner-section set-bg" data-setbg="/assets/img/faixahitboxe.png">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="bs-text">
+                        <h2 id="tit">Faça uma avaliação conosco</h2>
+                        <div id="subtit">
+                            Onde os campeões são forjados com excelência um por um.
                         </div>
-                    </div>
-                    <!-- LINKS -->
-                    <div class="col-lg-2 col-md-3 col-sm-6">
-                        <div class="fs-widget">
-                            <h4>Links uteis</h4>
-                            <ul>
-                                <li>
-                                    <a href="sobre.html"> Sobre nós </a>
-                                </li>
-                                <li>
-                                    <a href="#"> Nossos planos </a>
-                                </li>
-                                <li>
-                                    <a href="Contato.html"> FAQ </a>
-                                </li>
-                                <li>
-                                    <a href="produtos.html"> Produtos </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- SUPORTE -->
-                    <div class="col-lg-2 col-md-3 col-sm-6">
-                        <div class="fs-widget">
-                            <h4>Suporte</h4>
-                            <ul>
-                                <li>
-                                    <a href="#"> Login </a>
-                                </li>
-                                <li>
-                                    <a href="#"> Minha conta </a>
-                                </li>
-                                <li>
-                                    <a href="#"> Junte-se ao time Hitboxe </a>
-                                </li>
-                                <li>
-                                    <a href="Contato.html"> Contato </a>
-                                </li>
-                            </ul>
-                        </div>
+                        <a href="#" id="btnjunte-se" class="js-open-avaliacao">Junte-se ao time HitBoxe</a>
                     </div>
                 </div>
-                <!-- COPYRIGHT -->
-                <div class="row">
-                    <div class="col-lg-12 text-center">
-                        <div class="copyright-text">
-                            <p>
-                                Copyright &copy;
-                                <script>
-                                    document.write(new Date().getFullYear());
-                                </script>
-                                All rights reserved | This template is made with
-                                <i class="fa fa-heart" aria-hidden="true"> </i>
-                                by
-                                <a href="https://colorlib.com" target="_blank"> Colorlib </a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- =====================================================
-             SEARCH
-        ====================================================== -->
-        <div class="search-model">
-            <div class="h-100 d-flex align-items-center justify-content-center">
-                <div class="search-close-switch">+</div>
-                <form class="search-model-form">
-                    <input type="text" id="search-input" placeholder="Search here....." />
-                </form>
             </div>
         </div>
-        <!-- =====================================================
-             JAVASCRIPT
-        ====================================================== -->
-        <script src="js/jquery-3.3.1.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/jquery.magnific-popup.min.js"></script>
-        <script src="js/masonry.pkgd.min.js"></script>
-        <script src="js/jquery.barfiller.js"></script>
-        <script src="js/jquery.slicknav.js"></script>
-        <script src="js/owl.carousel.min.js"></script>
-        <script src="js/main.js"></script>
-        <script src="js/carrosselefect.js"></script>
-        <!-- =====================================================
-             LOADER + CARROSSEL
-        ====================================================== -->
-        <script>
-            (function () {
-                /* =================================================
-                   ELEMENTOS
-                ================================================= */
-                const loader = document.getElementById("hitboxe-loader");
-                const progressBar = document.querySelector(".loader-progress-bar");
-                if (!loader || !progressBar) {
-                    return;
-                }
-                /* =================================================
-                   VARIÁVEIS
-                ================================================= */
-                let progress = 0;
-                /* =================================================
-                   CARREGAMENTO DA PÁGINA
-                ================================================= */
-                const progressInterval = setInterval(function () {
-                    /*
-                     * A barra vai lentamente até 90%.
-                     */
-                    if (progress < 90) {
-                        progress += 1;
-                        progressBar.style.width = progress + "%";
-                    }
-                }, 100);
-                /* =================================================
-                   PÁGINA TOTALMENTE CARREGADA
-                ================================================= */
-                window.addEventListener("load", function () {
-                    clearInterval(progressInterval);
-                    /*
-                     * Pequeno tempo antes
-                     * de completar a barra.
-                     */
-                    setTimeout(function () {
-                        progress = 100;
-                        progressBar.style.width = "100%";
-                        /*
-                         * Mantém 100% na tela
-                         * para o usuário visualizar.
-                         */
-                        setTimeout(function () {
-                            loader.classList.add("loader-hidden");
-                        }, 1200);
-                    }, 500);
+    </section>
+
+    <!-- =====================================================
+         PLANOS DE ASSINATURA
+    ===================================================== -->
+    <section class="pricing-section spad" id="planos">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <span>Nossos Planos</span>
+                        <h2>Escolha o melhor plano para você</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center align-items-stretch">
+                <!-- PLANO 1 -->
+                <div class="col-lg-4 col-md-8 mb-4">
+                    <div class="ps-item">
+                        <h3>Plano Round</h3>
+                        <div class="pi-price">
+                            <h2>R$ 149,00</h2>
+                            <span>Ponto de Entrada</span>
+                        </div>
+                        <ul>
+                            <li>2 Aulas por semana</li>
+                            <li>Plano Personalizado</li>
+                            <li>5 Consultas mensais</li>
+                            <li>2 Avaliações de habilidades</li>
+                            <li>Acesso à Plataforma Digital</li>
+                        </ul>
+                        <button type="button" class="primary-btn pricing-btn js-select-plan" data-plan="Plano Round"
+                            data-price="R$ 149,00/mês">
+                            Contrate agora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PLANO 2 (DESTAQUE) -->
+                <div class="col-lg-4 col-md-8 mb-4">
+                    <div class="ps-item featured">
+                        <div class="plan-popular-badge">Mais Escolhido</div>
+                        <h3>Plano Professional</h3>
+                        <div class="pi-price">
+                            <h2>R$ 250,00</h2>
+                            <span>Pra quem deseja desafios</span>
+                        </div>
+                        <ul>
+                            <li>3 Aulas por semana</li>
+                            <li>Plano Personalizado</li>
+                            <li>15 Consultas mensais</li>
+                            <li>6 Avaliações de habilidades</li>
+                            <li>Gestão via Plataforma Digital</li>
+                        </ul>
+                        <button type="button" class="primary-btn pricing-btn js-select-plan"
+                            data-plan="Plano Professional" data-price="R$ 250,00/mês">
+                            Contrate agora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PLANO 3 -->
+                <div class="col-lg-4 col-md-8 mb-4">
+                    <div class="ps-item">
+                        <h3>Plano Nocaute</h3>
+                        <div class="pi-price">
+                            <h2>R$ 399,00</h2>
+                            <span>Para os verdadeiros campeões</span>
+                        </div>
+                        <ul>
+                            <li>6 Aulas por semana</li>
+                            <li>Plano Personalizado</li>
+                            <li>Consultas ilimitadas</li>
+                            <li>12 Avaliações de habilidades</li>
+                            <li>Gestão via Plataforma Digital</li>
+                        </ul>
+                        <button type="button" class="primary-btn pricing-btn js-select-plan" data-plan="Plano Nocaute"
+                            data-price="R$ 399,00/mês">
+                            Contrate agora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="homeToast"></div>
+
+    <!-- Footer placeholder -->
+    <div id="phfooter"></div>
+
+    <div id="phauth"></div>
+
+    <!-- Acessibilidade placeholder -->
+    <div id="phacess"></div>
+
+    <!-- =====================================================
+         MODAL INTERATIVO (AVALIAÇÃO GRATUITA / CONTRATAÇÃO)
+    ===================================================== -->
+    <div class="hb-modal-overlay" id="hbHomeModal" role="dialog" aria-modal="true">
+        <div class="hb-modal-card">
+            <button type="button" class="hb-modal-close" id="hbHomeModalClose" aria-label="Fechar">
+                <i class="fa fa-times"></i>
+            </button>
+
+            <h3 id="hbHomeModalTitle">Agendar Avaliação</h3>
+            <p id="hbHomeModalSubtitle">Preencha seus dados para reservar sua avaliação física e técnica na HitBoxe.</p>
+
+            <form id="hbHomeModalForm" novalidate>
+                <input type="hidden" id="hbModalType" value="avaliacao">
+                <input type="hidden" id="hbModalPlanName" value="">
+
+                <div class="hb-field-group">
+                    <label for="hbModalNome">Nome completo *</label>
+                    <input type="text" id="hbModalNome" placeholder="Seu nome completo">
+                    <small class="hb-field-error" id="hbModalNomeErr"></small>
+                </div>
+
+                <div class="hb-field-group">
+                    <label for="hbModalTelefone">WhatsApp / Telefone *</label>
+                    <input type="text" id="hbModalTelefone" maxlength="15" inputmode="numeric"
+                        placeholder="(18) 99999-9999">
+                    <small class="hb-field-error" id="hbModalTelErr"></small>
+                </div>
+
+                <div class="hb-field-group" id="hbModalTurnoGroup">
+                    <label for="hbModalTurno">Melhor período para treino *</label>
+                    <select id="hbModalTurno">
+                        <option value="">Selecione um período</option>
+                        <option value="Manhã (06h às 11h)">Manhã (06h às 11h)</option>
+                        <option value="Tarde (14h às 17h)">Tarde (14h às 17h)</option>
+                        <option value="Noite (18h às 22h)">Noite (18h às 22h)</option>
+                    </select>
+                    <small class="hb-field-error" id="hbModalTurnoErr"></small>
+                </div>
+
+                <button type="submit" class="primary-btn hb-modal-submit" id="hbHomeModalSubmitBtn">
+                    Confirmar Reserva
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const modal = document.getElementById("hbHomeModal");
+            const form = document.getElementById("hbHomeModalForm");
+            const telInput = document.getElementById("hbModalTelefone");
+
+            function mostrarToast(mensagem, tipo = "success") {
+                const toast = document.getElementById("homeToast");
+                if (!toast) return;
+                const icone = tipo === "error"
+                    ? '<i class="fa fa-exclamation-circle" style="color:#ff4d57;font-size:16px;"></i>'
+                    : '<i class="fa fa-check-circle" style="color:#22c55e;font-size:16px;"></i>';
+                toast.innerHTML = icone + "<span>" + mensagem + "</span>";
+                toast.style.borderLeftColor = tipo === "error" ? "#e30613" : "#22c55e";
+                toast.classList.add("show");
+                clearTimeout(toast._timer);
+                toast._timer = setTimeout(() => toast.classList.remove("show"), 3500);
+            }
+
+            function limparErrosModal() {
+                document.getElementById("hbModalNomeErr").textContent = "";
+                document.getElementById("hbModalTelErr").textContent = "";
+                document.getElementById("hbModalTurnoErr").textContent = "";
+            }
+
+            function abrirModalAvaliacao() {
+                limparErrosModal();
+                form.reset();
+                document.getElementById("hbModalType").value = "avaliacao";
+                document.getElementById("hbModalPlanName").value = "";
+                document.getElementById("hbHomeModalTitle").textContent = "Agendar Avaliação Gratuita";
+                document.getElementById("hbHomeModalSubtitle").textContent =
+                    "Reserve sua avaliação física e técnica presencial na HitBoxe.";
+                document.getElementById("hbHomeModalSubmitBtn").textContent = "Confirmar Agendamento";
+                modal.classList.add("show");
+            }
+
+            function abrirModalPlano(nomePlano, precoPlano) {
+                limparErrosModal();
+                form.reset();
+                document.getElementById("hbModalType").value = "plano";
+                document.getElementById("hbModalPlanName").value = `${nomePlano} (${precoPlano})`;
+                document.getElementById("hbHomeModalTitle").textContent = `Solicitar ${nomePlano}`;
+                document.getElementById("hbHomeModalSubtitle").textContent =
+                    `Valor: ${precoPlano}. Confirme seus dados para solicitar sua matrícula.`;
+                document.getElementById("hbHomeModalSubmitBtn").textContent = "Enviar";
+                modal.classList.add("show");
+            }
+
+            function fecharModal() {
+                modal.classList.remove("show");
+            }
+
+            document.querySelectorAll(".js-open-avaliacao").forEach((btn) => {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    abrirModalAvaliacao();
                 });
-                /* =================================================
-                   LOADER AO TROCAR DE PÁGINA
-                ================================================= */
-                document.addEventListener("click", function (event) {
-                    const link = event.target.closest("a");
-                    if (!link) {
-                        return;
-                    }
-                    const href = link.getAttribute("href");
-                    if (!href) {
-                        return;
-                    }
-                    /*
-                     * Não faz loader para #.
-                     */
-                    if (href === "#") {
-                        return;
-                    }
-                    /*
-                     * Links externos não recebem
-                     * o loader de troca de página.
-                     */
-                    if (
-                        href.startsWith("http://") ||
-                        href.startsWith("https://") ||
-                        href.startsWith("//") ||
-                        href.startsWith("mailto:") ||
-                        href.startsWith("tel:")
-                    ) {
-                        return;
-                    }
-                    /*
-                     * Não interfere em abrir
-                     * link em nova aba.
-                     */
-                    if (
-                        link.target === "_blank" ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.metaKey ||
-                        event.button !== 0
-                    ) {
-                        return;
-                    }
-                    /*
-                     * Impede a troca imediata.
-                     */
-                    event.preventDefault();
-                    /*
-                     * Mostra o loader.
-                     */
-                    loader.classList.remove("loader-hidden");
-                    /*
-                     * Reinicia barra.
-                     */
-                    progress = 0;
-                    progressBar.style.width = "0%";
-                    /*
-                     * Carregamento visual
-                     * da troca de página.
-                     */
-                    let pageProgress = 0;
-                    const pageInterval = setInterval(function () {
-                        pageProgress += 2;
-                        if (pageProgress >= 100) {
-                            pageProgress = 100;
-                            progressBar.style.width = "100%";
-                            clearInterval(pageInterval);
-                            /*
-                             * Segura a tela
-                             * antes da navegação.
-                             */
-                            setTimeout(function () {
-                                window.location.href = href;
-                            }, 700);
-                        } else {
-                            progressBar.style.width = pageProgress + "%";
-                        }
-                    }, 40);
-                });
-            })();
-            /* =====================================================
-               CARROSSEL
-            ====================================================== */
-            $(window).on("load", function () {
-                setTimeout(function () {
-                    var owl = $(".hs-slider");
-                    if (owl.length > 0) {
-                        var owlData = owl.data("owl.carousel");
-                        if (owlData) {
-                            owlData.settings.dots = true;
-                            owlData.options.dots = true;
-                            owlData.settings.nav = false;
-                            owlData.options.nav = false;
-                            owl.trigger("refresh.owl.carousel");
-                        }
-                    }
-                }, 300);
             });
-        </script>
-    </body>
+
+            document.querySelectorAll(".js-select-plan").forEach((btn) => {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    abrirModalPlano(this.dataset.plan, this.dataset.price);
+                });
+            });
+
+            document.getElementById("hbHomeModalClose").addEventListener("click", fecharModal);
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) fecharModal();
+            });
+
+            telInput.addEventListener("input", function () {
+                let d = this.value.replace(/\D/g, "").substring(0, 11);
+                if (d.length > 6) {
+                    d = d.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+                } else if (d.length > 2) {
+                    d = d.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+                }
+                this.value = d;
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                limparErrosModal();
+
+                const nome = document.getElementById("hbModalNome").value.trim();
+                const tel = telInput.value.replace(/\D/g, "");
+                const turno = document.getElementById("hbModalTurno").value;
+                const tipo = document.getElementById("hbModalType").value;
+                const plano = document.getElementById("hbModalPlanName").value;
+
+                let valido = true;
+
+                if (nome.length < 3) {
+                    document.getElementById("hbModalNomeErr").textContent = "Informe seu nome completo.";
+                    valido = false;
+                }
+                if (tel.length < 10) {
+                    document.getElementById("hbModalTelErr").textContent = "Informe um WhatsApp válido com DDD.";
+                    valido = false;
+                }
+                if (!turno) {
+                    document.getElementById("hbModalTurnoErr").textContent = "Selecione um período de treino.";
+                    valido = false;
+                }
+
+                if (!valido) return;
+
+                try {
+                    const registros = JSON.parse(localStorage.getItem("hitboxeSolicitacoes") || "[]");
+                    registros.push({
+                        tipo,
+                        plano: plano || "Avaliação Gratuita",
+                        nome,
+                        telefone: telInput.value,
+                        turno,
+                        data: new Date().toLocaleDateString("pt-BR")
+                    });
+                    localStorage.setItem("hitboxeSolicitacoes", JSON.stringify(registros));
+                } catch (err) { }
+
+                fecharModal();
+                if (tipo === "plano") {
+                    mostrarToast(`Matrícula no ${plano} solicitada com sucesso! Nossa equipe entrará em contato.`, "success");
+                } else {
+                    mostrarToast(`Avaliação agendada para o período da ${turno}!`, "success");
+                }
+            });
+        })();
+    </script>
+
+    <!-- Js Plugins -->
+    <script src="/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/assets/js/masonry.pkgd.min.js"></script>
+    <script src="/assets/js/jquery.barfiller.js"></script>
+    <script src="/assets/js/jquery.slicknav.js"></script>
+    <script src="/assets/js/owl.carousel.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="/assets/js/acesso.js"></script>
+    <script src="/assets/js/acessibilidade.js"></script>
+    <script src="/assets/js/comploader.js"></script>
+
+</body>
+
 </html>
